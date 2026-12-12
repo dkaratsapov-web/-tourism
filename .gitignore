@@ -18,6 +18,11 @@ dist/
 # Результаты аудитов и скриншоты
 .out/
 
+# Локальные виртуальные окружения и обёртки инструментов
+.venv/
+tools/web/package.json
+tools/web/package-lock.json
+
 # Исходники Higgsfield (тяжёлые PNG/MP4) и журнал генерации — в git только оптимизированные webp/mp4
 site/public/media/*.png
 site/public/media/_higgsfield.log
