@@ -12,9 +12,17 @@ import { CtaButton } from "./CtaButton";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const nextAnchor = useRef<string | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.85);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const els = [...NAV.map((n) => n.id), LEAD_ID].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
@@ -83,18 +91,25 @@ export function Header() {
         </defs>
       </svg>
       {open && <div aria-hidden className="pointer-events-auto fixed inset-0 bg-[var(--ink)]/20 md:hidden" onClick={() => setOpen(false)} />}
-      <div className="pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1220px] items-center justify-between gap-3 rounded-full border border-[var(--ink)]/10 bg-white/90 pr-1.5 pl-4 shadow-[0_8px_28px_-14px_rgba(15,30,54,0.22)] backdrop-blur-md md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6">
-        <a href="#main" onClick={open ? onMenuClick : undefined} className="flex h-11 w-fit shrink-0 items-center gap-3 rounded-full whitespace-nowrap" aria-label="Fashion Tours — в начало">
+      <div
+        data-scrolled={scrolled ? "true" : "false"}
+        className="liquid-glass pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1220px] items-center justify-between gap-3 rounded-full pr-1.5 pl-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6"
+      >
+        <a href="#main" onClick={open ? onMenuClick : undefined} className="relative z-10 flex h-11 w-fit shrink-0 items-center gap-3 rounded-full whitespace-nowrap" aria-label="Fashion Tours — в начало">
           <Image src={asset("/media/fashion-tours-logo.webp")} alt="Fashion Tours" width={420} height={286} unoptimized loading="eager" className="h-10 w-auto md:h-12" style={{ filter: "url(#fashion-tours-paper-cutout)" }} />
         </a>
 
-        <nav aria-label="Основное меню" className="hidden items-center gap-1 md:flex lg:gap-1.5">
+        <nav aria-label="Основное меню" className="relative z-10 hidden items-center gap-1 md:flex lg:gap-1.5">
           {NAV.map((n) => (
             <a
               key={n.id}
               href={`#${n.id}`}
               aria-current={active === n.id ? "location" : undefined}
-              className={`relative flex h-10 items-center rounded-full px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors lg:px-4 ${active === n.id ? "bg-[var(--ink)]/6 text-[var(--ink)]" : "text-[var(--ink-soft)] hover:bg-[var(--ink)]/5 hover:text-[var(--ink)]"}`}
+              className={`relative flex h-10 items-center rounded-full px-3.5 text-[14px] font-medium whitespace-nowrap transition-all lg:px-4 ${
+                active === n.id
+                  ? "bg-white/60 text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_2px_8px_-4px_rgba(15,30,54,0.2)]"
+                  : "text-[var(--ink)]/80 hover:bg-white/40 hover:text-[var(--ink)]"
+              }`}
             >
               <span
                 aria-hidden
@@ -105,14 +120,14 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="hidden justify-self-end md:block">
+        <div className="relative z-10 hidden justify-self-end md:block">
           <CtaButton size="sm" magnetic={false} onOpenDialog={() => openLeadDialog()} />
         </div>
 
         <button
           ref={btn}
           type="button"
-          className="flex h-11 min-w-11 items-center gap-2.5 rounded-full bg-[var(--ink)] px-3.5 text-[14px] font-medium text-white md:hidden"
+          className="relative z-10 flex h-11 min-w-11 items-center gap-2.5 rounded-full bg-[var(--ink)] px-3.5 text-[14px] font-medium text-white md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -130,8 +145,9 @@ export function Header() {
         id="mobile-menu"
         hidden={!open}
         data-lenis-prevent
+        data-scrolled="true"
         onClick={onMenuClick}
-        className="pointer-events-auto fixed inset-x-3 top-[calc(var(--header-h)+8px)] max-h-[calc(100dvh-var(--header-h)-20px-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[24px] border border-[var(--ink)]/10 bg-white px-5 pt-4 pb-5 shadow-[0_16px_48px_-16px_rgba(15,30,54,0.28)] md:hidden"
+        className="liquid-glass pointer-events-auto fixed inset-x-3 top-[calc(var(--header-h)+8px)] max-h-[calc(100dvh-var(--header-h)-20px-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[26px] px-5 pt-4 pb-5 md:hidden"
       >
         <ul>
           {NAV.map((n) => (
