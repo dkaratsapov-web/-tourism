@@ -1,84 +1,222 @@
 "use client";
 
-import { Photo } from "@/components/ui/Media";
+import { useState } from "react";
+import { Photo, Picture } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
 import { DESTINATIONS, openLeadDialog } from "@/lib/site";
 
 /**
- * Ключевые направления по всему миру с ориентиром бюджета «от … ₽ на двоих».
- * Чистый белый фон, сочные карточки, быстрый переход к подбору по клику.
+ * Секция 8 направлений:
+ * Зона А — крупный флагман «Турция» (особая экспертиза),
+ * Зона Б — интерактивный индекс 7 направлений мира со sticky-превью на ПК и аккордеоном на телефоне.
  */
 export function Destinations() {
+  const [turkey, ...others] = DESTINATIONS;
+  const [activeIdx, setActiveIdx] = useState(0);
+  const safeIdx = activeIdx >= 0 ? activeIdx : 0;
+  const activeDest = others[safeIdx];
+
+  const handleRowClick = (index: number, destination: (typeof others)[number]) => {
+    if (typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches) {
+      openLeadDialog(destination);
+      return;
+    }
+    setActiveIdx((cur) => (cur === index ? -1 : index));
+  };
+
   return (
-    <section id="napravleniya" aria-labelledby="dest-title" className="bg-white px-[var(--gutter)] py-20 md:py-28">
+    <section id="napravleniya" aria-labelledby="dest-title" className="bg-white px-[var(--gutter)] py-24 md:py-32">
       <div className="mx-auto max-w-[1220px]">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <p className="label text-[var(--aegean)]">География</p>
-            <Lines
-              id="dest-title"
-              className="display mt-3 text-[clamp(2.1rem,4.4vw,3.9rem)] text-[var(--ink)]"
-              lines={["Ключевые направления", "по всему миру"]}
-            />
+        <Lines
+          id="dest-title"
+          className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
+          lines={["Восемь направлений —", "под ваш бюджет и сезон"]}
+        />
+
+        {/* Зона А: флагманская экспертиза — Турция */}
+        <div className="mt-12 grid items-center gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Photo
+              id={turkey.image}
+              alt={`Атмосферный кадр: ${turkey.city}`}
+              sizes="(min-width: 1024px) 66vw, 100vw"
+              reveal="photo"
+              className="aspect-[16/10] w-full rounded-[28px] bg-[var(--surface)] lg:aspect-auto lg:h-[480px]"
+            >
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0f1e36]/40 via-[#0f1e36]/10 to-transparent"
+              />
+              <span className="liquid-glass absolute left-4 top-4 z-10 rounded-full px-4 py-2 text-[12px] font-medium tracking-[0.04em] text-[var(--ink)] md:left-6 md:top-6">
+                Особая экспертиза · {turkey.city}
+              </span>
+              <span className="liquid-glass-dark absolute bottom-4 right-4 z-10 rounded-full px-5 py-2.5 text-[14px] font-medium tabular-nums text-white md:bottom-6 md:right-6">
+                {turkey.price}
+              </span>
+            </Photo>
           </div>
-          <p className="max-w-[26rem] text-[16px] leading-[1.6] text-[var(--ink-soft)]">
-            Подбираем отдых под ваш бюджет и сезон — от популярных курортов с прямыми перелётами до редких индивидуальных маршрутов.
-          </p>
+
+          <div data-reveal="fade" className="lg:col-span-4 lg:pl-4">
+            <h3 className="text-[clamp(1.9rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
+              {turkey.city}
+            </h3>
+            <p className="mt-2.5 text-[14px] font-medium text-[var(--aegean)]">{turkey.season}</p>
+            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--ink-soft)]">{turkey.text}</p>
+            <button
+              type="button"
+              onClick={() => openLeadDialog(turkey)}
+              className="group mt-7 inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
+            >
+              <span>Подобрать поездку в Турцию</span>
+              <span
+                aria-hidden
+                className="grid size-8 place-items-center rounded-full bg-white text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] group-hover:translate-x-0.5"
+              >
+                →
+              </span>
+            </button>
+          </div>
         </div>
 
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {DESTINATIONS.map((d, i) => (
-            <li
-              key={d.code}
-              data-reveal="fade"
-              style={{ transitionDelay: `${(i % 4) * 60}ms` }}
-              className="group flex flex-col overflow-hidden rounded-[20px] border border-[var(--ink)]/10 bg-white transition-shadow duration-300 hover:shadow-[0_20px_44px_-24px_rgba(15,30,54,0.22)]"
-            >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--surface)]">
-                <Photo
-                  id={d.image}
-                  alt={`Атмосферный кадр: ${d.city}`}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
-                  reveal="none"
-                  className="h-full w-full transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
-                />
-                {d.featured ? (
-                  <span className="absolute left-3 top-3 rounded-full bg-white/92 px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-[var(--ink)] uppercase backdrop-blur-sm">
-                    Особая экспертиза
-                  </span>
-                ) : null}
-              </div>
+        {/* Зона Б: интерактивный индекс 7 направлений мира */}
+        <div className="mt-16 grid items-start gap-10 lg:mt-20 lg:grid-cols-12">
+          <ul className="lg:col-span-7">
+            {others.map((d, i) => {
+              const isDesktopActive = safeIdx === i;
+              const isMobileOpen = activeIdx === i;
 
-              <div className="flex flex-1 flex-col p-5">
-                <p className="text-[12px] font-medium text-[var(--aegean)]">{d.season}</p>
-                <h3 className="mt-1.5 text-[22px] font-semibold tracking-[-0.02em] text-[var(--ink)]">{d.city}</h3>
-                <p className="mt-2 text-[14px] leading-[1.55] text-[var(--ink-soft)]">{d.text}</p>
-
-                <div className="mt-auto pt-5">
-                  <p className="text-[15px] font-semibold text-[var(--ink)]">{d.price}</p>
-                  <p className="mt-0.5 text-[12px] text-[var(--ink-soft)]">ориентир бюджета</p>
+              return (
+                <li key={d.code} className="border-t border-[var(--ink)]/12 last:border-b">
                   <button
                     type="button"
-                    onClick={() => openLeadDialog(d)}
-                    className="mt-4 flex h-11 w-full cursor-pointer items-center justify-between rounded-full border border-[var(--ink)]/15 px-4 text-[14px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white"
+                    onMouseEnter={() => setActiveIdx(i)}
+                    onFocus={() => setActiveIdx(i)}
+                    onClick={() => handleRowClick(i, d)}
+                    aria-expanded={isMobileOpen}
+                    className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left md:py-5"
                   >
-                    Подобрать тур
-                    <span aria-hidden>→</span>
-                  </button>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
+                    <span className="flex min-w-0 items-baseline gap-4 md:gap-6">
+                      <span className="w-7 shrink-0 text-[12px] font-medium tracking-[0.08em] tabular-nums text-[var(--ink-soft)]">
+                        {d.code}
+                      </span>
+                      <span
+                        className={`truncate text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] sm:text-[23px] lg:text-[26px] ${
+                          isDesktopActive ? "lg:translate-x-2" : "group-hover:translate-x-2"
+                        }`}
+                      >
+                        {d.city}
+                      </span>
+                    </span>
 
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-[18px] bg-[var(--surface)] px-6 py-5">
-          <p className="text-[15px] leading-[1.55] text-[var(--ink-soft)]">
+                    <span className="flex shrink-0 items-center gap-3 md:gap-5">
+                      <span
+                        className={`text-[13px] font-medium tabular-nums transition-colors sm:text-[15px] ${
+                          isDesktopActive ? "lg:text-[var(--ink)]" : "text-[var(--ink-soft)]"
+                        } text-[var(--ink-soft)]`}
+                      >
+                        {d.price}
+                      </span>
+                      <span
+                        aria-hidden
+                        className={`grid size-10 shrink-0 place-items-center rounded-full border transition-all duration-300 ease-[var(--ease-expo)] ${
+                          isDesktopActive
+                            ? "lg:border-[var(--ink)] lg:bg-[var(--ink)] lg:text-white"
+                            : "border-[var(--ink)]/15 text-[var(--ink)] group-hover:border-[var(--ink)] group-hover:bg-[var(--ink)] group-hover:text-white"
+                        } ${isMobileOpen ? "max-lg:border-[var(--ink)] max-lg:bg-[var(--ink)] max-lg:text-white max-lg:rotate-90" : "border-[var(--ink)]/15 text-[var(--ink)]"}`}
+                      >
+                        →
+                      </span>
+                    </span>
+                  </button>
+
+                  {/* Раскрытие карточки внутри строки на мобильных устройствах (< lg) */}
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-300 ease-[var(--ease-expo)] lg:hidden ${
+                      isMobileOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="pb-6 pt-1">
+                        <Photo
+                          id={d.image}
+                          alt={`Атмосферный кадр: ${d.city}`}
+                          sizes="100vw"
+                          reveal="none"
+                          className="aspect-[16/10] w-full rounded-[16px] bg-[var(--surface)]"
+                        />
+                        <p className="mt-4 text-[13px] font-medium text-[var(--aegean)]">{d.season}</p>
+                        <p className="mt-1.5 text-[15px] leading-[1.55] text-[var(--ink-soft)]">{d.text}</p>
+                        <button
+                          type="button"
+                          onClick={() => openLeadDialog(d)}
+                          className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+                        >
+                          Подобрать тур
+                          <span aria-hidden>→</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+
+          {/* Sticky-фрейм справа на ПК */}
+          <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+28px)] lg:col-span-5 lg:block">
+            <div className="relative aspect-[4/4.3] overflow-hidden rounded-[24px] bg-[var(--surface)]">
+              {others.map((d, i) => {
+                const isActive = safeIdx === i;
+                return (
+                  <div
+                    key={d.code}
+                    aria-hidden={!isActive}
+                    className={`absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease-expo)] ${
+                      isActive ? "z-10 scale-100 opacity-100" : "pointer-events-none z-0 scale-[1.04] opacity-0"
+                    }`}
+                  >
+                    <Picture
+                      id={d.image}
+                      alt={`Атмосферный кадр: ${d.city}`}
+                      sizes="(min-width: 1024px) 40vw, 100vw"
+                      className="block h-full w-full"
+                    />
+                  </div>
+                );
+              })}
+
+              <div
+                aria-hidden
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#0f1e36]/65 via-[#0f1e36]/18 to-transparent"
+              />
+
+              <div className="liquid-glass-dark absolute inset-x-4 bottom-4 z-20 rounded-[18px] p-5 text-white">
+                <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-white/85">
+                  {activeDest.season}
+                </p>
+                <p className="mt-1.5 text-[15px] leading-[1.5] text-white/95">{activeDest.text}</p>
+                <button
+                  type="button"
+                  onClick={() => openLeadDialog(activeDest)}
+                  className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[14px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
+                >
+                  Подобрать тур
+                  <span aria-hidden>→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Нижняя строка под списком без серой коробки */}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ink)]/10 pt-6">
+          <p className="max-w-[48rem] text-[15px] leading-[1.6] text-[var(--ink-soft)]">
             <strong className="font-medium text-[var(--ink)]">Нужна другая страна?</strong> Организуем поездки на Кубу, в Мексику, на Гавайи, в Европу или соберём комбинированный маршрут из нескольких городов и отелей.
           </p>
           <button
             type="button"
             onClick={() => openLeadDialog()}
-            className="inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-6 text-[14px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+            className="link-draw inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-[15px] font-medium text-[var(--ink)]"
           >
             Обсудить запрос
             <span aria-hidden>→</span>

@@ -161,6 +161,15 @@ select {
     opacity: 0;
   }
 
+  /* Горизонтальная прорисовка оси Process слева направо */
+  [data-reveal="line-x"] {
+    transform-origin: left;
+    transition: transform 900ms var(--ease-expo);
+  }
+  .js [data-reveal="line-x"]:not([data-in]) {
+    transform: scaleX(0);
+  }
+
   .photo {
     position: relative;
     overflow: hidden;
@@ -262,6 +271,17 @@ select {
       inset 0 -1px 0 0 rgba(15, 30, 54, 0.05);
   }
 
+  /* Тёмная стеклянная overlay-плашка поверх фотографий */
+  .liquid-glass-dark {
+    background: linear-gradient(155deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.1) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.48),
+      0 20px 44px -18px rgba(15, 30, 54, 0.42);
+  }
+
   /* Чистые минималистичные плейсхолдеры */
   .tone-portrait {
     background:
@@ -280,6 +300,22 @@ select {
   }
   .tone-hotel-4 {
     background: linear-gradient(180deg, #edf3f8 0%, #cfe2f0 55%, #7baec9 100%);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .liquid-glass,
+  .liquid-glass[data-scrolled="true"] {
+    background: rgba(255, 255, 255, 0.96);
+    border-color: rgba(15, 30, 54, 0.14);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .liquid-glass-dark {
+    background: rgba(15, 30, 54, 0.92);
+    border-color: rgba(255, 255, 255, 0.24);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 
