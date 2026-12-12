@@ -102,7 +102,6 @@ export function QuickLeadForm({ source, destination }: { source: "hero" | "proce
       <div className="mt-3">
         <ContactFields
           key={contactVersion}
-          editorial={editorial}
           inputClass={input}
           labelClass="block text-[14px] font-medium"
           error={contactError}

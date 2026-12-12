@@ -1,21 +1,20 @@
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { RevealObserver } from "@/components/motion/RevealObserver";
 import { Header } from "@/components/ui/Header";
-import { Hero } from "@/components/sections/Hero";
-import { FlightStory } from "@/components/story/FlightStory";
+import { HeroFlight } from "@/components/sections/HeroFlight";
 import { Marquee } from "@/components/ui/Marquee";
-import { DepartureBoard, Formats } from "@/components/sections/Formats";
-import { Natalia } from "@/components/sections/Natalia";
-import { TurkishTiles } from "@/components/sections/TurkishTiles";
+import { AboutNatalia } from "@/components/sections/AboutNatalia";
+import { Destinations } from "@/components/sections/Destinations";
+import { Formats } from "@/components/sections/Formats";
+import { VisualBreak } from "@/components/sections/VisualBreak";
+import { Cases } from "@/components/sections/Cases";
 import { HotelReviews, Letters } from "@/components/sections/Reviews";
 import { Process } from "@/components/sections/Process";
 import { Lead, LeadDialog } from "@/components/sections/Lead";
 import { Footer } from "@/components/sections/Footer";
-import { SectionIndex } from "@/components/ui/SectionIndex";
-import { ScrollHint } from "@/components/ui/ScrollHint";
 import { StickyCta } from "@/components/ui/StickyCta";
 
-const PLACES = ["Анталия", "Каппадокия", "Бодрум", "Стамбул", "Эгейское побережье"];
+const PLACES = ["Турция", "ОАЭ · Дубай", "Египет", "Мальдивы", "Таиланд", "Вьетнам", "Тунис", "Китай", "Индивидуальные маршруты"];
 
 export default function Home() {
   return (
@@ -23,29 +22,34 @@ export default function Home() {
       <SmoothScroll />
       <RevealObserver />
       <Header />
-      <SectionIndex />
       <main id="main">
-        <Hero />
-        <FlightStory />
-        <Marquee items={PLACES} className="display border-y border-[var(--ink)]/12 bg-[var(--paper)] py-5 text-[clamp(3.6rem,10vw,10rem)] leading-[1.05] md:py-8" />
-        <DepartureBoard />
-        <Formats />
-        <TurkishTiles />
-        <Natalia />
-        <HotelReviews />
-        <Process />
-        <Letters />
+        {/* 1. Анимационный первый экран: крыло самолёта → облака → яркий берег моря → «шторка» вверх */}
+        <HeroFlight />
+
+        {/* Компактная минималистичная бегущая строка направлений */}
         <Marquee
           items={PLACES}
-          dir={-1}
-          starClass="text-[var(--ink)]"
-          className="display bg-[var(--sky)] py-3 text-[clamp(2.4rem,5vw,4.8rem)] leading-[1.1] md:py-4"
+          starClass="text-[var(--aegean)]"
+          className="border-y border-[var(--ink)]/10 bg-white py-3.5 text-[15px] font-medium tracking-[-0.01em] text-[var(--ink)] md:py-4 md:text-[17px]"
         />
+
+        {/* 2–4. Спокойные чистые экраны на белом и светлом фоне */}
+        <Destinations />
+        <AboutNatalia />
+        <Formats />
+
+        {/* 5. Яркий полноэкранный визуальный акцент */}
+        <VisualBreak />
+
+        {/* 6–9. Кейсы-истории, живые обзоры, слайдер отзывов, процесс и чистая форма */}
+        <Cases />
+        <HotelReviews />
+        <Letters />
+        <Process />
         <Lead />
       </main>
       <Footer />
       <StickyCta />
-      <ScrollHint />
       <LeadDialog />
     </>
   );

@@ -7,8 +7,7 @@ import { scroller, scrollToId } from "@/lib/scroll";
 import { CtaButton } from "./CtaButton";
 
 /**
- * Шапка: всегда на месте (кнопка заявки доступна на всём пути).
- * Активный раздел отмечается кирпичной точкой. На телефоне — раскрывающееся меню.
+ * Чистая светлая шапка-капсула. Всегда доступна на пути пользователя.
  */
 export function Header() {
   const [open, setOpen] = useState(false);
@@ -17,7 +16,6 @@ export function Header() {
   const panel = useRef<HTMLDivElement>(null);
   const nextAnchor = useRef<string | null>(null);
 
-  // Какой раздел сейчас в центре экрана.
   useEffect(() => {
     const els = [...NAV.map((n) => n.id), LEAD_ID].map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     const io = new IntersectionObserver(
@@ -33,7 +31,6 @@ export function Header() {
     return () => io.disconnect();
   }, []);
 
-  // Пока меню открыто, блокируем скролл и возвращаем фокус на кнопку после закрытия.
   useEffect(() => {
     if (!open) return;
     const main = document.getElementById("main");
@@ -86,23 +83,22 @@ export function Header() {
         </defs>
       </svg>
       {open && <div aria-hidden className="pointer-events-auto fixed inset-0 bg-[var(--ink)]/20 md:hidden" onClick={() => setOpen(false)} />}
-      <div className="pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1180px] items-center justify-between gap-3 rounded-full border border-[var(--ink)]/12 bg-[var(--paper)]/95 pr-1.5 pl-4 shadow-[0_8px_28px_-12px_rgba(19,41,75,0.38),inset_0_1px_0_var(--white)] backdrop-blur-md md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6">
+      <div className="pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1220px] items-center justify-between gap-3 rounded-full border border-[var(--ink)]/10 bg-white/90 pr-1.5 pl-4 shadow-[0_8px_28px_-14px_rgba(15,30,54,0.22)] backdrop-blur-md md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6">
         <a href="#main" onClick={open ? onMenuClick : undefined} className="flex h-11 w-fit shrink-0 items-center gap-3 rounded-full whitespace-nowrap" aria-label="Fashion Tours — в начало">
-          <Image src={asset("/media/fashion-tours-logo.webp")} alt="" width={420} height={286} unoptimized loading="eager" className="h-11 w-auto md:h-[54px]" style={{ filter: "url(#fashion-tours-paper-cutout)" }} />
-          <span className="hidden border-l border-[var(--ink)]/18 pl-3 text-[10px] font-semibold tracking-[0.14em] text-[var(--ink-soft)] uppercase lg:inline">Турция</span>
+          <Image src={asset("/media/fashion-tours-logo.webp")} alt="Fashion Tours" width={420} height={286} unoptimized loading="eager" className="h-10 w-auto md:h-12" style={{ filter: "url(#fashion-tours-paper-cutout)" }} />
         </a>
 
-        <nav aria-label="Основное меню" className="hidden items-center gap-1 md:flex lg:gap-2">
+        <nav aria-label="Основное меню" className="hidden items-center gap-1 md:flex lg:gap-1.5">
           {NAV.map((n) => (
             <a
               key={n.id}
               href={`#${n.id}`}
               aria-current={active === n.id ? "location" : undefined}
-              className={`relative flex h-11 items-center rounded-full px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors lg:px-5 ${active === n.id ? "bg-[var(--ink)]/6 text-[var(--ink)]" : "text-[var(--ink-soft)] hover:bg-[var(--ink)]/5 hover:text-[var(--ink)]"}`}
+              className={`relative flex h-10 items-center rounded-full px-3.5 text-[14px] font-medium whitespace-nowrap transition-colors lg:px-4 ${active === n.id ? "bg-[var(--ink)]/6 text-[var(--ink)]" : "text-[var(--ink-soft)] hover:bg-[var(--ink)]/5 hover:text-[var(--ink)]"}`}
             >
               <span
                 aria-hidden
-                className={`absolute bottom-1.5 left-1/2 size-[4px] -translate-x-1/2 rounded-full bg-[var(--brick)] transition-transform duration-200 ${active === n.id ? "scale-100" : "scale-0"}`}
+                className={`absolute bottom-1.5 left-1/2 size-[4px] -translate-x-1/2 rounded-full bg-[var(--aegean)] transition-transform duration-200 ${active === n.id ? "scale-100" : "scale-0"}`}
               />
               {n.label}
             </a>
@@ -116,7 +112,7 @@ export function Header() {
         <button
           ref={btn}
           type="button"
-          className="flex h-11 min-w-11 items-center gap-2.5 rounded-full bg-[var(--ink)] px-3.5 text-[14px] font-medium text-[var(--paper)] md:hidden"
+          className="flex h-11 min-w-11 items-center gap-2.5 rounded-full bg-[var(--ink)] px-3.5 text-[14px] font-medium text-white md:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
@@ -135,22 +131,26 @@ export function Header() {
         hidden={!open}
         data-lenis-prevent
         onClick={onMenuClick}
-        className="pointer-events-auto fixed inset-x-3 top-[calc(var(--header-h)+8px)] max-h-[calc(100dvh-var(--header-h)-20px-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[28px] border border-[var(--ink)]/12 bg-[var(--paper)] px-5 pt-4 pb-5 shadow-[0_16px_48px_-16px_rgba(19,41,75,0.34)] md:hidden"
+        className="pointer-events-auto fixed inset-x-3 top-[calc(var(--header-h)+8px)] max-h-[calc(100dvh-var(--header-h)-20px-env(safe-area-inset-bottom))] overflow-y-auto overscroll-contain rounded-[24px] border border-[var(--ink)]/10 bg-white px-5 pt-4 pb-5 shadow-[0_16px_48px_-16px_rgba(15,30,54,0.28)] md:hidden"
       >
         <ul>
           {NAV.map((n) => (
-            <li key={n.id} className="border-b border-[var(--ink)]/12">
-              <a href={`#${n.id}`} aria-current={active === n.id ? "location" : undefined} className="display flex min-h-14 items-center rounded-md py-3 text-[28px]">
+            <li key={n.id} className="border-b border-[var(--ink)]/10">
+              <a href={`#${n.id}`} aria-current={active === n.id ? "location" : undefined} className="flex min-h-14 items-center rounded-md py-3 text-[22px] font-medium text-[var(--ink)]">
                 {n.label}
               </a>
             </li>
           ))}
         </ul>
         <div className="mt-5">
-          <CtaButton className="w-full" magnetic={false} onOpenDialog={() => {
-            setOpen(false);
-            requestAnimationFrame(() => openLeadDialog());
-          }} />
+          <CtaButton
+            className="w-full"
+            magnetic={false}
+            onOpenDialog={() => {
+              setOpen(false);
+              requestAnimationFrame(() => openLeadDialog());
+            }}
+          />
         </div>
       </div>
     </header>

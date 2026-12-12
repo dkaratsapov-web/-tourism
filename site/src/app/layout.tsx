@@ -1,54 +1,45 @@
 import type { Metadata, Viewport } from "next";
-import { Noto_Serif_Display, Onest } from "next/font/google";
+import { Onest } from "next/font/google";
 import "./globals.css";
 
-// Антиква мастхеда и заголовков: оси ширины (wdth 62,5–100) и насыщенности, прямое и курсивное начертание.
-const display = Noto_Serif_Display({
-  variable: "--font-display-face",
-  subsets: ["latin", "cyrillic"],
-  style: ["normal", "italic"],
-  axes: ["wdth"],
-  display: "swap",
-});
-
-// Гротеск для текста и служебных строк. latin-ext — для турецких букв в штампах (İ, Ş).
-const text = Onest({
+const onest = Onest({
   variable: "--font-text",
-  subsets: ["latin", "latin-ext", "cyrillic"],
+  subsets: ["latin", "cyrillic"],
+  weight: ["300", "400", "500", "600", "700"],
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Fashion Tours — отдых и маршруты по Турции",
+  title: "Fashion Tours — подбор туров и индивидуальных путешествий по всему миру",
   description:
-    "Онлайн-турагентство Натальи: отели на побережье и индивидуальные маршруты по Турции — Анталия, Эгейское побережье, Бодрум, Каппадокия, Стамбул.",
+    "Онлайн-турагентство Fashion Tours Натальи: отдых под ключ по всему миру — Турция, ОАЭ, Египет, Мальдивы, Таиланд, Вьетнам, Тунис, Китай и индивидуальные маршруты.",
   openGraph: {
-    title: "Fashion Tours — ваш отдых в Турции",
-    description: "Отели на побережье и маршруты по стране: Каппадокия, Эгейское побережье, Бодрум, Стамбул.",
+    title: "Fashion Tours — отдых по всему миру под ключ",
+    description:
+      "Подбор отелей, перелётов, трансферов и сложных маршрутов по всему миру. Особая экспертиза по Турции.",
     locale: "ru_RU",
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f3ec",
+  themeColor: "#ffffff",
   colorScheme: "light",
   viewportFit: "cover",
 };
 
-// Класс js ставится до первой отрисовки: скрытые начальные состояния анимаций действуют только при живом JavaScript.
 const JS_FLAG = "document.documentElement.classList.add('js')";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="ru" className={`${display.variable} ${text.variable} antialiased`} suppressHydrationWarning>
+    <html lang="ru" className={`${onest.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: JS_FLAG }} />
       </head>
       <body>
         <a
           href="#main"
-          className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-[var(--ink)] px-5 py-3 text-sm font-medium text-[var(--paper)] transition-transform focus-visible:translate-y-0"
+          className="fixed left-3 top-3 z-[100] -translate-y-24 rounded-full bg-[var(--ink)] px-5 py-3 text-sm font-medium text-white transition-transform focus-visible:translate-y-0"
         >
           Перейти к содержанию
         </a>

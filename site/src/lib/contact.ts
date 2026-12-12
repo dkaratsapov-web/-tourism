@@ -1,15 +1,15 @@
 export const CONTACT_LABELS = {
-  phone: "Телефон",
   telegram: "Telegram",
-  email: "Почта",
+  max: "MAX",
+  phone: "Телефон",
 } as const;
 
 export type ContactMethod = keyof typeof CONTACT_LABELS;
 
 export const CONTACT_ERRORS: Record<ContactMethod, string> = {
+  telegram: "Введите имя в Telegram (например @username) или номер телефона.",
+  max: "Введите номер телефона для связи в MAX.",
   phone: "Введите 10 цифр номера после +7.",
-  telegram: "Введите имя Telegram латиницей, от 5 до 32 символов.",
-  email: "Введите адрес электронной почты.",
 };
 
 export function phoneDigits(value: string) {
@@ -35,11 +35,16 @@ export function readContact(data: FormData) {
   const method = data.get("contactMethod");
   const raw = String(data.get("contact") ?? "").trim();
   if (method === "telegram") {
+    const digits = phoneDigits(raw);
+    if (digits.length === 10 && !/[a-zA-Z]/.test(raw)) {
+      return { method, value: `+7${digits}` } as const;
+    }
     const username = telegramUsername(raw);
     return { method, value: /^[a-zA-Z][a-zA-Z0-9_]{4,31}$/.test(username) ? `@${username}` : "" } as const;
   }
-  if (method === "email") {
-    return { method, value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw) ? raw : "" } as const;
+  if (method === "max") {
+    const digits = phoneDigits(raw);
+    return { method, value: digits.length === 10 ? `+7${digits}` : "" } as const;
   }
   const digits = phoneDigits(raw);
   return { method: "phone", value: digits.length === 10 ? `+7${digits}` : "" } as const;

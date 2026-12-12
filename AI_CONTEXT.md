@@ -1,48 +1,42 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
 - **Обновлено:** 2026-12-13
-- **Кем:** Antigravity (сессия первичного подключения и развёртывания окружения)
-- **Активная ветка:** `claude/youthful-noether-s4q0b3` (последний коммит до этого файла: `d2bb38d`)
+- **Кем:** Antigravity (пересборка главной v2 по итогам встречи 08.12.2026)
+- **Активная ветка:** `claude/youthful-noether-s4q0b3`
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
 > ⚠️ **Репозиторий ПУБЛИЧНЫЙ.** Никогда не коммитить записи диалогов с клиентом, расшифровки интервью, личные данные туристов, контакты без согласия и секреты (`materials/` и `.env*` в `.gitignore`).
 
-## О проекте
-- **Суть:** Премиальный брендовый сайт онлайн-турагентства **Fashion Tours** (лицо бренда — Наталья, голос — «мы», фокус — Турция и индивидуальные маршруты: Каппадокия, Эгейское побережье, Бодрум, Стамбул).
-- **Утверждённая концепция:** Направление А «Бортовой журнал» в модной редакционной подаче (fashion-журнал, дерзко, ритмично, точно) — см. `docs/concept/decision.md` и `docs/concept/storyboard.md`.
-- **Стек (`site/`):** Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS 4, GSAP 3.15 + ScrollTrigger, Lenis, Motion, Three.js / React Three Fiber (`@react-three/fiber`, `@react-three/drei`), Zod.
-- **Подробные правила и запреты:** `CLAUDE.md` (в корне) и `site/AGENTS.md`.
+## О проекте (концепция v2 — `docs/concept/decision-v2.md`)
+- **Суть:** Премиальный брендовый сайт онлайн-турагентства **Fashion Tours** (основатель — Наталья, ~15 лет опыта, команда). Работают **по всему миру** (Турция, ОАЭ/Дубай, Египет, Мальдивы, Таиланд, Вьетнам, Тунис, Китай и индивидуальные маршруты); **Турция** подсвечивается как особая флагманская экспертиза (4 года жизни, ~120 дней в году в стране).
+- **Дизайн v2:** чистый светлый минимализм (`#FFFFFF` + `#F5F7FA`), единый гротеск без засечек **`Onest`**, яркие полноэкранные фотографии, без тяжёлых текстур и журнального декора.
+- **Анимация и ритм:** 1-й экран `HeroFlight` (крыло самолёта → облака → яркий берег моря → переход «шторкой» вверх), затем компактная бегущая строка, 3 чистых спокойных экрана (`Destinations`, `AboutNatalia`, `Formats`), полноэкранный эмоциональный акцент (`VisualBreak`), реальный сторителлинг-кейс (`Cases`), видеообзоры (`HotelReviews`), слайдер отзывов (`Letters`), 4 шага (`Process`), чистая форма (`Lead` — только **Telegram, MAX и телефон**, без email).
+- **Стек (`site/`):** Next.js 16 (App Router), React 19, TypeScript 5, Tailwind CSS 4, GSAP 3.15 + ScrollTrigger, Lenis, Motion, Three.js / React Three Fiber, Zod.
 
 ## Команды сборки, проверок и инструментов
 - **Разработка / сборка:**
   - `cd site && npm run dev`
-  - `cd site && npm run lint && npm run build`
-  - Статический экспорт для GitHub Pages (`basePath: "/-tourism"`): `cd site && npm run build:pages`
+  - `cd site && npm run lint && npm run build && npm run build:pages`
 - **Браузерный аудит (Playwright + Chromium):**
   - `node tools/web/audit.cjs http://localhost:3000 --out .out/audit/local --frames 12`
 - **Контакт-листы кадров (ПК и телефон):**
   - `.venv/bin/python tools/web/contact_sheet.py .out/audit/local --device desktop`
   - `.venv/bin/python tools/web/contact_sheet.py .out/audit/local --device mobile`
-- **Оптимизация медиа Higgsfield + манифест размеров (`CLS = 0`):**
-  - `.venv/bin/python tools/web/media_variants.py`
-- **Парсинг референсов:**
-  - `.venv/bin/python tools/web/scrape.py <url> [--render] [--json]`
-- **Генерация атмосферных сцен:** `tools/higgsfield/generate.sh` (`higgsfield` CLI установлен в `~/.local/bin/higgsfield`).
+- **Оптимизация медиа Higgsfield + манифест размеров:** `.venv/bin/python tools/web/media_variants.py`
 
 ## Развёрнутый плагин Antigravity (`fashion-tours`)
 - Расположение: `~/.gemini/config/plugins/fashion-tours/`
-- **6 профильных агентов:** `ft-creative-director`, `ft-web-designer`, `ft-copywriter-cro`, `ft-backend-dev`, `ft-qa-tester`, `ft-media-producer`.
-- **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов уникального анимированного веб-дизайна и моушна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`). Дополнительно в системе уже активны `cg-web-animate`, `animate`, `claude-web-skills`, `design-taste-frontend`, `high-end-visual-design`, `higgsfield-*`, `cro`, `copywriting`, `stop-slop`.
+- **6 агентов:** `ft-creative-director`, `ft-web-designer`, `ft-copywriter-cro`, `ft-backend-dev`, `ft-qa-tester`, `ft-media-producer`.
+- **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
-## Текущее состояние и последние изменения
-- **2026-12-13:** Подключён репозиторий, установлены зависимости `site/node_modules`, создан `.venv` (`pillow`, `httpx`, `trafilatura`, `selectolax`, `beautifulsoup4`, `lxml`, `playwright`), установлен Playwright + Chromium для `tools/web/audit.cjs`, развёрнут плагин `fashion-tours` (6 агентов + 18 скиллов + правила).
-- **До 2026-12-13 (ветка `claude/youthful-noether-s4q0b3`):** собран интерактивный прототип главной в `site/src/` (Hero, FlightStory + 3D CloudFlight, Formats со SplitFlap, TurkishTiles с переворотом 9 изразцов, Natalia, Reviews, Process, Lead-талон, Marquee, Stamp, StickyCta).
+## Последние изменения
+- **2026-12-13 (v2):** Разобраны записи встречи 08.12.2026 (локально в `materials/`). Создан `docs/concept/decision-v2.md`. Пересобрана главная страница под v2:
+  - новый 1-й экран `HeroFlight.tsx` (самолёт → облака → яркий берег моря → «шторка»);
+  - единый гротеск `Onest` (`layout.tsx`, `globals.css`), чистый белый/светлый минимализм без текстур и засечек;
+  - новые секции `Destinations.tsx` (8 направлений мира с ориентирами цен), `AboutNatalia.tsx` (бренд + Наталья + экспертиза по Турции), `VisualBreak.tsx`, `Cases.tsx` (реальный антикризисный кейс круиза в Дубае + 2 слота);
+  - обновлены `Formats.tsx`, `Reviews.tsx` (слайдер отзывов), `Process.tsx`, `Lead.tsx`, `ContactFields.tsx`, `Header.tsx`, `Footer.tsx`; убран Email (оставлены Telegram, MAX и телефон); убраны `TurkishTiles` (Изник) и сцена «Сборы».
 
-## Принятые решения и жёсткие запреты
-- Не выдумывать отзывы, кейсы, цифры, рейтинги, награды, состав команды.
-- Запрещены формулировки: «24/7», «ответим за час», «все отели проверены лично», «лучшая цена», «апгрейд каждому», «гарантируем», «работаем только от N ₽», связь с отелем Fashion TV.
-- Без скролл-джекинга; `prefers-reduced-motion` обязателен; кнопка заявки доступна на всём пути; LCP < 2.5 s, CLS ≈ 0, 60 fps.
-
-## Следующие шаги
-1. Получить и разобрать запись диалога с клиентом (Натальей) — сохранить выводы без ПДн, уточнить фактуру, акценты, тексты и требования к дизайну/анимациям.
-2. Заменить плейсхолдеры реальными материалами и доработать сайт по итогам диалога.
+## Незавершённые задачи и ожидания от клиента
+1. Получить от Натальи: реальные портреты, ~10 скриншотов переписок-отзывов, 2–3 дополнительных кейса, короткие видеообзоры/Reels отелей, актуальные ссылки на Telegram и MAX, реквизиты и политику 152-ФЗ.
+2. По желанию — сгенерировать в Higgsfield индивидуальные атмосферные фото для ОАЭ, Мальдив, Азии и Египта в карточках `Destinations`.
+3. На 2-ю итерацию — вынести виджет поиска туров (типа Слетать.ру) на отдельную страницу и настроить серверный приём заявок при переезде на VPS.

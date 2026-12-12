@@ -1,41 +1,109 @@
 /**
- * Общие константы сайта. Всё, что зависит от Натальи и ещё не подтверждено, собрано здесь.
+ * Общие константы сайта Fashion Tours (концепция v2).
+ * Все контакты, которые ещё уточняются у Натальи, вынесены сюда.
  */
 
-/**
- * Ссылка на Telegram для заявок. Уточнить у Натальи: личный аккаунт или рабочий бот.
- * Пока сайт на GitHub Pages (без сервера), форма собирает текст и открывает эту ссылку.
- */
 export const TELEGRAM_URL = "https://t.me/";
+export const MAX_URL = "https://max.ru/";
 
-/** Собирает ссылку на Telegram с заполненным текстом сообщения. */
 export function telegramLink(text: string) {
   return `${TELEGRAM_URL}?text=${encodeURIComponent(text)}`;
 }
 
-/** Якорь блока заявки — на него ведут все кнопки «Обсудить поездку». */
 export const LEAD_ID = "zayavka";
-
-/** Публичный адрес обработчика заявок. Секреты отправки хранятся в обработчике. */
 export const LEAD_ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
-
 export const LEAD_DIALOG_ID = "trip-dialog";
 export const LEAD_DIALOG_EVENT = "ft:open-lead-dialog";
 
-/** Пункты основного меню. */
 export const NAV = [
+  { id: "napravleniya", label: "Направления" },
+  { id: "natalia", label: "О нас" },
   { id: "formaty", label: "Форматы" },
-  { id: "obzory", label: "Обзоры" },
-  { id: "kak-rabotaem", label: "Как мы работаем" },
-  { id: "pisma", label: "Отзывы" },
+  { id: "kejsy", label: "Кейсы" },
+  { id: "otzyvy", label: "Отзывы" },
 ] as const;
 
-/** Направления — общие для табло вылетов и чипов формы. */
 export const DESTINATIONS = [
-  { code: "AYT", city: "АНТАЛИЯ", chip: "Анталия и побережье", text: "Отели на побережье" },
-  { code: "BJV", city: "БОДРУМ", chip: "Эгейское побережье", text: "Эгейское побережье" },
-  { code: "NAV", city: "КАППАДОКИЯ", chip: "Каппадокия", text: "Маршрут по стране" },
-  { code: "IST", city: "СТАМБУЛ", chip: "Стамбул", text: "Город и сочетание с морем" },
+  {
+    code: "TR",
+    city: "Турция",
+    chip: "Турция",
+    price: "от 180 000 ₽ на двоих",
+    season: "Май — ноябрь · круглый год Стамбул",
+    text: "Анталия, Бодрум, Эгейское побережье, Каппадокия и Стамбул. Особая экспертиза агентства.",
+    featured: true,
+    image: "hero-aegean" as const,
+  },
+  {
+    code: "AE",
+    city: "ОАЭ · Дубай",
+    chip: "ОАЭ (Дубай)",
+    price: "от 200 000 ₽ на двоих",
+    season: "Октябрь — май",
+    text: "Пляжные и городские отели Дубая, Абу-Даби и Рас-эль-Хаймы, семейный и деловой отдых.",
+    featured: false,
+    image: "story-terrace" as const,
+  },
+  {
+    code: "EG",
+    city: "Египет",
+    chip: "Египет",
+    price: "от 150 000 ₽ на двоих",
+    season: "Круглый год",
+    text: "Шарм-эль-Шейх и Хургада: бухты без ветра, коралловые рифы и проверенные семейные отели.",
+    featured: false,
+    image: "story-coast" as const,
+  },
+  {
+    code: "MV",
+    city: "Мальдивы",
+    chip: "Мальдивы",
+    price: "от 380 000 ₽ на двоих",
+    season: "Ноябрь — апрель",
+    text: "Острова-резорты, виллы у воды, гидросамолёт и спокойный отдых для пар и семей.",
+    featured: false,
+    image: "format-coast" as const,
+  },
+  {
+    code: "TH",
+    city: "Таиланд",
+    chip: "Таиланд",
+    price: "от 260 000 ₽ на двоих",
+    season: "Ноябрь — апрель",
+    text: "Пхукет, Самуи, Као Лак и Бангкок — сочетание пляжей, экскурсий и гастрономии.",
+    featured: false,
+    image: "format-family" as const,
+  },
+  {
+    code: "VN",
+    city: "Вьетнам",
+    chip: "Вьетнам",
+    price: "от 210 000 ₽ на двоих",
+    season: "Зима — весна",
+    text: "Фукуок, Нячанг и Дананг: тёплое море в несезон и комфортные семейные курорты.",
+    featured: false,
+    image: "format-route" as const,
+  },
+  {
+    code: "TN",
+    city: "Тунис",
+    chip: "Тунис",
+    price: "от 170 000 ₽ на двоих",
+    season: "Май — октябрь",
+    text: "Средиземноморские песчаные пляжи, талассотерапия и спокойный курортный формат.",
+    featured: false,
+    image: "format-istanbul" as const,
+  },
+  {
+    code: "CN",
+    city: "Китай · Хайнань",
+    chip: "Китай",
+    price: "от 220 000 ₽ на двоих",
+    season: "Октябрь — май",
+    text: "Тропический остров Хайнань, термальные источники и комбинированные маршруты с мегаполисами.",
+    featured: false,
+    image: "format-cappadocia" as const,
+  },
 ] as const;
 
 export type TripDestination = (typeof DESTINATIONS)[number];
@@ -44,5 +112,4 @@ export function openLeadDialog(destination?: TripDestination) {
   window.dispatchEvent(new CustomEvent(LEAD_DIALOG_EVENT, { detail: destination }));
 }
 
-/** Путь к файлу из public/ с учётом basePath GitHub Pages. */
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
