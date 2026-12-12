@@ -34,7 +34,7 @@
   - новый 1-й экран `HeroFlight.tsx` (самолёт → облака → яркий берег моря → «шторка»);
   - единый гротеск `Onest` (`layout.tsx`, `globals.css`), чистый белый/светлый минимализм без текстур и засечек;
   - новые секции `Destinations.tsx` (8 направлений мира с ориентирами цен), `AboutNatalia.tsx` (бренд + Наталья + экспертиза по Турции), `VisualBreak.tsx`, `Cases.tsx` (реальный антикризисный кейс круиза в Дубае + 2 слота);
-  - обновлены `Formats.tsx`, `Reviews.tsx` (слайдер отзывов), `Process.tsx`, `Lead.tsx`, `ContactFields.tsx`, `Header.tsx`, `Footer.tsx`; убран Email (оставлены Telegram, MAX и телефон); убраны `TurkishTiles` (Изник) и сцена «Сборы».
+  - обновлены `Formats.tsx`, `Reviews.tsx` (слайдер отзывов), `Process.tsx`, `Lead.tsx`, `ContactFields.tsx`, `Header.tsx` (эффект Apple iOS Liquid Glass с адаптацией при скролле), `Footer.tsx`; убран Email (оставлены Telegram, MAX и телефон); убраны `TurkishTiles` (Изник) и сцена «Сборы».
 
 ## Незавершённые задачи и ожидания от клиента
 1. Получить от Натальи: реальные портреты, ~10 скриншотов переписок-отзывов, 2–3 дополнительных кейса, короткие видеообзоры/Reels отелей, актуальные ссылки на Telegram и MAX, реквизиты и политику 152-ФЗ.
