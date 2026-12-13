@@ -103,36 +103,37 @@ export function HeroFlight() {
         },
       });
 
-      // Шаг 1 (0.00 – 0.34): логотип, подпись и кольца компаса чисто уходят в мягкий расфокус на белом фоне
-      // ДО открытия шторки иллюминатора — ноль грязного наложения тёмных букв на синее небо.
-      tl.to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.24, ease: "power2.in" }, 0.01)
+      // Шаг 1 (0.00 – 0.34): логотип, подпись и кольца компаса чисто уходят в мягкий расфокус на сплошном белом фоне
+      // (пока data-logo-veil непрозрачен, иллюминатор сзади на 100% скрыт).
+      tl.to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 0.01)
         .fromTo(
           q("[data-logo-mark]"),
           { scale: 1, filter: "blur(0px)", opacity: 1 },
-          { scale: 1.28, filter: "blur(22px)", opacity: 0, duration: 0.32, ease: "power2.inOut" },
+          { scale: 1.28, filter: "blur(22px)", opacity: 0, duration: 0.26, ease: "power2.inOut" },
           0.02,
         )
         .fromTo(
           q("[data-compass-rings]"),
           { scale: 1, rotate: 0, opacity: 1 },
-          { scale: 1.55, rotate: 18, opacity: 0, duration: 0.36, ease: "power2.inOut" },
+          { scale: 1.55, rotate: 18, opacity: 0, duration: 0.28, ease: "power2.inOut" },
           0.02,
         )
-        .set(q("[data-logo-foreground], [data-logo-veil]"), { autoAlpha: 0 }, 0.38);
+        .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.16, ease: "power2.inOut" }, 0.22)
+        .set(q("[data-logo-foreground]"), { autoAlpha: 0 }, 0.32);
 
-      // Шаг 2 (0.16 – 0.72): на белой обшивке проявляется объёмная рама вертикального иллюминатора,
+      // Шаг 2 (0.22 – 0.74): после растворения логотипа проявляется объёмная рама вертикального иллюминатора,
       // и его матовая шторка плавно поднимается вверх, открывая за стеклом крыло и утреннее небо.
       tl.fromTo(
-        q("[data-window-bezel]"),
-        { opacity: 0, scale: 0.94 },
-        { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out" },
-        0.16,
+        q("[data-window-bezel], [data-window-glass]"),
+        { opacity: 0 },
+        { opacity: 1, duration: 0.18, ease: "power2.out" },
+        0.22,
       )
         .fromTo(
           q("[data-window-shade]"),
           { yPercent: 0 },
           { yPercent: -104, duration: 0.44, ease: "power2.inOut" },
-          0.28,
+          0.32,
         )
         .fromTo(
           q("[data-wing] [data-photo-in]"),
@@ -440,7 +441,7 @@ export function HeroFlight() {
                 {/* Оптический блик и внутренний резиновый кант двойного стекла */}
                 <div
                   data-window-glass
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(132deg,rgba(255,255,255,0.34)_0%,rgba(255,255,255,0.06)_34%,transparent_58%)] shadow-[inset_0_0_0_2px_rgba(15,30,54,0.22),inset_0_12px_26px_rgba(15,30,54,0.28)]"
+                  className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(132deg,rgba(255,255,255,0.34)_0%,rgba(255,255,255,0.06)_34%,transparent_58%)] opacity-0 shadow-[inset_0_0_0_2px_rgba(15,30,54,0.22),inset_0_12px_26px_rgba(15,30,54,0.28)]"
                 >
                   {/* Крошечное компенсационное отверстие внизу двойного стекла иллюминатора */}
                   <span className="absolute bottom-3.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white/55 shadow-[0_0_2px_rgba(15,30,54,0.4)]" />
@@ -471,8 +472,8 @@ export function HeroFlight() {
             </div>
           </div>
 
-          {/* Стартовые кольца-компас и мягкий небесный ореол на белом экране */}
-          <div data-logo-veil aria-hidden className="pointer-events-none absolute inset-0 z-[22] overflow-hidden">
+          {/* Стартовый сплошной белый экран с кольцами-компасом и мягким ореолом (на 100% перекрывает иллюминатор до скролла) */}
+          <div data-logo-veil aria-hidden className="pointer-events-none absolute inset-0 z-[22] overflow-hidden bg-white">
             <div className="animate-ambient-drift absolute left-1/2 top-1/2 h-[64vw] w-[64vw] max-h-[700px] max-w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.22)_0%,rgba(169,205,235,0.05)_50%,transparent_72%)]" />
             <div data-compass-rings className="pointer-events-none absolute inset-0 will-change-[transform,opacity]">
               <svg viewBox="0 0 800 800" className="absolute left-1/2 top-1/2 h-[min(86vw,680px)] w-[min(86vw,680px)] -translate-x-1/2 -translate-y-1/2" fill="none">
