@@ -6,6 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Photo } from "@/components/ui/Media";
+import { InteractiveWorldMap } from "@/components/ui/InteractiveWorldMap";
 import { asset, MAX_URL, openLeadDialog, TELEGRAM_URL } from "@/lib/site";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -251,10 +252,12 @@ export function HeroFlight() {
       tl.fromTo(q("[data-sea-caption]"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.84)
         .to(q("[data-sea-caption]"), { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, 4.58);
 
-      // «Шторка» моря улетает вверх, открывая чистый белый экран
-      tl.to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 4.74)
-        .fromTo(q("[data-after-curtain]"), { opacity: 0.4, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.84)
-        .to({}, { duration: 0.2 });
+      // «Шторка» моря улетает вверх, открывая экран с интерактивной картой курортов мира
+      tl.set(q("[data-curtain]"), { pointerEvents: "auto" }, 4.7)
+        .to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 4.74)
+        .set(q("[data-curtain]"), { pointerEvents: "none" }, 5.22)
+        .fromTo(q("[data-after-curtain]"), { opacity: 0.45, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.84)
+        .to({}, { duration: 0.52 });
 
       tl.to(q("[data-progress]"), { scaleX: 1, duration: tl.duration() }, 0);
     };
@@ -270,117 +273,43 @@ export function HeroFlight() {
     <section
       ref={root}
       aria-labelledby="hero-title"
-      className="relative h-[390svh] bg-white md:h-[465svh]"
+      className="relative h-[420svh] bg-white md:h-[500svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden bg-white">
-        {/* Чистый белый слой под «шторкой» с лёгким живым картографическим узором */}
+        {/* Интерактивная карта мира с реальными курортами под «шторкой» */}
         <div
           data-after-curtain
-          className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-white px-[var(--gutter)] text-center"
+          className="absolute inset-0 flex flex-col items-center justify-start overflow-hidden bg-white px-[var(--gutter)] pt-[calc(var(--header-h)+12px)] text-center md:pt-[calc(var(--header-h)+20px)]"
         >
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="animate-ambient-drift absolute -left-[12%] top-[8%] h-[58vw] w-[58vw] max-h-[680px] max-w-[680px] rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.34)_0%,rgba(169,205,235,0.08)_46%,transparent_72%)]" />
-            <div className="animate-ambient-drift-slow absolute -right-[10%] bottom-[4%] h-[52vw] w-[52vw] max-h-[620px] max-w-[620px] rounded-full bg-[radial-gradient(circle,rgba(29,111,150,0.14)_0%,rgba(169,205,235,0.1)_48%,transparent_74%)]" />
+          <InteractiveWorldMap />
 
-            <svg
-              viewBox="0 0 1440 900"
-              preserveAspectRatio="xMidYMid slice"
-              className="absolute inset-0 h-full w-full"
-              fill="none"
-            >
-              <g stroke="rgba(15, 30, 54, 0.045)" strokeWidth="1">
-                <line x1="0" y1="225" x2="1440" y2="225" />
-                <line x1="0" y1="450" x2="1440" y2="450" />
-                <line x1="0" y1="675" x2="1440" y2="675" />
-                <line x1="288" y1="0" x2="288" y2="900" />
-                <line x1="720" y1="0" x2="720" y2="900" />
-                <line x1="1152" y1="0" x2="1152" y2="900" />
-              </g>
-
-              <g className="animate-orbit-slow origin-[720px_450px]" stroke="rgba(29, 111, 150, 0.13)" strokeWidth="1">
-                <circle cx="720" cy="450" r="290" strokeDasharray="3 11" />
-                <circle cx="720" cy="450" r="460" strokeDasharray="1 14" />
-              </g>
-              <g className="animate-orbit-reverse origin-[720px_450px]" stroke="rgba(15, 30, 54, 0.07)" strokeWidth="1">
-                <circle cx="720" cy="450" r="375" strokeDasharray="8 18" />
-                <circle cx="720" cy="450" r="560" strokeDasharray="2 10" />
-              </g>
-
-              <path
-                d="M -60 660 Q 340 240 720 450 T 1500 220"
-                stroke="rgba(29, 111, 150, 0.24)"
-                strokeWidth="1.25"
-                strokeDasharray="6 10"
-                className="animate-route-flow"
-              />
-              <path
-                d="M -40 260 Q 420 620 820 380 T 1490 610"
-                stroke="rgba(29, 111, 150, 0.18)"
-                strokeWidth="1.2"
-                strokeDasharray="4 12"
-                className="animate-route-flow"
-                style={{ animationDuration: "24s" }}
-              />
-              <path
-                d="M 160 880 Q 640 520 1280 120"
-                stroke="rgba(15, 30, 54, 0.1)"
-                strokeWidth="1"
-                strokeDasharray="3 14"
-                className="animate-route-flow"
-                style={{ animationDuration: "28s", animationDirection: "reverse" }}
-              />
-
-              {[
-                { x: 250, y: 455, code: "IST · 41°N" },
-                { x: 350, y: 270, code: "AYT · 36°N" },
-                { x: 1120, y: 265, code: "DXB · 25°N" },
-                { x: 1210, y: 545, code: "MLE · 4°N" },
-                { x: 1030, y: 690, code: "HKT · 7°N" },
-              ].map((pt) => (
-                <g key={pt.code}>
-                  <circle cx={pt.x} cy={pt.y} r="10" fill="rgba(29, 111, 150, 0.08)" />
-                  <circle cx={pt.x} cy={pt.y} r="3" fill="rgba(29, 111, 150, 0.55)" />
-                  <text
-                    x={pt.x + 14}
-                    y={pt.y + 4}
-                    fill="rgba(15, 30, 54, 0.34)"
-                    fontSize="11"
-                    fontFamily="var(--font-text), sans-serif"
-                    letterSpacing="0.12em"
-                  >
-                    {pt.code}
-                  </text>
-                </g>
-              ))}
-            </svg>
-
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_52%_44%_at_50%_50%,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.58)_62%,transparent_100%)]" />
-          </div>
-
-          <div className="relative z-10 flex flex-col items-center">
+          <div className="pointer-events-none relative z-20 flex max-w-[780px] flex-col items-center">
             <p className="label text-[var(--aegean)]">Зачем нужен личный турагент</p>
-            <p className="display mt-4 max-w-[18ch] text-[clamp(2rem,4.6vw,4.2rem)] text-[var(--ink)]">
+            <p className="display mt-2.5 max-w-[20ch] text-[clamp(1.75rem,3.5vw,3.25rem)] text-[var(--ink)]">
               На фото 300 отелей 5* выглядят одинаково
             </p>
-            <p className="mt-4 max-w-[34rem] text-[16px] leading-[1.6] text-[var(--ink-soft)] md:text-[18px]">
+            <p className="mt-2.5 max-w-[36rem] text-[14.5px] leading-[1.55] text-[var(--ink-soft)] md:text-[16.5px]">
               Мы отбираем 3–5 вариантов под ваши даты и бюджет, честно показываем плюсы, минусы и полную стоимость с перелётом и трансфером.
             </p>
-            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <div className="pointer-events-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 md:mt-5">
               <button
                 type="button"
                 onClick={() => openLeadDialog()}
-                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-6 text-[14.5px] font-medium text-white shadow-[0_10px_24px_-10px_rgba(15,30,54,0.35)] transition-colors hover:bg-[var(--aegean)]"
               >
                 Подобрать поездку
                 <span aria-hidden>→</span>
               </button>
               <a
                 href="#napravleniya"
-                className="inline-flex h-12 items-center rounded-full border border-[var(--ink)]/18 bg-white/80 px-6 text-[15px] font-medium text-[var(--ink)] backdrop-blur-sm hover:border-[var(--ink)]"
+                className="inline-flex h-11 items-center rounded-full border border-[var(--ink)]/16 bg-white/85 px-5 text-[14.5px] font-medium text-[var(--ink)] backdrop-blur-md transition-colors hover:border-[var(--ink)] hover:bg-white"
               >
                 Смотреть направления ↓
               </a>
             </div>
+            <p className="mt-2.5 hidden text-[11.5px] font-medium tracking-[0.04em] text-[var(--ink-soft)]/80 md:block">
+              Наведите или нажмите на любой курорт на карте, чтобы посмотреть перелёт, сезон и детали
+            </p>
           </div>
         </div>
 
