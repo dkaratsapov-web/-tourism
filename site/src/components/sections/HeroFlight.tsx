@@ -541,8 +541,12 @@ export function HeroFlight() {
 
           {/* Промежуточная оцентрованная фраза во время пролёта через облака */}
           <div data-mid-caption className="invisible pointer-events-none absolute inset-x-[var(--gutter)] top-1/2 z-30 -translate-y-1/2 text-center">
-            <p className="display mx-auto max-w-[16ch] text-[clamp(2rem,4.6vw,4.2rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.45)]">
-              Вход в море, корпус, трансфер и стыковки проверены до оплаты
+            <p className="label text-white/85">Что мы проверяем до оплаты</p>
+            <p className="display mx-auto mt-3 max-w-[18ch] text-[clamp(2rem,4.6vw,4.2rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.45)]">
+              Пляж, номер, дорогу до отеля и пересадки
+            </p>
+            <p className="mx-auto mt-4 max-w-[38rem] text-[15px] leading-[1.55] text-white/92 drop-shadow-[0_2px_12px_rgba(15,30,54,0.5)] md:text-[18px]">
+              Песок или камни при входе в море, новый корпус или старый, сколько ехать из аэропорта и хватит ли времени на пересадку между рейсами.
             </p>
           </div>
 
