@@ -11,17 +11,22 @@ import { asset, MAX_URL, openLeadDialog, TELEGRAM_URL } from "@/lib/site";
 gsap.registerPlugin(ScrollTrigger);
 
 const PORTAL_WISPS = [
-  { x: 36, y: 44, size: 56, quad: "0% 0%", fromX: -42, toX: -118, fromY: -48, toY: -74, start: 0.72, end: 1.42, peak: 0.62 },
-  { x: 64, y: 58, size: 54, quad: "100% 100%", fromX: -58, toX: 20, fromY: -50, toY: -20, start: 0.78, end: 1.48, peak: 0.56 },
+  { x: 34, y: 44, sprite: 0, fromX: -35, toX: -110, fromY: -46, toY: -72, start: 0.72, end: 1.4, peak: 0.58 },
+  { x: 66, y: 58, sprite: 3, fromX: -60, toX: 18, fromY: -50, toY: -22, start: 0.78, end: 1.46, peak: 0.52 },
 ];
 
 const CLOUDS = [
-  { x: 14, y: 54, size: 70, quad: "0% 0%", drift: -68, start: 1.95 },
-  { x: 84, y: 62, size: 64, quad: "100% 0%", drift: 62, start: 2.05 },
-  { x: 48, y: 74, size: 56, quad: "0% 100%", drift: -20, start: 2.18 },
-  { x: 70, y: 46, size: 58, quad: "100% 100%", drift: 48, start: 2.35 },
-  { x: 32, y: 58, size: 76, quad: "100% 0%", drift: -46, start: 2.55 },
+  { x: 16, y: 54, size: 46, sprite: 0, drift: -62, start: 1.95 },
+  { x: 82, y: 62, size: 44, sprite: 1, drift: 58, start: 2.06 },
+  { x: 48, y: 72, size: 40, sprite: 2, drift: -18, start: 2.2 },
+  { x: 70, y: 46, size: 42, sprite: 3, drift: 44, start: 2.36 },
+  { x: 32, y: 58, size: 50, sprite: 1, drift: -42, start: 2.54 },
 ];
+
+function roundedRectPath(hw: number, hh: number, r: number) {
+  const cr = Math.min(r, hw, hh);
+  return `M ${(-hw + cr).toFixed(1)} ${(-hh).toFixed(1)} H ${(hw - cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${hw.toFixed(1)} ${(-hh + cr).toFixed(1)} V ${(hh - cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(hw - cr).toFixed(1)} ${hh.toFixed(1)} H ${(-hw + cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(-hw).toFixed(1)} ${(hh - cr).toFixed(1)} V ${(-hh + cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(-hw + cr).toFixed(1)} ${(-hh).toFixed(1)} Z`;
+}
 
 /** Статичный первый экран для prefers-reduced-motion: оцентрованный контент, без скролл-пина. */
 function StaticHero() {
@@ -73,12 +78,11 @@ function StaticHero() {
 }
 
 /**
- * Первый экран:
+ * Первый экран (облегчённый GPU-пайплайн без CSS mask-image и без гигантских box-shadow слоёв):
  * 0. Чистый белый экран с крупным логотипом Fashion Tours, кольцами-компасами и индикатором скролла.
- * 1. Логотип мягко растворяется в расфокусе (без наложения на синее небо) → проявляется реалистичный
- *    вертикальный иллюминатор самолёта → его шторка поднимается вверх → камера физически влетает сквозь
- *    окно прямо в открытое небо с крылом и облаками.
- * 2. Пролёт сквозь облака → яркий берег моря сверху → «шторка» вверх в чистый белый сайт.
+ * 1. Логотип мягко растворяется на сплошном белом фоне → проявляется векторный вертикальный иллюминатор →
+ *    шторка иллюминатора поднимается вверх → векторное окно физически расширяется за края экрана (0 лишнего VRAM).
+ * 2. Пролёт сквозь лёгкие альфа-спрайты облаков → яркий берег моря → «шторка» вверх в чистый белый сайт.
  */
 export function HeroFlight() {
   const reduced = useReducedMotion();
@@ -91,6 +95,45 @@ export function HeroFlight() {
 
     const build = (desktop: boolean) => {
       const q = gsap.utils.selector(el);
+      const wallPath = q("[data-wall-path]")[0] as SVGPathElement | undefined;
+      const outerRim = q("[data-rim-outer]")[0] as SVGRectElement | undefined;
+      const midRim = q("[data-rim-mid]")[0] as SVGRectElement | undefined;
+      const innerRim = q("[data-rim-inner]")[0] as SVGRectElement | undefined;
+
+      // Базовые полуразмеры вертикального иллюминатора (пропорция ~1 : 1.46)
+      const baseHw = desktop ? 134 : 108;
+      const baseHh = desktop ? 196 : 158;
+      const baseR = desktop ? 110 : 88;
+      const zoom = { z: 1 };
+
+      const applyWindowGeometry = () => {
+        const z = zoom.z;
+        const hw = baseHw * z;
+        const hh = baseHh * z;
+        const r = baseR * z;
+        if (wallPath) {
+          wallPath.setAttribute(
+            "d",
+            `M -4500 -4500 H 4500 V 4500 H -4500 Z ${roundedRectPath(hw, hh, r)}`,
+          );
+        }
+        const setRect = (node: SVGRectElement | undefined, pad: number, sw: number) => {
+          if (!node) return;
+          const rw = (hw + pad * z) * 2;
+          const rh = (hh + pad * z) * 2;
+          const rr = Math.min(r + pad * z, rw / 2, rh / 2);
+          node.setAttribute("x", (-rw / 2).toFixed(1));
+          node.setAttribute("y", (-rh / 2).toFixed(1));
+          node.setAttribute("width", rw.toFixed(1));
+          node.setAttribute("height", rh.toFixed(1));
+          node.setAttribute("rx", rr.toFixed(1));
+          node.setAttribute("stroke-width", (sw * Math.min(z, 3.5)).toFixed(1));
+        };
+        setRect(outerRim, 14, 22);
+        setRect(midRim, 3, 6);
+        setRect(innerRim, 0, 2);
+      };
+      applyWindowGeometry();
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -98,33 +141,31 @@ export function HeroFlight() {
           trigger: el,
           start: "top top",
           end: "bottom bottom",
-          scrub: desktop ? 0.55 : 0.35,
+          scrub: desktop ? 0.5 : 0.32,
           invalidateOnRefresh: true,
         },
       });
 
-      // Шаг 1 (0.00 – 0.34): логотип, подпись и кольца компаса чисто уходят в мягкий расфокус на сплошном белом фоне
-      // (пока data-logo-veil непрозрачен, иллюминатор сзади на 100% скрыт).
+      // Шаг 1 (0.00 – 0.34): логотип, подпись и кольца компаса уходят в расфокус на сплошном белом фоне.
       tl.to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 0.01)
         .fromTo(
           q("[data-logo-mark]"),
           { scale: 1, filter: "blur(0px)", opacity: 1 },
-          { scale: 1.28, filter: "blur(22px)", opacity: 0, duration: 0.26, ease: "power2.inOut" },
+          { scale: 1.26, filter: "blur(18px)", opacity: 0, duration: 0.26, ease: "power2.inOut" },
           0.02,
         )
         .fromTo(
           q("[data-compass-rings]"),
           { scale: 1, rotate: 0, opacity: 1 },
-          { scale: 1.55, rotate: 18, opacity: 0, duration: 0.28, ease: "power2.inOut" },
+          { scale: 1.5, rotate: 18, opacity: 0, duration: 0.28, ease: "power2.inOut" },
           0.02,
         )
         .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.16, ease: "power2.inOut" }, 0.22)
-        .set(q("[data-logo-foreground]"), { autoAlpha: 0 }, 0.32);
+        .set(q("[data-logo-foreground]"), { autoAlpha: 0 }, 0.36);
 
-      // Шаг 2 (0.22 – 0.74): после растворения логотипа проявляется объёмная рама вертикального иллюминатора,
-      // и его матовая шторка плавно поднимается вверх, открывая за стеклом крыло и утреннее небо.
+      // Шаг 2 (0.22 – 0.70): проявляется рама вертикального иллюминатора, шторка поднимается вверх.
       tl.fromTo(
-        q("[data-window-bezel], [data-window-glass]"),
+        q("[data-window-rims], [data-window-glass]"),
         { opacity: 0 },
         { opacity: 1, duration: 0.18, ease: "power2.out" },
         0.22,
@@ -132,26 +173,26 @@ export function HeroFlight() {
         .fromTo(
           q("[data-window-shade]"),
           { yPercent: 0 },
-          { yPercent: -104, duration: 0.44, ease: "power2.inOut" },
-          0.32,
+          { yPercent: -105, duration: 0.4, ease: "power2.inOut" },
+          0.3,
         )
+        .set(q("[data-window-aperture]"), { autoAlpha: 0 }, 0.71)
         .fromTo(
           q("[data-wing] [data-photo-in]"),
-          { scale: 1.26 },
-          { scale: 1.0, duration: 1.12, ease: "power2.out" },
+          { scale: 1.2 },
+          { scale: 1.0, duration: 1.08, ease: "power2.out" },
           0.28,
         );
 
-      // Шаг 3 (0.62 – 1.36): камера физически разгоняется и ВЛЕТАЕТ сквозь вертикальный иллюминатор в небо!
-      // Рама окна увеличивается и уходит за края монитора, стеклянный блик растворяется, мимо летят облачные шлейфы.
-      tl.fromTo(
-        q("[data-cabin-wall]"),
-        { scale: 1 },
-        { scale: desktop ? 12 : 10, duration: 0.74, ease: "power3.in" },
-        0.62,
+      // Шаг 3 (0.68 – 1.36): векторное окно иллюминатора физически увеличивается за все углы экрана
+      // без создания гигантских GPU-слоёв, затем SVG-стена скрывается.
+      tl.to(
+        zoom,
+        { z: desktop ? 11.5 : 9.5, duration: 0.68, ease: "power3.in", onUpdate: applyWindowGeometry },
+        0.68,
       )
-        .to(q("[data-window-glass]"), { opacity: 0, duration: 0.32, ease: "power1.out" }, 0.74)
-        .to(q("[data-cabin-wall]"), { autoAlpha: 0, duration: 0.1 }, 1.28);
+        .to(q("[data-window-rims]"), { opacity: 0, duration: 0.22 }, 1.14)
+        .set(q("[data-cabin-wall]"), { autoAlpha: 0 }, 1.37);
 
       const wisps = q("[data-portal-wisp]");
       PORTAL_WISPS.forEach((w, i) => {
@@ -160,8 +201,8 @@ export function HeroFlight() {
         const span = w.end - w.start;
         tl.fromTo(
           wisp,
-          { scale: 0.42, xPercent: w.fromX, yPercent: w.fromY, opacity: 0 },
-          { scale: desktop ? 1.9 : 1.55, xPercent: w.toX, yPercent: w.toY, duration: span, ease: "power1.out" },
+          { scale: 0.5, xPercent: w.fromX, yPercent: w.fromY, opacity: 0 },
+          { scale: desktop ? 1.75 : 1.45, xPercent: w.toX, yPercent: w.toY, duration: span, ease: "power1.out" },
           w.start,
         )
           .to(wisp, { opacity: w.peak, duration: span * 0.36, ease: "sine.out" }, w.start)
@@ -171,47 +212,48 @@ export function HeroFlight() {
       // Проявление оцентрованного главного оффера в открытом небе
       tl.fromTo(
         q("[data-hero-intro]"),
-        { autoAlpha: 0, y: 30, filter: "blur(8px)" },
-        { autoAlpha: 1, y: 0, filter: "blur(0px)", duration: 0.46, ease: "expo.out" },
-        1.12,
+        { autoAlpha: 0, y: 28 },
+        { autoAlpha: 1, y: 0, duration: 0.44, ease: "expo.out" },
+        1.14,
       );
 
       // Пауза на чтение оцентрованного заголовка (1.58 – 1.90), затем уход в полёт сквозь облака.
-      tl.to(q("[data-hero-intro]"), { autoAlpha: 0, y: -32, duration: 0.4, ease: "power2.in" }, 1.9)
-        .to(q("[data-wing] [data-photo-in]"), { scale: desktop ? 1.1 : 1.06, duration: 1.4, ease: "power1.inOut" }, 1.88)
-        .to(q("[data-flight-clouds]"), { opacity: 1, duration: 0.35, ease: "sine.inOut" }, 1.92);
+      tl.to(q("[data-hero-intro]"), { autoAlpha: 0, y: -28, duration: 0.38, ease: "power2.in" }, 1.9)
+        .to(q("[data-wing] [data-photo-in]"), { scale: desktop ? 1.07 : 1.04, duration: 1.35, ease: "power1.inOut" }, 1.88)
+        .to(q("[data-flight-clouds]"), { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 1.92);
 
       const cloudLayers = q("[data-cloud-layer]");
       CLOUDS.forEach(({ drift, start }, i) => {
         if (!desktop && (i === 1 || i === 3)) return;
-        const end = Math.min(start + 1.05, 3.55);
+        const end = Math.min(start + 1.05, 3.52);
         tl.fromTo(
           cloudLayers[i],
-          { scale: 0.45, xPercent: -50, yPercent: -50 },
-          { scale: desktop ? 1.9 : 1.5, xPercent: -50 + drift, yPercent: -18, duration: end - start, ease: "power1.in" },
+          { scale: 0.52, xPercent: -50, yPercent: -50 },
+          { scale: desktop ? 1.65 : 1.38, xPercent: -50 + drift, yPercent: -18, duration: end - start, ease: "power1.in" },
           start,
         )
           .to(cloudLayers[i], { opacity: 0.9, duration: 0.2 }, start)
-          .to(cloudLayers[i], { opacity: 0, duration: 0.25 }, end - 0.25);
+          .to(cloudLayers[i], { opacity: 0, duration: 0.26 }, end - 0.26);
       });
 
       // Промежуточная оцентрованная фраза в полёте
       tl.fromTo(q("[data-mid-caption]"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 2.32)
         .to(q("[data-mid-caption]"), { autoAlpha: 0, y: -16, duration: 0.22, ease: "power2.in" }, 3.08);
 
-      // Белый переход сквозь облако → яркий берег моря сверху
+      // Белый переход сквозь облако → яркий берег моря сверху (скрываем облака под белым)
       tl.to(q("[data-whiteout]"), { opacity: 1, duration: 0.38 }, 3.18)
-        .set(q("[data-sea]"), { autoAlpha: 1 }, 3.54)
-        .fromTo(q("[data-sea] [data-photo-in]"), { scale: 1.2 }, { scale: 1, duration: 1.3, ease: "power2.out" }, 3.54)
-        .to(q("[data-whiteout]"), { opacity: 0, duration: 0.45 }, 3.65);
+        .set(q("[data-flight-clouds]"), { autoAlpha: 0 }, 3.54)
+        .to(q("[data-sea]"), { opacity: 1, duration: 0.05 }, 3.52)
+        .fromTo(q("[data-sea] [data-photo-in]"), { scale: 1.15 }, { scale: 1, duration: 1.25, ease: "power2.out" }, 3.54)
+        .to(q("[data-whiteout]"), { opacity: 0, duration: 0.45 }, 3.64);
 
       // Оцентрованный заголовок над ярким побережьем
-      tl.fromTo(q("[data-sea-caption]"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.85)
-        .to(q("[data-sea-caption]"), { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, 4.6);
+      tl.fromTo(q("[data-sea-caption]"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.84)
+        .to(q("[data-sea-caption]"), { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, 4.58);
 
       // «Шторка» моря улетает вверх, открывая чистый белый экран
-      tl.to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 4.75)
-        .fromTo(q("[data-after-curtain]"), { opacity: 0.4, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.85)
+      tl.to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 4.74)
+        .fromTo(q("[data-after-curtain]"), { opacity: 0.4, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.84)
         .to({}, { duration: 0.2 });
 
       tl.to(q("[data-progress]"), { scaleX: 1, duration: tl.duration() }, 0);
@@ -231,17 +273,15 @@ export function HeroFlight() {
       className="relative h-[390svh] bg-white md:h-[465svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden bg-white">
-        {/* Чистый белый слой под «шторкой» с лёгким живым картографическим узором и воздушными ореолами */}
+        {/* Чистый белый слой под «шторкой» с лёгким живым картографическим узором */}
         <div
           data-after-curtain
           className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-white px-[var(--gutter)] text-center"
         >
-          {/* Мягкие дрейфующие воздушные ореолы */}
           <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
             <div className="animate-ambient-drift absolute -left-[12%] top-[8%] h-[58vw] w-[58vw] max-h-[680px] max-w-[680px] rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.34)_0%,rgba(169,205,235,0.08)_46%,transparent_72%)]" />
             <div className="animate-ambient-drift-slow absolute -right-[10%] bottom-[4%] h-[52vw] w-[52vw] max-h-[620px] max-w-[620px] rounded-full bg-[radial-gradient(circle,rgba(29,111,150,0.14)_0%,rgba(169,205,235,0.1)_48%,transparent_74%)]" />
 
-            {/* Тонкий авиационно-картографический узор с живыми дугами маршрутов */}
             <svg
               viewBox="0 0 1440 900"
               preserveAspectRatio="xMidYMid slice"
@@ -344,9 +384,9 @@ export function HeroFlight() {
           </div>
         </div>
 
-        {/* Основная сцена: небо и море сзади, поверх — физическая белая стена салона с вертикальным иллюминатором */}
+        {/* Основная сцена: небо и море сзади, поверх — лёгкая векторная стена салона с вертикальным иллюминатором */}
         <div data-curtain className="absolute inset-0 overflow-hidden bg-[var(--ink)]">
-          {/* Слой неба с крылом самолёта (всегда полноэкранный позади иллюминатора) */}
+          {/* Слой неба с крылом самолёта */}
           <div className="absolute inset-0 z-0 overflow-hidden bg-[var(--ink)]">
             <Photo
               id="story-wing"
@@ -363,49 +403,45 @@ export function HeroFlight() {
               aria-hidden
               className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,30,54,0.44)_0%,rgba(15,30,54,0.34)_55%,rgba(15,30,54,0.56)_100%)]"
             />
-            {/* Два облачных шлейфа, пролетающих навстречу при пролёте камеры сквозь окно */}
+            {/* Два лёгких альфа-спрайта облаков при пролёте сквозь окно (без CSS mask-image!) */}
             <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
               {PORTAL_WISPS.map((w, i) => (
-                <span
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img
                   key={i}
                   data-portal-wisp
-                  className="absolute aspect-square opacity-0 will-change-[transform,opacity] [mask-image:radial-gradient(ellipse,#000_32%,transparent_70%)]"
-                  style={{
-                    left: `${w.x}%`,
-                    top: `${w.y}%`,
-                    width: `max(${w.size}vw, ${w.size * 0.78}svh)`,
-                    backgroundImage: `url(${asset("/media/w/tex-cloud-atlas-rgba-1024.webp")})`,
-                    backgroundPosition: w.quad,
-                    backgroundSize: "200% 200%",
-                    backgroundRepeat: "no-repeat",
-                  }}
+                  src={asset(`/media/w/cloud-sprite-${w.sprite}.webp`)}
+                  alt=""
+                  width={512}
+                  height={512}
+                  decoding="async"
+                  className="pointer-events-none absolute aspect-square w-[min(46vw,540px)] max-w-none select-none opacity-0"
+                  style={{ left: `${w.x}%`, top: `${w.y}%` }}
                 />
               ))}
             </div>
           </div>
 
-          {/* Летящие облака второго акта */}
+          {/* Летящие облака второго акта — готовые 512px WebP-спрайты с запечённой мягкой альфой (0 mask-image, 0 GPU OOM) */}
           <div aria-hidden data-flight-clouds className="pointer-events-none absolute inset-0 z-[12] overflow-hidden opacity-0">
-            {CLOUDS.map(({ x, y, size, quad, start }, i) => (
-              <span
+            {CLOUDS.map(({ x, y, size, sprite, start }, i) => (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
                 key={start}
                 data-cloud-layer
-                className={`absolute aspect-square opacity-0 [mask-image:radial-gradient(ellipse,#000_34%,transparent_70%)] ${i === 1 || i === 3 ? "hidden min-[900px]:block" : "block"}`}
-                style={{
-                  left: `${x}%`,
-                  top: `${y}%`,
-                  width: `max(${size}vw, ${size * 0.78}svh)`,
-                  backgroundImage: `url(${asset("/media/w/tex-cloud-atlas-rgba-1024.webp")})`,
-                  backgroundPosition: quad,
-                  backgroundSize: "200% 200%",
-                  backgroundRepeat: "no-repeat",
-                }}
+                src={asset(`/media/w/cloud-sprite-${sprite}.webp`)}
+                alt=""
+                width={512}
+                height={512}
+                decoding="async"
+                className={`pointer-events-none absolute aspect-square max-w-none select-none opacity-0 ${i === 1 || i === 3 ? "hidden min-[900px]:block" : "block"}`}
+                style={{ left: `${x}%`, top: `${y}%`, width: `min(${size}vw, 580px)` }}
               />
             ))}
           </div>
 
-          {/* Слой яркого берега моря сверху */}
-          <div data-sea className="invisible absolute inset-0 z-[14]">
+          {/* Слой яркого берега моря сверху (держим в DOM с opacity-0 вместо invisible, чтобы тайлы были прогреты) */}
+          <div data-sea className="pointer-events-none absolute inset-0 z-[14] opacity-0">
             <Photo
               id="story-coast"
               mobileId="story-coast-m"
@@ -413,6 +449,7 @@ export function HeroFlight() {
               sizes="100vw"
               pos="50% 50%"
               posMobile="55% 60%"
+              eager
               reveal="none"
               className="absolute! inset-0"
             />
@@ -422,60 +459,68 @@ export function HeroFlight() {
           {/* Белая вспышка облака при смене кадра на море */}
           <div aria-hidden data-whiteout className="pointer-events-none absolute inset-0 z-[18] bg-white opacity-0" />
 
-          {/* Физическая белая стена салона с реалистичным ВЕРТИКАЛЬНЫМ иллюминатором (пропорция ~1 : 1.46) */}
+          {/* Лёгкая векторная стена салона (1× экранный SVG с evenodd-вырезом вертикального иллюминатора — 0 лишнего VRAM и 0 белых полос по краям) */}
           <div
             data-cabin-wall
             aria-hidden
-            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center will-change-[transform,opacity]"
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden"
           >
-            {/* Вертикальное окно Boeing 787 / Airbus A350: строгие пиксельные пропорции 216×316 на моб и 268×392 на ПК */}
-            <div className="relative h-[316px] w-[216px] rounded-[88px] md:h-[392px] md:w-[268px] md:rounded-[110px]">
-              {/* Сплошная белая стена вокруг выреза окна */}
+            {/* Внутренний проём окна фиксированного размера: поднимающаяся шторка и блик стекла (отключаются перед пролётом) */}
+            <div
+              data-window-aperture
+              className="relative z-10 h-[316px] w-[216px] overflow-hidden rounded-[88px] md:h-[392px] md:w-[268px] md:rounded-[110px]"
+            >
               <div
-                className="absolute inset-0 rounded-[inherit]"
-                style={{ boxShadow: "0 0 0 240vmax #ffffff" }}
-              />
-
-              {/* Внутренний проём окна: шторка иллюминатора и блик двойного авиационного стекла */}
-              <div className="absolute inset-0 overflow-hidden rounded-[inherit]">
-                {/* Оптический блик и внутренний резиновый кант двойного стекла */}
-                <div
-                  data-window-glass
-                  className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(132deg,rgba(255,255,255,0.34)_0%,rgba(255,255,255,0.06)_34%,transparent_58%)] opacity-0 shadow-[inset_0_0_0_2px_rgba(15,30,54,0.22),inset_0_12px_26px_rgba(15,30,54,0.28)]"
-                >
-                  {/* Крошечное компенсационное отверстие внизу двойного стекла иллюминатора */}
-                  <span className="absolute bottom-3.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white/55 shadow-[0_0_2px_rgba(15,30,54,0.4)]" />
-                </div>
-
-                {/* Поднимающаяся матовая шторка иллюминатора (на старте закрыта → 100% белый экран) */}
-                <div
-                  data-window-shade
-                  className="absolute inset-0 flex flex-col justify-end bg-[linear-gradient(180deg,#ffffff_0%,#f7f9fc_86%,#eaeff6_100%)] shadow-[0_10px_24px_rgba(15,30,54,0.22)] will-change-transform"
-                >
-                  <div className="mb-4 flex flex-col items-center gap-1.5">
-                    <span className="h-px w-16 bg-[var(--ink)]/8" />
-                    <span className="h-1.5 w-11 rounded-full bg-[var(--ink)]/12 shadow-[inset_0_1px_1.5px_rgba(15,30,54,0.24)]" />
-                  </div>
+                data-window-glass
+                className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(132deg,rgba(255,255,255,0.32)_0%,rgba(255,255,255,0.05)_34%,transparent_58%)] opacity-0 shadow-[inset_0_10px_22px_rgba(15,30,54,0.24)]"
+              >
+                <span className="absolute bottom-3.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white/55" />
+              </div>
+              <div
+                data-window-shade
+                className="absolute inset-0 flex flex-col justify-end bg-[linear-gradient(180deg,#ffffff_0%,#f7f9fc_86%,#eaeff6_100%)] shadow-[0_10px_24px_rgba(15,30,54,0.2)]"
+              >
+                <div className="mb-4 flex flex-col items-center gap-1.5">
+                  <span className="h-px w-16 bg-[var(--ink)]/8" />
+                  <span className="h-1.5 w-11 rounded-full bg-[var(--ink)]/12 shadow-[inset_0_1px_1.5px_rgba(15,30,54,0.24)]" />
                 </div>
               </div>
-
-              {/* Объёмная многослойная рама (откос) вертикального иллюминатора (проявляется из белого при уходе логотипа) */}
-              <div
-                data-window-bezel
-                className="pointer-events-none absolute -inset-[18px] rounded-[104px] opacity-0 will-change-[transform,opacity] md:-inset-[22px] md:rounded-[130px]"
-                style={{
-                  boxShadow:
-                    "inset 0 2px 3px rgba(255,255,255,0.95), inset 0 -10px 20px rgba(15,30,54,0.08), inset 0 10px 18px rgba(15,30,54,0.12), 0 18px 44px -14px rgba(15,30,54,0.16), 0 0 0 1px rgba(15,30,54,0.07)",
-                  border: "18px solid #f4f7fb",
-                }}
-              />
             </div>
+
+            {/* Векторная белая стена + многослойный объёмный откос вертикального иллюминатора */}
+            <svg className="pointer-events-none absolute inset-0 z-20 h-full w-full">
+              <defs>
+                <linearGradient id="ft-window-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#e8eef6" />
+                  <stop offset="50%" stopColor="#f6f8fb" />
+                  <stop offset="100%" stopColor="#ffffff" />
+                </linearGradient>
+                <linearGradient id="ft-window-inner" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#cfd9e6" />
+                  <stop offset="55%" stopColor="#eef2f7" />
+                  <stop offset="100%" stopColor="#dce4ef" />
+                </linearGradient>
+              </defs>
+              <g style={{ transform: "translate(50%, 50%)" }}>
+                <path
+                  data-wall-path
+                  fill="#ffffff"
+                  fillRule="evenodd"
+                  d={`M -4500 -4500 H 4500 V 4500 H -4500 Z ${roundedRectPath(134, 196, 110)}`}
+                />
+                <g data-window-rims className="opacity-0">
+                  <rect data-rim-outer fill="none" stroke="url(#ft-window-bevel)" />
+                  <rect data-rim-mid fill="none" stroke="url(#ft-window-inner)" />
+                  <rect data-rim-inner fill="none" stroke="rgba(15, 30, 54, 0.18)" />
+                </g>
+              </g>
+            </svg>
           </div>
 
-          {/* Стартовый сплошной белый экран с кольцами-компасом и мягким ореолом (на 100% перекрывает иллюминатор до скролла) */}
+          {/* Стартовый сплошной белый экран с кольцами-компасом (на 100% перекрывает иллюминатор до скролла) */}
           <div data-logo-veil aria-hidden className="pointer-events-none absolute inset-0 z-[22] overflow-hidden bg-white">
             <div className="animate-ambient-drift absolute left-1/2 top-1/2 h-[64vw] w-[64vw] max-h-[700px] max-w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.22)_0%,rgba(169,205,235,0.05)_50%,transparent_72%)]" />
-            <div data-compass-rings className="pointer-events-none absolute inset-0 will-change-[transform,opacity]">
+            <div data-compass-rings className="pointer-events-none absolute inset-0">
               <svg viewBox="0 0 800 800" className="absolute left-1/2 top-1/2 h-[min(86vw,680px)] w-[min(86vw,680px)] -translate-x-1/2 -translate-y-1/2" fill="none">
                 <circle cx="400" cy="400" r="290" stroke="rgba(29, 111, 150, 0.14)" strokeWidth="1" strokeDasharray="3 12" className="animate-orbit-slow origin-[400px_400px]" />
                 <circle cx="400" cy="400" r="360" stroke="rgba(15, 30, 54, 0.08)" strokeWidth="1" strokeDasharray="1 14" className="animate-orbit-reverse origin-[400px_400px]" />
@@ -488,7 +533,7 @@ export function HeroFlight() {
             data-logo-foreground
             className="pointer-events-none absolute inset-0 z-[25] flex flex-col items-center justify-center px-[var(--gutter)] text-center"
           >
-            <div data-logo-mark className="relative z-10 flex flex-col items-center will-change-[transform,filter,opacity]">
+            <div data-logo-mark className="relative z-10 flex flex-col items-center">
               <div className="rise">
                 <Image
                   src={asset("/media/fashion-tours-logo.webp")}
@@ -503,7 +548,7 @@ export function HeroFlight() {
               </div>
             </div>
 
-            <div data-logo-meta className="mt-5 flex flex-col items-center will-change-[transform,opacity] md:mt-6">
+            <div data-logo-meta className="mt-5 flex flex-col items-center md:mt-6">
               <div className="rise flex flex-col items-center" style={{ "--d": "160ms" } as React.CSSProperties}>
                 <p className="text-[14px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase md:text-[15px]">
                   Премиальное турагентство · 15 лет опыта
@@ -523,7 +568,7 @@ export function HeroFlight() {
           {/* Оцентрованный главный оффер поверх крыла и облаков */}
           <div
             data-hero-intro
-            className="invisible absolute inset-0 z-30 flex items-center justify-center px-[var(--gutter)] pt-[var(--header-h)] text-center will-change-[transform,filter,opacity]"
+            className="invisible absolute inset-0 z-30 flex items-center justify-center px-[var(--gutter)] pt-[var(--header-h)] text-center"
           >
             <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
               <p className="label text-white/85">Премиальное турагентство · ~15 лет в туризме</p>
