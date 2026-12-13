@@ -22,7 +22,7 @@
 
   --header-inset: 14px;
   --header-h: 74px;
-  --gutter: clamp(16px, 3.6vw, 56px);
+  --gutter: clamp(16px, 2.6vw, 44px);
 }
 
 @media (max-width: 767px) {
@@ -210,6 +210,47 @@ select {
     }
   }
 
+  /* Лёгкая фоновая анимация для картографического узора и воздушных ореолов в Hero */
+  .animate-orbit-slow {
+    animation: orbit-spin 72s linear infinite;
+  }
+  .animate-orbit-reverse {
+    animation: orbit-spin 96s linear infinite reverse;
+  }
+  .animate-route-flow {
+    animation: route-flow 18s linear infinite;
+  }
+  .animate-ambient-drift {
+    animation: ambient-drift 20s ease-in-out infinite alternate;
+  }
+  .animate-ambient-drift-slow {
+    animation: ambient-drift 26s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes orbit-spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes route-flow {
+    from {
+      stroke-dashoffset: 0;
+    }
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+  @keyframes ambient-drift {
+    from {
+      transform: translate3d(-2%, -2%, 0) scale(1);
+    }
+    to {
+      transform: translate3d(3%, 2.5%, 0) scale(1.08);
+    }
+  }
+
   .marquee {
     overflow: clip;
     white-space: nowrap;
@@ -320,7 +361,12 @@ select {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rise {
+  .rise,
+  .animate-orbit-slow,
+  .animate-orbit-reverse,
+  .animate-route-flow,
+  .animate-ambient-drift,
+  .animate-ambient-drift-slow {
     animation: none !important;
   }
   .js [data-reveal] .ln > span,

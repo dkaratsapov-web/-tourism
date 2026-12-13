@@ -30,7 +30,7 @@ const STEPS = [
 export function Process() {
   return (
     <section id="kak-rabotaem" aria-labelledby="process-title" className="bg-white px-[var(--gutter)] pb-24 md:pb-36">
-      <div className="mx-auto max-w-[1220px] border-t border-[var(--ink)]/12 pt-20 md:pt-28">
+      <div className="mx-auto max-w-[1520px] border-t border-[var(--ink)]/12 pt-20 md:pt-28">
         <Lines
           id="process-title"
           className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"

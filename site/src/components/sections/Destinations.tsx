@@ -26,7 +26,7 @@ export function Destinations() {
 
   return (
     <section id="napravleniya" aria-labelledby="dest-title" className="bg-white px-[var(--gutter)] py-24 md:py-32">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <Lines
           id="dest-title"
           className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"

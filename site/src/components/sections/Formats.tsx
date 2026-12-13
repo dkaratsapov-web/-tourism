@@ -50,7 +50,7 @@ export function Formats() {
 
   return (
     <section id="formaty" aria-labelledby="formats-title" className="bg-[var(--surface)] px-[var(--gutter)] py-24 md:py-32">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <div className="mx-auto max-w-[44rem] text-center">
           <Lines
             id="formats-title"

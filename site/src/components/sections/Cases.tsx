@@ -42,7 +42,7 @@ const UPCOMING_CASES = [
 export function Cases() {
   return (
     <section id="kejsy" aria-labelledby="cases-title" className="bg-white px-[var(--gutter)] py-24 md:py-32">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <div>
           <Lines
             id="cases-title"

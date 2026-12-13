@@ -172,33 +172,121 @@ export function HeroFlight() {
       className="relative h-[360svh] bg-white md:h-[430svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden bg-white">
-        {/* Чистый белый слой под «шторкой» — плавный вход в основное содержание */}
+        {/* Чистый белый слой под «шторкой» с лёгким живым картографическим узором и воздушными ореолами */}
         <div
           data-after-curtain
-          className="absolute inset-0 flex flex-col items-center justify-center bg-white px-[var(--gutter)] text-center"
+          className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden bg-white px-[var(--gutter)] text-center"
         >
-          <p className="label text-[var(--aegean)]">Fashion Tours</p>
-          <p className="display mt-4 max-w-[18ch] text-[clamp(2rem,4.6vw,4.2rem)] text-[var(--ink)]">
-            Начинаем с разговора — и берём всё на себя
-          </p>
-          <p className="mt-4 max-w-[34rem] text-[16px] leading-[1.6] text-[var(--ink-soft)] md:text-[18px]">
-            Ниже — популярные направления с ориентирами бюджета, команда, реальные кейсы и отзывы.
-          </p>
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => openLeadDialog()}
-              className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+          {/* Мягкие дрейфующие воздушные ореолы */}
+          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+            <div className="animate-ambient-drift absolute -left-[12%] top-[8%] h-[58vw] w-[58vw] max-h-[680px] max-w-[680px] rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.34)_0%,rgba(169,205,235,0.08)_46%,transparent_72%)]" />
+            <div className="animate-ambient-drift-slow absolute -right-[10%] bottom-[4%] h-[52vw] w-[52vw] max-h-[620px] max-w-[620px] rounded-full bg-[radial-gradient(circle,rgba(29,111,150,0.14)_0%,rgba(169,205,235,0.1)_48%,transparent_74%)]" />
+
+            {/* Тонкий авиационно-картографический узор с живыми дугами маршрутов */}
+            <svg
+              viewBox="0 0 1440 900"
+              preserveAspectRatio="xMidYMid slice"
+              className="absolute inset-0 h-full w-full"
+              fill="none"
             >
-              Подобрать поездку
-              <span aria-hidden>→</span>
-            </button>
-            <a
-              href="#napravleniya"
-              className="inline-flex h-12 items-center rounded-full border border-[var(--ink)]/18 px-6 text-[15px] font-medium text-[var(--ink)] hover:border-[var(--ink)]"
-            >
-              Смотреть направления ↓
-            </a>
+              {/* Тонкая координатная сетка */}
+              <g stroke="rgba(15, 30, 54, 0.045)" strokeWidth="1">
+                <line x1="0" y1="225" x2="1440" y2="225" />
+                <line x1="0" y1="450" x2="1440" y2="450" />
+                <line x1="0" y1="675" x2="1440" y2="675" />
+                <line x1="288" y1="0" x2="288" y2="900" />
+                <line x1="720" y1="0" x2="720" y2="900" />
+                <line x1="1152" y1="0" x2="1152" y2="900" />
+              </g>
+
+              {/* Медленно вращающиеся концентрические кольца навигации */}
+              <g className="animate-orbit-slow origin-[720px_450px]" stroke="rgba(29, 111, 150, 0.13)" strokeWidth="1">
+                <circle cx="720" cy="450" r="290" strokeDasharray="3 11" />
+                <circle cx="720" cy="450" r="460" strokeDasharray="1 14" />
+              </g>
+              <g className="animate-orbit-reverse origin-[720px_450px]" stroke="rgba(15, 30, 54, 0.07)" strokeWidth="1">
+                <circle cx="720" cy="450" r="375" strokeDasharray="8 18" />
+                <circle cx="720" cy="450" r="560" strokeDasharray="2 10" />
+              </g>
+
+              {/* Плавные дуги авиамаршрутов с бегущим пунктиром */}
+              <path
+                d="M -60 660 Q 340 240 720 450 T 1500 220"
+                stroke="rgba(29, 111, 150, 0.24)"
+                strokeWidth="1.25"
+                strokeDasharray="6 10"
+                className="animate-route-flow"
+              />
+              <path
+                d="M -40 260 Q 420 620 820 380 T 1490 610"
+                stroke="rgba(29, 111, 150, 0.18)"
+                strokeWidth="1.2"
+                strokeDasharray="4 12"
+                className="animate-route-flow"
+                style={{ animationDuration: "24s" }}
+              />
+              <path
+                d="M 160 880 Q 640 520 1280 120"
+                stroke="rgba(15, 30, 54, 0.1)"
+                strokeWidth="1"
+                strokeDasharray="3 14"
+                className="animate-route-flow"
+                style={{ animationDuration: "28s", animationDirection: "reverse" }}
+              />
+
+              {/* Деликатные точки-координаты ключевых направлений */}
+              {[
+                { x: 250, y: 455, code: "IST · 41°N" },
+                { x: 350, y: 270, code: "AYT · 36°N" },
+                { x: 1120, y: 265, code: "DXB · 25°N" },
+                { x: 1210, y: 545, code: "MLE · 4°N" },
+                { x: 1030, y: 690, code: "HKT · 7°N" },
+              ].map((pt) => (
+                <g key={pt.code}>
+                  <circle cx={pt.x} cy={pt.y} r="10" fill="rgba(29, 111, 150, 0.08)" />
+                  <circle cx={pt.x} cy={pt.y} r="3" fill="rgba(29, 111, 150, 0.55)" />
+                  <text
+                    x={pt.x + 14}
+                    y={pt.y + 4}
+                    fill="rgba(15, 30, 54, 0.34)"
+                    fontSize="11"
+                    fontFamily="var(--font-text), sans-serif"
+                    letterSpacing="0.12em"
+                  >
+                    {pt.code}
+                  </text>
+                </g>
+              ))}
+            </svg>
+
+            {/* Мягкая белая вуаль в центре, чтобы текст всегда читался безупречно */}
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_52%_44%_at_50%_50%,rgba(255,255,255,0.92)_0%,rgba(255,255,255,0.58)_62%,transparent_100%)]" />
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center">
+            <p className="label text-[var(--aegean)]">Fashion Tours</p>
+            <p className="display mt-4 max-w-[18ch] text-[clamp(2rem,4.6vw,4.2rem)] text-[var(--ink)]">
+              Начинаем с разговора — и берём всё на себя
+            </p>
+            <p className="mt-4 max-w-[34rem] text-[16px] leading-[1.6] text-[var(--ink-soft)] md:text-[18px]">
+              Ниже — популярные направления с ориентирами бюджета, команда, реальные кейсы и отзывы.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => openLeadDialog()}
+                className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+              >
+                Подобрать поездку
+                <span aria-hidden>→</span>
+              </button>
+              <a
+                href="#napravleniya"
+                className="inline-flex h-12 items-center rounded-full border border-[var(--ink)]/18 bg-white/80 px-6 text-[15px] font-medium text-[var(--ink)] backdrop-blur-sm hover:border-[var(--ink)]"
+              >
+                Смотреть направления ↓
+              </a>
+            </div>
           </div>
         </div>
 
@@ -318,12 +406,19 @@ export function HeroFlight() {
             </p>
           </div>
 
-          {/* Стартовый экран 0: чистый белый фон + крупный логотип Fashion Tours по центру (расплывается при скролле) */}
+          {/* Стартовый экран 0: чистый белый фон с тонким кольцом-компасом и логотипом по центру */}
           <div
             data-logo-veil
-            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white px-[var(--gutter)] text-center"
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center overflow-hidden bg-white px-[var(--gutter)] text-center"
           >
-            <div data-logo-mark className="rise flex flex-col items-center will-change-[transform,filter,opacity]">
+            <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+              <div className="animate-ambient-drift absolute left-1/2 top-1/2 h-[64vw] w-[64vw] max-h-[700px] max-w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.22)_0%,rgba(169,205,235,0.05)_50%,transparent_72%)]" />
+              <svg viewBox="0 0 800 800" className="absolute left-1/2 top-1/2 h-[min(86vw,680px)] w-[min(86vw,680px)] -translate-x-1/2 -translate-y-1/2" fill="none">
+                <circle cx="400" cy="400" r="290" stroke="rgba(29, 111, 150, 0.12)" strokeWidth="1" strokeDasharray="3 12" className="animate-orbit-slow origin-[400px_400px]" />
+                <circle cx="400" cy="400" r="360" stroke="rgba(15, 30, 54, 0.06)" strokeWidth="1" strokeDasharray="1 14" className="animate-orbit-reverse origin-[400px_400px]" />
+              </svg>
+            </div>
+            <div data-logo-mark className="rise relative z-10 flex flex-col items-center will-change-[transform,filter,opacity]">
               <Image
                 src={asset("/media/fashion-tours-logo.webp")}
                 alt="Fashion Tours"

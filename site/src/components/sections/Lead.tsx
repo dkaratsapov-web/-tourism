@@ -124,7 +124,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
       aria-labelledby={headingId}
       className={popup ? "bg-white p-5 pt-6 sm:p-8" : "bg-[var(--surface)] px-[var(--gutter)] py-24 md:py-32"}
     >
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
           {!popup && (
             <div className="lg:sticky lg:top-[calc(var(--header-h)+28px)] lg:col-span-5">

@@ -17,7 +17,7 @@ const LETTERS = [
 export function HotelReviews() {
   return (
     <section id="obzory" aria-labelledby="obzory-title" className="bg-[var(--surface)] px-[var(--gutter)] py-24 md:py-32">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <div>
           <Lines
             id="obzory-title"
@@ -86,7 +86,7 @@ export function Letters() {
 
   return (
     <section id="otzyvy" aria-labelledby="reviews-title" className="bg-white px-[var(--gutter)] py-24 md:py-32">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Lines
             id="reviews-title"

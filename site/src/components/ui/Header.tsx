@@ -100,7 +100,7 @@ export function Header() {
       {open && <div aria-hidden className="pointer-events-auto fixed inset-0 bg-[var(--ink)]/20 md:hidden" onClick={() => setOpen(false)} />}
       <div
         data-scrolled={scrolled ? "true" : "false"}
-        className="liquid-glass pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1220px] items-center justify-between gap-3 rounded-full pr-1.5 pl-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6"
+        className="liquid-glass pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1520px] items-center justify-between gap-3 rounded-full pr-1.5 pl-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6"
       >
         <a href="#main" onClick={open ? onMenuClick : undefined} className="relative z-10 flex h-11 w-fit shrink-0 items-center gap-3 rounded-full whitespace-nowrap" aria-label="Fashion Tours — в начало">
           <Image src={asset("/media/fashion-tours-logo.webp")} alt="Fashion Tours" width={420} height={286} unoptimized loading="eager" className="h-10 w-auto md:h-12" style={{ filter: "url(#fashion-tours-paper-cutout)" }} />

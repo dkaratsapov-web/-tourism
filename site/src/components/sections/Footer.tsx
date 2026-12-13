@@ -3,7 +3,7 @@ import { MAX_URL, TELEGRAM_URL } from "@/lib/site";
 export function Footer() {
   return (
     <footer id="contacts" className="bg-[var(--ink)] px-[var(--gutter)] pb-[calc(84px+env(safe-area-inset-bottom))] pt-12 text-white md:pb-10 md:pt-14">
-      <div className="mx-auto max-w-[1220px]">
+      <div className="mx-auto max-w-[1520px]">
         <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/15 pb-8">
           <p className="text-[28px] font-semibold tracking-[-0.03em] md:text-[36px]">Fashion Tours</p>
           <p className="text-[14px] text-white/70">Онлайн-турагентство · отдых и индивидуальные маршруты по всему миру</p>

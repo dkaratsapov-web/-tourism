@@ -16,7 +16,7 @@ const METRICS = [
 export function AboutNatalia() {
   return (
     <section id="natalia" aria-labelledby="natalia-title" className="bg-white px-[var(--gutter)] pb-24 md:pb-32">
-      <div className="mx-auto max-w-[1220px] border-t border-[var(--ink)]/12 pt-20 md:pt-28">
+      <div className="mx-auto max-w-[1520px] border-t border-[var(--ink)]/12 pt-20 md:pt-28">
         <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-5">
             <div

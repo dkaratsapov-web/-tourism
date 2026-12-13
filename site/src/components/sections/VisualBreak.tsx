@@ -65,7 +65,7 @@ export function VisualBreak() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,30,54,0.35)_0%,rgba(15,30,54,0.5)_55%,rgba(15,30,54,0.72)_100%)] md:bg-[linear-gradient(90deg,rgba(15,30,54,0.68)_0%,rgba(15,30,54,0.38)_55%,rgba(15,30,54,0.28)_100%)]"
       />
 
-      <div className="mx-auto w-full max-w-[1220px] rounded-[24px] border border-white/18 p-6 sm:p-8 md:rounded-[30px] md:p-12">
+      <div className="mx-auto w-full max-w-[1520px] rounded-[24px] border border-white/18 p-6 sm:p-8 md:rounded-[30px] md:p-12">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/18 pb-5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">
           <span>Сопровождение под ключ</span>
           <span className="hidden md:inline text-white/70">Идея · Подбор · Поездка · Возвращение</span>
