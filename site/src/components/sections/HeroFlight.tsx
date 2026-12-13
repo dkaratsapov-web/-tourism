@@ -39,12 +39,12 @@ function StaticHero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,30,54,0.45)_0%,rgba(15,30,54,0.58)_55%,rgba(15,30,54,0.72)_100%)]"
       />
       <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
-        <p className="label text-white/85">Онлайн-турагентство · 15 лет опыта</p>
+        <p className="label text-white/85">Онлайн-турагентство · ~15 лет в туризме</p>
         <h1 id="hero-title" className="display mt-4 max-w-[16ch] text-[clamp(2.4rem,5.4vw,4.8rem)] text-white">
-          Отдых по всему миру, собранный под вас
+          Подбор отпуска без дорогой ошибки
         </h1>
         <p className="mt-5 max-w-[36rem] text-[17px] leading-[1.55] text-white/90 md:text-[19px]">
-          Подбираем отели, перелёты, трансферы и индивидуальные маршруты под ключ. 15 лет опыта — и особая экспертиза по Турции.
+          Сравниваем 3–5 отелей по реальным деталям: пляж, реновация номеров, еда и полная цена с перелётом. Турция, ОАЭ, Египет, Мальдивы, Азия и составные маршруты.
         </p>
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
@@ -264,12 +264,12 @@ export function HeroFlight() {
           </div>
 
           <div className="relative z-10 flex flex-col items-center">
-            <p className="label text-[var(--aegean)]">Fashion Tours</p>
+            <p className="label text-[var(--aegean)]">Зачем нужен личный турагент</p>
             <p className="display mt-4 max-w-[18ch] text-[clamp(2rem,4.6vw,4.2rem)] text-[var(--ink)]">
-              Начинаем с разговора — и берём всё на себя
+              На фото 300 отелей 5* выглядят одинаково
             </p>
             <p className="mt-4 max-w-[34rem] text-[16px] leading-[1.6] text-[var(--ink-soft)] md:text-[18px]">
-              Ниже — популярные направления с ориентирами бюджета, команда, реальные кейсы и отзывы.
+              Мы отбираем 3–5 вариантов под ваши даты и бюджет, честно показываем плюсы, минусы и полную стоимость с перелётом и трансфером.
             </p>
             <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
               <button
@@ -352,15 +352,15 @@ export function HeroFlight() {
             className="invisible absolute inset-0 flex items-center justify-center px-[var(--gutter)] pt-[var(--header-h)] text-center"
           >
             <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
-              <p className="label text-white/85">Онлайн-турагентство · 15 лет опыта</p>
+              <p className="label text-white/85">Онлайн-турагентство · ~15 лет в туризме</p>
               <h1
                 id="hero-title"
                 className="display mt-4 max-w-[16ch] text-[clamp(2.35rem,5.4vw,4.9rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.35)]"
               >
-                Отдых по всему миру, собранный под вас
+                Подбор отпуска без дорогой ошибки
               </h1>
               <p className="mt-5 max-w-[35rem] text-[16px] leading-[1.55] text-white/92 md:text-[19px]">
-                Подбираем отели, перелёты, трансферы и сложные маршруты под ключ. Турция, ОАЭ, Египет, Мальдивы, Азия и индивидуальные поездки.
+                Сравниваем 3–5 отелей по реальным деталям: пляж, реновация номеров, еда и полная цена с перелётом. Турция, ОАЭ, Египет, Мальдивы, Азия и составные маршруты.
               </p>
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8">
                 <button
@@ -394,15 +394,15 @@ export function HeroFlight() {
           {/* Промежуточная оцентрованная фраза во время пролёта через облака */}
           <div data-mid-caption className="invisible pointer-events-none absolute inset-x-[var(--gutter)] top-1/2 -translate-y-1/2 text-center">
             <p className="display mx-auto max-w-[16ch] text-[clamp(2rem,4.6vw,4.2rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.45)]">
-              Пока вы в пути — отели, трансферы и маршрут уже в плане
+              Вход в море, корпус, трансфер и стыковки проверены до оплаты
             </p>
           </div>
 
           {/* Оцентрованная фраза над ярким побережьем */}
           <div data-sea-caption className="invisible pointer-events-none absolute inset-x-[var(--gutter)] top-1/2 -translate-y-1/2 text-center">
-            <p className="label text-white/85">Под ключ · от идеи до возвращения</p>
+            <p className="label text-white/85">Честный разбор до бронирования</p>
             <p className="display mx-auto mt-3 max-w-[16ch] text-[clamp(2.2rem,5vw,4.6rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.45)]">
-              Здесь начинается ваш отпуск
+              Вы знаете, за что платите
             </p>
           </div>
 
@@ -433,7 +433,7 @@ export function HeroFlight() {
 
             <div data-logo-meta className="rise mt-6 flex flex-col items-center" style={{ "--d": "160ms" } as React.CSSProperties}>
               <p className="text-[14px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase md:text-[15px]">
-                Отдых по всему миру под ключ
+                Подбор отелей и маршрутов · 15 лет опыта
               </p>
               <button
                 type="button"

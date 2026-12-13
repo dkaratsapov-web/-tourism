@@ -20,18 +20,18 @@ const CHIPS = [...DESTINATIONS.map((d) => d.chip), "Другая страна / 
 const LEAD_FACTS = [
   {
     n: "01",
-    title: "Подбор по вашим параметрам",
-    text: "Собираем 3–5 вариантов под бюджет и сезон с честным разбором разницы.",
+    title: "Без 20 часов в поиске",
+    text: "Отбираем 3–5 отелей с разбором плюсов, минусов и полной ценой без скрытых доплат.",
   },
   {
     n: "02",
-    title: "Опыт ~15 лет по всему миру",
-    text: "Пляжные курорты, круизы и сложные составные маршруты под ключ.",
+    title: "~15 лет опыта по всему миру",
+    text: "Турция, ОАЭ, Египет, Мальдивы, Азия, круизы и сложные составные маршруты.",
   },
   {
     n: "03",
-    title: "Личная связь в поездке",
-    text: "Остаёмся на связи в Telegram и MAX от вылета до возвращения домой.",
+    title: "Живой агент вместо чат-бота",
+    text: "Сопровождаем в Telegram и MAX от вылета до возвращения домой.",
   },
 ] as const;
 
@@ -131,10 +131,10 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
               <Lines
                 id={headingId}
                 className="display max-w-[14ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
-                lines={["Обсудим вашу", "поездку"]}
+                lines={["Узнайте, куда реально", "стоит лететь в ваши даты"]}
               />
               <p className="mt-5 max-w-[26rem] text-[16px] leading-[1.6] text-[var(--ink-soft)]">
-                Расскажите в общих чертах, кто едет, когда планируете отпуск и какой ориентир бюджета — подберём подходящие варианты и свяжемся в Telegram, MAX или по телефону.
+                Назовите бюджет, даты и состав поездки. Подготовим 3–5 отобранных вариантов с итоговой ценой и напишем в Telegram, MAX или позвоним.
               </p>
 
               <dl className="mt-8 divide-y divide-[var(--ink)]/10 border-y border-[var(--ink)]/10">
@@ -179,7 +179,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
               <div className="mb-6 pr-10">
                 <p className="label text-[var(--aegean)]">{popup.destination ? popup.destination.city : "Заявка на подбор"}</p>
                 <h2 id={headingId} className="display mt-2 text-[clamp(1.8rem,4vw,2.6rem)] text-[var(--ink)]">
-                  Подберём поездку под вас
+                  Назовите даты и бюджет
                 </h2>
               </div>
             )}
@@ -345,7 +345,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
                     id={`${uid}-comment`}
                     name="comment"
                     rows={3}
-                    placeholder="Пляж, питание, отель для детей или особые пожелания"
+                    placeholder="Например: пологий песок для ребёнка, свежий номер, прямой перелёт"
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     className={`${field} resize-y`}
@@ -377,7 +377,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
                       aria-hidden
                       className="absolute inset-0 -z-10 origin-left scale-x-0 bg-[var(--aegean)] transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-x-100 group-focus-visible:scale-x-100"
                     />
-                    <span className="whitespace-nowrap">Отправить заявку</span>
+                    <span className="whitespace-nowrap">Получить подборку</span>
                     <span
                       aria-hidden
                       className="grid aspect-square h-[calc(100%-12px)] place-items-center rounded-full bg-white text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] group-hover:translate-x-0.5 group-hover:-rotate-45"

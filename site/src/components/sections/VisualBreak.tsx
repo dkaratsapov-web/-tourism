@@ -67,21 +67,21 @@ export function VisualBreak() {
 
       <div className="mx-auto w-full max-w-[1520px] rounded-[24px] border border-white/18 p-6 sm:p-8 md:rounded-[30px] md:p-12">
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/18 pb-5 text-[11px] font-medium uppercase tracking-[0.14em] text-white/80">
-          <span>Сопровождение под ключ</span>
-          <span className="hidden md:inline text-white/70">Идея · Подбор · Поездка · Возвращение</span>
+          <span>Разница с агрегаторами</span>
+          <span className="hidden md:inline text-white/70">Проверка отелей · Полная цена · Защита в поездке</span>
         </div>
 
         <div className="mt-10 grid items-end gap-8 md:mt-16 md:grid-cols-12 md:gap-0">
           <div className="md:col-span-7 md:border-r md:border-white/18 md:pr-10">
             <h2 className="display max-w-[15ch] text-[clamp(2.1rem,4.5vw,4.1rem)] text-white">
-              Вы выбираете настроение отпуска — детали берём на себя
+              Агрегатор продаёт картинку. Мы отвечаем за всё после посадки
             </h2>
           </div>
 
           <div className="md:col-span-5 md:pl-10">
             <div className="liquid-glass-dark rounded-[24px] p-6 md:p-8">
               <p className="text-[16px] leading-[1.6] text-white/95 md:text-[17px]">
-                От подбора отеля и перелёта до трансфера, экскурсий и поддержки в нестандартных ситуациях во время поездки.
+                В поиске цена «от» часто вырастает из-за багажа, топлива и трансфера, а при отмене рейса отвечает чат-бот. Мы сразу считаем итог и подключаемся руками в любой спорной ситуации.
               </p>
               <button
                 type="button"

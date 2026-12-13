@@ -22,10 +22,10 @@ export function HotelReviews() {
           <Lines
             id="obzory-title"
             className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
-            lines={["Видеообзоры отелей", "глазами Натальи"]}
+            lines={["Отели без фотошопа:", "обзоры от Натальи"]}
           />
           <p data-reveal="fade" className="mt-4 max-w-[36rem] text-[16px] leading-[1.6] text-[var(--ink-soft)] md:text-[17px]">
-            Короткие обзоры отелей, где Наталья побывала лично: реальный пляж, номера и атмосфера без рекламных фильтров.
+            Короткие видео прямо с территории: какой вход в море, как выглядят номера вживую и что реально подают в ресторане.
           </p>
         </div>
 
@@ -56,10 +56,10 @@ export function HotelReviews() {
 
                   <div className="absolute inset-x-4 bottom-4 z-10 text-white md:inset-x-5 md:bottom-5">
                     <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-white/80">
-                      Видеообзор 0{i + 1} · скоро
+                      Видеообзор 0{i + 1} · готовим к публикации
                     </p>
                     <p className="mt-1 text-[13px] font-medium leading-[1.35] text-white">
-                      Плейсхолдер: обзор отеля (уточняется у Натальи)
+                      Слот под живой обзор отеля от Натальи
                     </p>
                   </div>
                 </div>
@@ -91,7 +91,7 @@ export function Letters() {
           <Lines
             id="reviews-title"
             className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
-            lines={["Что пишут клиенты", "после возвращения"]}
+            lines={["Живые переписки", "после возвращения"]}
           />
           <div className="flex items-center gap-2">
             <button
@@ -136,16 +136,16 @@ export function Letters() {
 
                   <div className="mt-4 flex flex-col gap-3">
                     <div className="max-w-[90%] rounded-[18px] rounded-bl-[6px] bg-[var(--surface)] px-4 py-3 text-[13.5px] leading-[1.5] text-[var(--ink)]">
-                      Реальный отзыв клиента — ждём оригинальные скриншоты переписок от Натальи.
+                      Слот под оригинальный скриншот переписки из Telegram или MAX. Ждём материалы от Натальи.
                     </div>
                     <div className="ml-auto max-w-[84%] rounded-[18px] rounded-br-[6px] bg-[var(--aegean)] px-4 py-3 text-[13.5px] leading-[1.5] text-white">
-                      Живые сообщения туристов, которые уже вернулись из поездки.
+                      Никаких придуманных текстов: здесь будут только реальные сообщения клиентов.
                     </div>
                   </div>
 
                   <div className="mt-auto pt-5">
                     <p className="rounded-full bg-[var(--surface)] px-3.5 py-2 text-center text-[12px] font-medium text-[var(--ink-soft)]">
-                      Telegram / MAX · Публикуем с согласия
+                      Telegram / MAX · публикуем с согласия
                     </p>
                   </div>
                 </div>

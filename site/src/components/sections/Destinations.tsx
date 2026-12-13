@@ -30,7 +30,7 @@ export function Destinations() {
         <Lines
           id="dest-title"
           className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
-          lines={["Восемь направлений —", "под ваш бюджет и сезон"]}
+          lines={["Куда лететь в ваши даты", "и на что смотреть в отеле"]}
         />
 
         {/* Зона А: флагманская экспертиза — Турция */}
@@ -48,7 +48,7 @@ export function Destinations() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0f1e36]/40 via-[#0f1e36]/10 to-transparent"
               />
               <span className="liquid-glass absolute left-4 top-4 z-10 rounded-full px-4 py-2 text-[12px] font-medium tracking-[0.04em] text-[var(--ink)] md:left-6 md:top-6">
-                Особая экспертиза · {turkey.city}
+                Личная экспертиза · {turkey.city}
               </span>
               <span className="liquid-glass-dark absolute bottom-4 right-4 z-10 rounded-full px-5 py-2.5 text-[14px] font-medium tabular-nums text-white md:bottom-6 md:right-6">
                 {turkey.price}
@@ -211,7 +211,7 @@ export function Destinations() {
         {/* Нижняя строка под списком без серой коробки */}
         <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ink)]/10 pt-6">
           <p className="max-w-[48rem] text-[15px] leading-[1.6] text-[var(--ink-soft)]">
-            <strong className="font-medium text-[var(--ink)]">Нужна другая страна?</strong> Организуем поездки на Кубу, в Мексику, на Гавайи, в Европу или соберём комбинированный маршрут из нескольких городов и отелей.
+            <strong className="font-medium text-[var(--ink)]">Нужна другая страна или сложный маршрут?</strong> Собираем поездки на Кубу, в Мексику, на Гавайи и в Европу, стыкуем несколько городов, отелей и перелётов под ваш бюджет.
           </p>
           <button
             type="button"
