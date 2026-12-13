@@ -18,7 +18,14 @@ export function Header() {
   const nextAnchor = useRef<string | null>(null);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > window.innerHeight * 0.85);
+    const onScroll = () => {
+      const vh = window.innerHeight || 800;
+      const y = window.scrollY;
+      // На белом стартовом экране с лого и после выхода из Hero — плотное светлое стекло;
+      // над синим небом и морем — максимально воздушное прозрачное стекло.
+      const overSky = y > vh * 0.35 && y < vh * 3.1;
+      setScrolled(!overSky);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);

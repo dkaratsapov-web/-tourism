@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useReducedMotion } from "@/lib/useReducedMotion";
@@ -10,17 +11,20 @@ import { asset, MAX_URL, openLeadDialog, TELEGRAM_URL } from "@/lib/site";
 gsap.registerPlugin(ScrollTrigger);
 
 const CLOUDS = [
-  { x: 14, y: 54, size: 70, quad: "0% 0%", drift: -68, start: 0.25 },
-  { x: 84, y: 62, size: 64, quad: "100% 0%", drift: 62, start: 0.32 },
-  { x: 48, y: 74, size: 56, quad: "0% 100%", drift: -20, start: 0.45 },
-  { x: 70, y: 46, size: 58, quad: "100% 100%", drift: 48, start: 0.62 },
-  { x: 32, y: 58, size: 76, quad: "100% 0%", drift: -46, start: 0.85 },
+  { x: 14, y: 54, size: 70, quad: "0% 0%", drift: -68, start: 1.55 },
+  { x: 84, y: 62, size: 64, quad: "100% 0%", drift: 62, start: 1.65 },
+  { x: 48, y: 74, size: 56, quad: "0% 100%", drift: -20, start: 1.78 },
+  { x: 70, y: 46, size: 58, quad: "100% 100%", drift: 48, start: 1.95 },
+  { x: 32, y: 58, size: 76, quad: "100% 0%", drift: -46, start: 2.15 },
 ];
 
-/** Статичный первый экран для prefers-reduced-motion: без скролл-пина, весь смысл и CTA видны сразу. */
+/** Статичный первый экран для prefers-reduced-motion: оцентрованный контент, без скролл-пина. */
 function StaticHero() {
   return (
-    <section aria-labelledby="hero-title" className="relative isolate flex min-h-[88svh] items-end overflow-hidden bg-[var(--ink)] px-[var(--gutter)] pb-14 pt-[calc(var(--header-h)+48px)] text-white md:items-center md:pb-20">
+    <section
+      aria-labelledby="hero-title"
+      className="relative isolate flex min-h-[88svh] items-center justify-center overflow-hidden bg-[var(--ink)] px-[var(--gutter)] pb-16 pt-[calc(var(--header-h)+48px)] text-center text-white"
+    >
       <Photo
         id="story-wing"
         alt="Вид из самолёта на крыло над облаками"
@@ -30,16 +34,19 @@ function StaticHero() {
         reveal="none"
         className="absolute! inset-0 -z-20"
       />
-      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,30,54,0.42)_0%,rgba(15,30,54,0.62)_55%,rgba(15,30,54,0.78)_100%)] md:bg-[linear-gradient(90deg,rgba(15,30,54,0.78)_0%,rgba(15,30,54,0.48)_52%,rgba(15,30,54,0.18)_100%)]" />
-      <div className="mx-auto w-full max-w-[1220px]">
-        <p className="label text-white/80">Онлайн-турагентство Fashion Tours</p>
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,30,54,0.45)_0%,rgba(15,30,54,0.58)_55%,rgba(15,30,54,0.72)_100%)]"
+      />
+      <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
+        <p className="label text-white/85">Онлайн-турагентство · 15 лет опыта</p>
         <h1 id="hero-title" className="display mt-4 max-w-[16ch] text-[clamp(2.4rem,5.4vw,4.8rem)] text-white">
           Отдых по всему миру, собранный под вас
         </h1>
-        <p className="mt-5 max-w-[34rem] text-[17px] leading-[1.55] text-white/88 md:text-[19px]">
+        <p className="mt-5 max-w-[36rem] text-[17px] leading-[1.55] text-white/90 md:text-[19px]">
           Подбираем отели, перелёты, трансферы и индивидуальные маршруты под ключ. 15 лет опыта — и особая экспертиза по Турции.
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
             onClick={() => openLeadDialog()}
@@ -61,9 +68,10 @@ function StaticHero() {
 }
 
 /**
- * Первый экран v2:
- * Крыло самолёта над облаками (сразу видны оффер и кнопка) → пролёт через облака →
- * яркий берег моря сверху → плавная «шторка» вверх в чистый белый сайт.
+ * Первый экран:
+ * 0. Чистый белый экран с крупным логотипом Fashion Tours по центру.
+ * 1. При скролле логотип расплывается (scale + blur + fade), открывая крыло самолёта над облаками и оцентрованный оффер.
+ * 2. Пролёт сквозь облака → яркий берег моря сверху → «шторка» вверх в чистый белый сайт.
  */
 export function HeroFlight() {
   const reduced = useReducedMotion();
@@ -87,15 +95,37 @@ export function HeroFlight() {
         },
       });
 
-      // 0–0.85: первый оффер плавно уходит, крыло чуть приближается, сквозь кадр летят облака.
-      tl.to(q("[data-hero-intro]"), { autoAlpha: 0, y: -36, duration: 0.45, ease: "power2.in" }, 0.08)
-        .fromTo(q("[data-wing] [data-photo-in]"), { scale: 1 }, { scale: desktop ? 1.09 : 1.05, duration: 1.5, ease: "power1.inOut" }, 0)
-        .to(q("[data-flight-clouds]"), { opacity: 1, duration: 0.35, ease: "sine.inOut" }, 0.15);
+      // Фаза 0 → 1 (0.0 – 0.85): логотип на белом фоне расплывается (увеличение + blur + растворение),
+      // открывая экран с крылом, облаками и оцентрованным главным заголовком.
+      tl.to(
+        q("[data-logo-mark]"),
+        { scale: desktop ? 1.42 : 1.28, filter: "blur(24px)", opacity: 0, duration: 0.72, ease: "power2.in" },
+        0.04,
+      )
+        .to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.42, ease: "power2.in" }, 0.02)
+        .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.75, ease: "power2.inOut" }, 0.12)
+        .fromTo(
+          q("[data-wing] [data-photo-in]"),
+          { scale: desktop ? 1.12 : 1.08 },
+          { scale: 1.0, duration: 1.1, ease: "power2.out" },
+          0.12,
+        )
+        .fromTo(
+          q("[data-hero-intro]"),
+          { autoAlpha: 0, y: 26, scale: 0.97 },
+          { autoAlpha: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" },
+          0.55,
+        );
+
+      // Пауза на чтение оцентрованного заголовка (1.05 – 1.42), затем уход в полёт сквозь облака.
+      tl.to(q("[data-hero-intro]"), { autoAlpha: 0, y: -32, duration: 0.4, ease: "power2.in" }, 1.42)
+        .to(q("[data-wing] [data-photo-in]"), { scale: desktop ? 1.1 : 1.06, duration: 1.4, ease: "power1.inOut" }, 1.4)
+        .to(q("[data-flight-clouds]"), { opacity: 1, duration: 0.35, ease: "sine.inOut" }, 1.5);
 
       const cloudLayers = q("[data-cloud-layer]");
       CLOUDS.forEach(({ drift, start }, i) => {
         if (!desktop && (i === 1 || i === 3)) return;
-        const end = Math.min(start + 1.05, 1.85);
+        const end = Math.min(start + 1.05, 3.15);
         tl.fromTo(
           cloudLayers[i],
           { scale: 0.45, xPercent: -50, yPercent: -50 },
@@ -106,23 +136,23 @@ export function HeroFlight() {
           .to(cloudLayers[i], { opacity: 0, duration: 0.25 }, end - 0.25);
       });
 
-      // Промежуточная фраза в полёте
-      tl.fromTo(q("[data-mid-caption]"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 0.65)
-        .to(q("[data-mid-caption]"), { autoAlpha: 0, y: -16, duration: 0.22, ease: "power2.in" }, 1.38);
+      // Промежуточная оцентрованная фраза в полёте
+      tl.fromTo(q("[data-mid-caption]"), { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.25, ease: "power2.out" }, 1.92)
+        .to(q("[data-mid-caption]"), { autoAlpha: 0, y: -16, duration: 0.22, ease: "power2.in" }, 2.68);
 
-      // 1.5–2.2: мягкий белый переход сквозь облако → открывается яркий берег моря сверху.
-      tl.to(q("[data-whiteout]"), { opacity: 1, duration: 0.38 }, 1.48)
-        .set(q("[data-sea]"), { autoAlpha: 1 }, 1.84)
-        .fromTo(q("[data-sea] [data-photo-in]"), { scale: 1.2 }, { scale: 1, duration: 1.35, ease: "power2.out" }, 1.84)
-        .to(q("[data-whiteout]"), { opacity: 0, duration: 0.45 }, 1.95);
+      // Белый переход сквозь облако → яркий берег моря сверху
+      tl.to(q("[data-whiteout]"), { opacity: 1, duration: 0.38 }, 2.78)
+        .set(q("[data-sea]"), { autoAlpha: 1 }, 3.14)
+        .fromTo(q("[data-sea] [data-photo-in]"), { scale: 1.2 }, { scale: 1, duration: 1.3, ease: "power2.out" }, 3.14)
+        .to(q("[data-whiteout]"), { opacity: 0, duration: 0.45 }, 3.25);
 
-      // 2.2–3.1: текст над ярким берегом моря
-      tl.fromTo(q("[data-sea-caption]"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, 2.15)
-        .to(q("[data-sea-caption]"), { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, 2.9);
+      // Оцентрованный заголовок над ярким побережьем
+      tl.fromTo(q("[data-sea-caption]"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.45)
+        .to(q("[data-sea-caption]"), { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, 4.2);
 
-      // 3.0–3.6: «шторка» моря улетает вверх, мягко открывая чистый белый переход к сайту
-      tl.to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 3.05)
-        .fromTo(q("[data-after-curtain]"), { opacity: 0.4, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 3.15)
+      // «Шторка» моря улетает вверх, открывая чистый белый экран
+      tl.to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 4.35)
+        .fromTo(q("[data-after-curtain]"), { opacity: 0.4, y: 24 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.45)
         .to({}, { duration: 0.2 });
 
       tl.to(q("[data-progress]"), { scaleX: 1, duration: tl.duration() }, 0);
@@ -139,7 +169,7 @@ export function HeroFlight() {
     <section
       ref={root}
       aria-labelledby="hero-title"
-      className="relative h-[290svh] bg-white md:h-[340svh]"
+      className="relative h-[360svh] bg-white md:h-[430svh]"
     >
       <div className="sticky top-0 h-svh overflow-hidden bg-white">
         {/* Чистый белый слой под «шторкой» — плавный вход в основное содержание */}
@@ -172,9 +202,9 @@ export function HeroFlight() {
           </div>
         </div>
 
-        {/* Основная визуальная «шторка» первого экрана: самолёт → облака → яркое море */}
+        {/* Основная визуальная «шторка»: логотип на белом → расплывание → самолёт → облака → море */}
         <div data-curtain className="absolute inset-0 overflow-hidden bg-[var(--ink)]">
-          {/* Слой 1: Крыло самолёта над облаками (виден с 0-й секунды, быстрый LCP) */}
+          {/* Слой 1: Крыло самолёта над облаками */}
           <Photo
             id="story-wing"
             alt="Крыло самолёта над облаками на рассвете"
@@ -187,7 +217,7 @@ export function HeroFlight() {
           />
           <div
             aria-hidden
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(15,30,54,0.34)_0%,rgba(15,30,54,0.52)_55%,rgba(15,30,54,0.72)_100%)] md:bg-[linear-gradient(90deg,rgba(15,30,54,0.74)_0%,rgba(15,30,54,0.42)_54%,rgba(15,30,54,0.14)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(15,30,54,0.52)_0%,rgba(15,30,54,0.38)_55%,rgba(15,30,54,0.58)_100%)]"
           />
 
           {/* Летящие облака */}
@@ -228,32 +258,23 @@ export function HeroFlight() {
           {/* Белая вспышка облака при смене кадра */}
           <div aria-hidden data-whiteout className="pointer-events-none absolute inset-0 bg-white opacity-0" />
 
-          {/* Начальный оффер (виден мгновенно до скролла) */}
+          {/* Оцентрованный главный оффер поверх крыла и облаков */}
           <div
             data-hero-intro
-            className="absolute inset-0 flex items-end px-[var(--gutter)] pb-20 pt-[calc(var(--header-h)+32px)] md:items-center md:pb-16"
+            className="invisible absolute inset-0 flex items-center justify-center px-[var(--gutter)] pt-[var(--header-h)] text-center"
           >
-            <div className="mx-auto w-full max-w-[1220px]">
-              <p className="rise label text-white/85" style={{ "--d": "40ms" } as React.CSSProperties}>
-                Онлайн-турагентство · 15 лет опыта
-              </p>
+            <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
+              <p className="label text-white/85">Онлайн-турагентство · 15 лет опыта</p>
               <h1
                 id="hero-title"
-                className="display rise mt-4 max-w-[15ch] text-[clamp(2.35rem,5.4vw,4.9rem)] text-white"
-                style={{ "--d": "140ms" } as React.CSSProperties}
+                className="display mt-4 max-w-[16ch] text-[clamp(2.35rem,5.4vw,4.9rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.35)]"
               >
                 Отдых по всему миру, собранный под вас
               </h1>
-              <p
-                className="rise mt-5 max-w-[33rem] text-[16px] leading-[1.55] text-white/90 md:text-[19px]"
-                style={{ "--d": "240ms" } as React.CSSProperties}
-              >
+              <p className="mt-5 max-w-[35rem] text-[16px] leading-[1.55] text-white/92 md:text-[19px]">
                 Подбираем отели, перелёты, трансферы и сложные маршруты под ключ. Турция, ОАЭ, Египет, Мальдивы, Азия и индивидуальные поездки.
               </p>
-              <div
-                className="rise mt-7 flex flex-wrap items-center gap-3 md:mt-8"
-                style={{ "--d": "340ms" } as React.CSSProperties}
-              >
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8">
                 <button
                   type="button"
                   onClick={() => openLeadDialog()}
@@ -282,14 +303,14 @@ export function HeroFlight() {
             </div>
           </div>
 
-          {/* Промежуточная фраза во время пролёта через облака */}
+          {/* Промежуточная оцентрованная фраза во время пролёта через облака */}
           <div data-mid-caption className="invisible pointer-events-none absolute inset-x-[var(--gutter)] top-1/2 -translate-y-1/2 text-center">
             <p className="display mx-auto max-w-[16ch] text-[clamp(2rem,4.6vw,4.2rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.45)]">
               Пока вы в пути — отели, трансферы и маршрут уже в плане
             </p>
           </div>
 
-          {/* Фраза над ярким побережьем */}
+          {/* Оцентрованная фраза над ярким побережьем */}
           <div data-sea-caption className="invisible pointer-events-none absolute inset-x-[var(--gutter)] top-1/2 -translate-y-1/2 text-center">
             <p className="label text-white/85">Под ключ · от идеи до возвращения</p>
             <p className="display mx-auto mt-3 max-w-[16ch] text-[clamp(2.2rem,5vw,4.6rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.45)]">
@@ -297,8 +318,45 @@ export function HeroFlight() {
             </p>
           </div>
 
+          {/* Стартовый экран 0: чистый белый фон + крупный логотип Fashion Tours по центру (расплывается при скролле) */}
+          <div
+            data-logo-veil
+            className="absolute inset-0 z-10 flex flex-col items-center justify-center bg-white px-[var(--gutter)] text-center"
+          >
+            <div data-logo-mark className="rise flex flex-col items-center will-change-[transform,filter,opacity]">
+              <Image
+                src={asset("/media/fashion-tours-logo.webp")}
+                alt="Fashion Tours"
+                width={420}
+                height={286}
+                unoptimized
+                priority
+                className="h-auto w-[min(64vw,300px)] md:w-[min(36vw,380px)]"
+                style={{ filter: "url(#fashion-tours-paper-cutout)" }}
+              />
+            </div>
+
+            <div data-logo-meta className="rise mt-6 flex flex-col items-center" style={{ "--d": "160ms" } as React.CSSProperties}>
+              <p className="text-[14px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase md:text-[15px]">
+                Отдых по всему миру под ключ
+              </p>
+              <button
+                type="button"
+                onClick={() => openLeadDialog()}
+                className="mt-7 inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-[var(--ink)] px-7 text-[15px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+              >
+                Подобрать поездку
+                <span aria-hidden>→</span>
+              </button>
+              <span className="mt-10 inline-flex items-center gap-2 text-[13px] text-[var(--ink-soft)]/80">
+                Листайте вниз
+                <span aria-hidden className="inline-block animate-bounce">↓</span>
+              </span>
+            </div>
+          </div>
+
           {/* Нижняя полоса прогресса и ссылка пропуска */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[3px] bg-white/20">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[3px] bg-white/20">
             <div data-progress className="h-full origin-left scale-x-0 bg-white" />
           </div>
           <a
