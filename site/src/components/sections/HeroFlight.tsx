@@ -44,7 +44,7 @@ function StaticHero() {
         className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(15,30,54,0.45)_0%,rgba(15,30,54,0.58)_55%,rgba(15,30,54,0.72)_100%)]"
       />
       <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
-        <p className="label text-white/85">Онлайн-турагентство · ~15 лет в туризме</p>
+        <p className="label text-white/85">Премиальное турагентство · ~15 лет в туризме</p>
         <h1 id="hero-title" className="display mt-4 max-w-[16ch] text-[clamp(2.4rem,5.4vw,4.8rem)] text-white">
           Подбор отпуска без дорогой ошибки
         </h1>
@@ -450,7 +450,7 @@ export function HeroFlight() {
             <div data-logo-meta className="mt-5 flex flex-col items-center will-change-[transform,opacity] md:mt-6">
               <div className="rise flex flex-col items-center" style={{ "--d": "160ms" } as React.CSSProperties}>
                 <p className="text-[14px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase md:text-[15px]">
-                  Подбор отелей и маршрутов · 15 лет опыта
+                  Премиальное турагентство · 15 лет опыта
                 </p>
                 <div className="mt-8 flex flex-col items-center gap-3 md:mt-10" aria-hidden="true">
                   <span className="text-[11px] font-medium tracking-[0.2em] text-[var(--ink-soft)]/75 uppercase">
@@ -470,7 +470,7 @@ export function HeroFlight() {
             className="invisible absolute inset-0 z-30 flex items-center justify-center px-[var(--gutter)] pt-[var(--header-h)] text-center will-change-[transform,filter,opacity]"
           >
             <div className="mx-auto flex w-full max-w-[820px] flex-col items-center">
-              <p className="label text-white/85">Онлайн-турагентство · ~15 лет в туризме</p>
+              <p className="label text-white/85">Премиальное турагентство · ~15 лет в туризме</p>
               <h1
                 id="hero-title"
                 className="display mt-4 max-w-[16ch] text-[clamp(2.35rem,5.4vw,4.9rem)] text-white drop-shadow-[0_6px_28px_rgba(15,30,54,0.35)]"
