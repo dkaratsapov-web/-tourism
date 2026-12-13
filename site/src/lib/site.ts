@@ -32,7 +32,7 @@ export const DESTINATIONS = [
     season: "Май — ноябрь · Стамбул круглый год",
     text: "Пологий песок для детей или пирс для взрослых, свежие корпуса после реновации и реальное время дороги из Антальи или Бодрума. Наталья жила в стране 4 года и проводит здесь до 120 дней в году.",
     featured: true,
-    image: "hero-aegean" as const,
+    image: "dest-turkey" as const,
   },
   {
     code: "AE",
@@ -42,7 +42,7 @@ export const DESTINATIONS = [
     season: "Октябрь — май",
     text: "Разбираем, где выгоднее городской отель с трансфером на пляж, а где нужна первая линия. Подбираем сезон без жары в Дубае, Абу-Даби и Рас-эль-Хайме.",
     featured: false,
-    image: "story-terrace" as const,
+    image: "dest-uae" as const,
   },
   {
     code: "EG",
@@ -52,7 +52,7 @@ export const DESTINATIONS = [
     season: "Круглый год",
     text: "Зимой выбираем безветренные бухты Шарм-эль-Шейха. Отдельно проверяем заход в море: живой коралловый риф с понтона или пологий песок для детей.",
     featured: false,
-    image: "story-coast" as const,
+    image: "dest-egypt" as const,
   },
   {
     code: "MV",
@@ -62,7 +62,7 @@ export const DESTINATIONS = [
     season: "Ноябрь — апрель",
     text: "Сравниваем острова по логистике и расходам на месте: катер за 20 минут или гидросамолёт, домашний риф у берега и реальная разница между FB и All Inclusive.",
     featured: false,
-    image: "format-coast" as const,
+    image: "dest-maldives" as const,
   },
   {
     code: "TH",
@@ -72,7 +72,7 @@ export const DESTINATIONS = [
     season: "Ноябрь — апрель",
     text: "Смотрим сезонность волн по конкретным пляжам Пхукета и Самуи под ваши даты. Стыкуем прямые или удобные перелёты без ночных ожиданий в аэропорту.",
     featured: false,
-    image: "format-family" as const,
+    image: "dest-thailand" as const,
   },
   {
     code: "VN",
@@ -82,7 +82,7 @@ export const DESTINATIONS = [
     season: "Зима — весна",
     text: "Фукуок и Нячанг на зимние каникулы, когда в Турции и Европе холодно, а бюджет заметно ниже Мальдив. Проверяем погоду по побережьям и уровень питания.",
     featured: false,
-    image: "format-route" as const,
+    image: "dest-vietnam" as const,
   },
   {
     code: "TN",
@@ -92,7 +92,7 @@ export const DESTINATIONS = [
     season: "Май — октябрь",
     text: "Мелкий светлый песок, отели с собственными центрами талассотерапии и прямой перелёт без сложных стыковок. Подходит для спокойного отпуска с родителями и детьми.",
     featured: false,
-    image: "format-istanbul" as const,
+    image: "dest-tunisia" as const,
   },
   {
     code: "CN",
@@ -102,7 +102,7 @@ export const DESTINATIONS = [
     season: "Октябрь — май",
     text: "Сравниваем бухты Ялонг Бэй и Дадунхай, подбираем отели с термальными источниками и при желании объединяем пляж с 2–3 днями в Пекине или Шанхае.",
     featured: false,
-    image: "format-cappadocia" as const,
+    image: "dest-china" as const,
   },
 ] as const;
 

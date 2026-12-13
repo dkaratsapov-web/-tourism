@@ -13,6 +13,74 @@ export const MEDIA = {
     1536,
     1024
   ],
+  "dest-turkey-640": [
+    640,
+    426
+  ],
+  "dest-turkey-960": [
+    960,
+    639
+  ],
+  "dest-turkey-1536": [
+    1536,
+    1023
+  ],
+  "dest-uae-640": [
+    640,
+    427
+  ],
+  "dest-uae-1120": [
+    1120,
+    747
+  ],
+  "dest-egypt-640": [
+    640,
+    426
+  ],
+  "dest-egypt-1120": [
+    1120,
+    745
+  ],
+  "dest-maldives-640": [
+    640,
+    400
+  ],
+  "dest-maldives-1120": [
+    1120,
+    700
+  ],
+  "dest-thailand-640": [
+    640,
+    427
+  ],
+  "dest-thailand-1120": [
+    1120,
+    747
+  ],
+  "dest-vietnam-640": [
+    640,
+    360
+  ],
+  "dest-vietnam-1120": [
+    1120,
+    630
+  ],
+  "dest-tunisia-640": [
+    640,
+    448
+  ],
+  "dest-tunisia-1120": [
+    1120,
+    784
+  ],
+  "dest-china-640": [
+    640,
+    360
+  ],
+  "dest-china-1120": [
+    1120,
+    630
+  ],
   "story-coast-1120": [
     1120,
     630
@@ -36,6 +104,18 @@ export const MEDIA = {
   "story-window-1920": [
     1920,
     1080
+  ],
+  "story-wing-800": [
+    800,
+    450
+  ],
+  "story-wing-1280": [
+    1280,
+    720
+  ],
+  "story-wing-1672": [
+    1672,
+    941
   ],
   "story-flatlay-1280": [
     1280,
@@ -71,7 +151,7 @@ export const MEDIA = {
   ],
   "format-coast-800": [
     800,
-    597
+    598
   ],
   "format-coast-1280": [
     1280,
@@ -145,6 +225,14 @@ export const MEDIA = {
     768,
     768
   ],
+  "tex-lead-stone-768": [
+    768,
+    512
+  ],
+  "tex-lead-stone-1536": [
+    1536,
+    1024
+  ],
   "tex-linen-1024": [
     1024,
     1024
@@ -159,7 +247,7 @@ export const MEDIA = {
   ],
   "pack-scarf-560": [
     560,
-    552
+    551
   ],
   "pack-panama-560": [
     538,
@@ -179,26 +267,6 @@ export const MEDIA = {
   ],
   "tex-cloud-atlas-rgba-1024": [
     1024,
-    1024
-  ],
-  "story-wing-800": [
-    800,
-    450
-  ],
-  "story-wing-1280": [
-    1280,
-    720
-  ],
-  "story-wing-1672": [
-    1672,
-    941
-  ],
-  "tex-lead-stone-768": [
-    768,
-    512
-  ],
-  "tex-lead-stone-1536": [
-    1536,
     1024
   ]
 } as const satisfies Record<string, readonly [number, number]>;

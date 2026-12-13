@@ -26,6 +26,14 @@ MANIFEST = ROOT / "site/src/lib/media-manifest.ts"
 # id → (ширины, качество)
 PLAN = {
     "hero-aegean": ([640, 960, 1536], 78),
+    "dest-turkey": ([640, 960, 1536], 82),
+    "dest-uae": ([640, 1120], 82),
+    "dest-egypt": ([640, 1120], 82),
+    "dest-maldives": ([640, 1120], 82),
+    "dest-thailand": ([640, 1120], 82),
+    "dest-vietnam": ([640, 1120], 82),
+    "dest-tunisia": ([640, 1120], 82),
+    "dest-china": ([640, 1120], 82),
     "story-coast": ([1120, 1672], 87),
     "story-terrace": ([1120, 1672], 88),
     "story-window": ([1280, 1920], 74),
