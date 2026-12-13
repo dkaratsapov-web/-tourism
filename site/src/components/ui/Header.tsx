@@ -28,10 +28,11 @@ export function Header() {
     const onScroll = () => {
       const vh = window.innerHeight || 800;
       const y = window.scrollY;
-      setPastIntro(y >= vh * 0.45);
+      // Шапка выезжает сразу после пролёта камеры сквозь иллюминатор в открытое небо.
+      setPastIntro(y >= vh * 0.78);
       // Над синим небом и морем — максимально воздушное прозрачное стекло,
       // ниже Hero — плотное светлое стекло.
-      const overSky = y > vh * 0.35 && y < vh * 3.1;
+      const overSky = y > vh * 0.72 && y < vh * 3.45;
       setScrolled(!overSky);
     };
     onScroll();
