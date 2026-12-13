@@ -95,10 +95,10 @@ export function HeroFlight() {
 
     const build = (desktop: boolean) => {
       const q = gsap.utils.selector(el);
-      const wallPath = q("[data-wall-path]")[0] as SVGPathElement | undefined;
-      const outerRim = q("[data-rim-outer]")[0] as SVGRectElement | undefined;
-      const midRim = q("[data-rim-mid]")[0] as SVGRectElement | undefined;
-      const innerRim = q("[data-rim-inner]")[0] as SVGRectElement | undefined;
+      const wallPath = el.querySelector<SVGPathElement>("[data-wall-path]") ?? undefined;
+      const outerRim = el.querySelector<SVGRectElement>("[data-rim-outer]") ?? undefined;
+      const midRim = el.querySelector<SVGRectElement>("[data-rim-mid]") ?? undefined;
+      const innerRim = el.querySelector<SVGRectElement>("[data-rim-inner]") ?? undefined;
 
       // Базовые полуразмеры вертикального иллюминатора (пропорция ~1 : 1.46)
       const baseHw = desktop ? 134 : 108;
