@@ -226,6 +226,9 @@ select {
   .animate-ambient-drift-slow {
     animation: ambient-drift 26s ease-in-out infinite alternate-reverse;
   }
+  .animate-scroll-line {
+    animation: scroll-line 2.1s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
   @keyframes orbit-spin {
     from {
       transform: rotate(0deg);
@@ -248,6 +251,22 @@ select {
     }
     to {
       transform: translate3d(3%, 2.5%, 0) scale(1.08);
+    }
+  }
+  @keyframes scroll-line {
+    0% {
+      transform: translateY(-100%);
+      opacity: 0;
+    }
+    25% {
+      opacity: 1;
+    }
+    75% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(210%);
+      opacity: 0;
     }
   }
 
@@ -366,7 +385,8 @@ select {
   .animate-orbit-reverse,
   .animate-route-flow,
   .animate-ambient-drift,
-  .animate-ambient-drift-slow {
+  .animate-ambient-drift-slow,
+  .animate-scroll-line {
     animation: none !important;
   }
   .js [data-reveal] .ln > span,

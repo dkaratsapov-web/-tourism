@@ -4,31 +4,43 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
 import { NAV, LEAD_ID, asset, openLeadDialog } from "@/lib/site";
 import { scroller, scrollToId } from "@/lib/scroll";
+import { useReducedMotion } from "@/lib/useReducedMotion";
 import { CtaButton } from "./CtaButton";
 
 /**
- * Чистая светлая шапка-капсула. Всегда доступна на пути пользователя.
+ * Чистая светлая шапка-капсула.
+ * Скрыта на стартовом белом экране (scrollY < vh * 0.45) и плавно выезжает сверху,
+ * когда портал раскрывается в сцену с крылом и облаками. При reduced-motion видна сразу.
  */
 export function Header() {
+  const reduced = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState<string | null>(null);
+  const [pastIntro, setPastIntro] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const nextAnchor = useRef<string | null>(null);
 
+  const visible = reduced || open || pastIntro;
+
   useEffect(() => {
     const onScroll = () => {
       const vh = window.innerHeight || 800;
       const y = window.scrollY;
-      // На белом стартовом экране с лого и после выхода из Hero — плотное светлое стекло;
-      // над синим небом и морем — максимально воздушное прозрачное стекло.
+      setPastIntro(y >= vh * 0.45);
+      // Над синим небом и морем — максимально воздушное прозрачное стекло,
+      // ниже Hero — плотное светлое стекло.
       const overSky = y > vh * 0.35 && y < vh * 3.1;
       setScrolled(!overSky);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -100,7 +112,11 @@ export function Header() {
       {open && <div aria-hidden className="pointer-events-auto fixed inset-0 bg-[var(--ink)]/20 md:hidden" onClick={() => setOpen(false)} />}
       <div
         data-scrolled={scrolled ? "true" : "false"}
-        className="liquid-glass pointer-events-auto relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1520px] items-center justify-between gap-3 rounded-full pr-1.5 pl-4 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6"
+        aria-hidden={!visible || undefined}
+        inert={!visible || undefined}
+        className={`liquid-glass relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1520px] items-center justify-between gap-3 rounded-full pr-1.5 pl-4 transition-all duration-500 ease-[var(--ease-expo)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6 ${
+          visible ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-[120%] opacity-0"
+        }`}
       >
         <a href="#main" onClick={open ? onMenuClick : undefined} className="relative z-10 flex h-11 w-fit shrink-0 items-center gap-3 rounded-full whitespace-nowrap" aria-label="Fashion Tours — в начало">
           <Image src={asset("/media/fashion-tours-logo.webp")} alt="Fashion Tours" width={420} height={286} unoptimized loading="eager" className="h-10 w-auto md:h-12" style={{ filter: "url(#fashion-tours-paper-cutout)" }} />
