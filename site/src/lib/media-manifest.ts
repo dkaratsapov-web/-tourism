@@ -89,6 +89,14 @@ export const MEDIA = {
     864,
     1152
   ],
+  "case-dubai-cruise-960": [
+    960,
+    720
+  ],
+  "case-dubai-cruise-1672": [
+    1672,
+    1254
+  ],
   "story-coast-1120": [
     1120,
     630

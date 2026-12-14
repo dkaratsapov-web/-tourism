@@ -126,12 +126,12 @@ export function Cases() {
       aria-labelledby="cases-title"
       className="relative isolate overflow-hidden bg-[var(--ink)] px-[var(--gutter)] py-20 text-white md:py-28"
     >
-      {/* Полноэкранный фон Дубая с плавным scrub-масштабом */}
+      {/* Полноэкранный фон порта Дубая с лайнерами и плавным scrub-масштабом */}
       <Photo
-        id="dest-uae"
-        alt="Панорама побережья Дубая и Burj Al Arab"
+        id="case-dubai-cruise"
+        alt="Лайнеры и суда в порту Дубая на фоне небоскрёбов"
         sizes="100vw"
-        pos="50% 42%"
+        pos="50% 56%"
         reveal="none"
         className="absolute! inset-0 -z-30"
         data={{ "data-dubai-bg": "" }}
