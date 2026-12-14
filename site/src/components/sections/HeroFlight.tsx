@@ -103,57 +103,57 @@ export function HeroFlight() {
         },
       });
 
-      // Шаг 1 (0.00 – 0.38): логотип и кольца мягко уходят в расфокус, белый экран растворяется в фотореалистичный салон самолёта.
-      tl.to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 0.01)
+      // Шаг 1 (0.00 – 0.30): логотип и кольца мягко уходят в расфокус, белый экран растворяется в салон частного джета.
+      tl.to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.18, ease: "power2.in" }, 0.01)
         .fromTo(
           q("[data-logo-mark]"),
           { scale: 1, filter: "blur(0px)", opacity: 1 },
-          { scale: 1.24, filter: "blur(16px)", opacity: 0, duration: 0.26, ease: "power2.inOut" },
+          { scale: 1.24, filter: "blur(16px)", opacity: 0, duration: 0.24, ease: "power2.inOut" },
           0.02,
         )
         .fromTo(
           q("[data-compass-rings]"),
           { scale: 1, rotate: 0, opacity: 1 },
-          { scale: 1.45, rotate: 16, opacity: 0, duration: 0.28, ease: "power2.inOut" },
+          { scale: 1.45, rotate: 16, opacity: 0, duration: 0.26, ease: "power2.inOut" },
           0.02,
         )
-        .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.22, ease: "power2.inOut" }, 0.18)
-        .set(q("[data-logo-foreground]"), { autoAlpha: 0 }, 0.36);
+        .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.2, ease: "power2.inOut" }, 0.14)
+        .set(q("[data-logo-foreground]"), { autoAlpha: 0 }, 0.32);
 
-      // Шаг 2 (0.18 – 0.74): проявляется салон самолёта с закрытой шторкой, затем шторка плавно поднимается вверх, открывая небо.
+      // Шаг 2 (0.14 – 0.88): проявляется салон частного джета с закрытой шторкой, шторка плавно поднимается вверх, открывая крыло и небо.
       tl.fromTo(
         q("[data-cabin-wall]"),
-        { scale: 0.96, opacity: 0.65 },
-        { scale: 1, opacity: 1, duration: 0.24, ease: "power2.out" },
-        0.18,
+        { scale: 0.96, opacity: 0.72 },
+        { scale: 1, opacity: 1, duration: 0.22, ease: "power2.out" },
+        0.14,
       )
         .fromTo(
           q("[data-window-shade]"),
-          { y: 0 },
-          { y: -670, duration: 0.42, ease: "power2.inOut" },
-          0.32,
+          { yPercent: 0 },
+          { yPercent: -104, duration: 0.48, ease: "power2.inOut" },
+          0.28,
         )
         .fromTo(
           q("[data-window-glass]"),
           { opacity: 0 },
-          { opacity: 1, duration: 0.26, ease: "sine.out" },
-          0.42,
+          { opacity: 1, duration: 0.28, ease: "sine.out" },
+          0.38,
         )
         .fromTo(
           q("[data-wing] [data-photo-in]"),
           { scale: 1.18 },
-          { scale: 1.0, duration: 1.08, ease: "power2.out" },
-          0.3,
+          { scale: 1.0, duration: 1.18, ease: "power2.out" },
+          0.28,
         );
 
-      // Шаг 3 (0.72 – 1.38): плавный наезд камеры в иллюминатор (scale 1 → 2.85) и мягкое растворение салона в открытое небо.
+      // Шаг 3 (0.94 – 1.56): пауза на открытый иллюминатор, затем плавный наезд камеры (scale 1 → 2.85) и мягкое растворение салона в открытое небо.
       tl.to(
         q("[data-cabin-wall]"),
-        { scale: desktop ? 2.85 : 2.55, duration: 0.66, ease: "power2.in" },
-        0.72,
+        { scale: desktop ? 2.85 : 2.55, duration: 0.62, ease: "power2.in" },
+        0.94,
       )
-        .to(q("[data-cabin-wall]"), { opacity: 0, duration: 0.32, ease: "power2.inOut" }, 1.02)
-        .set(q("[data-cabin-wall]"), { autoAlpha: 0 }, 1.36);
+        .to(q("[data-cabin-wall]"), { opacity: 0, duration: 0.3, ease: "power2.inOut" }, 1.24)
+        .set(q("[data-cabin-wall]"), { autoAlpha: 0 }, 1.56);
 
       const wisps = q("[data-portal-wisp]");
       PORTAL_WISPS.forEach((w, i) => {
@@ -164,18 +164,18 @@ export function HeroFlight() {
           wisp,
           { scale: 0.5, xPercent: w.fromX, yPercent: w.fromY, opacity: 0 },
           { scale: desktop ? 1.75 : 1.45, xPercent: w.toX, yPercent: w.toY, duration: span, ease: "power1.out" },
-          w.start,
+          w.start + 0.16,
         )
-          .to(wisp, { opacity: w.peak, duration: span * 0.36, ease: "sine.out" }, w.start)
-          .to(wisp, { opacity: 0, duration: span * 0.48, ease: "sine.in" }, w.start + span * 0.52);
+          .to(wisp, { opacity: w.peak, duration: span * 0.36, ease: "sine.out" }, w.start + 0.16)
+          .to(wisp, { opacity: 0, duration: span * 0.48, ease: "sine.in" }, w.start + 0.16 + span * 0.52);
       });
 
       // Проявление оцентрованного главного оффера в открытом небе
       tl.fromTo(
         q("[data-hero-intro]"),
         { autoAlpha: 0, y: 28 },
-        { autoAlpha: 1, y: 0, duration: 0.44, ease: "expo.out" },
-        1.14,
+        { autoAlpha: 1, y: 0, duration: 0.42, ease: "expo.out" },
+        1.34,
       );
 
       // Пауза на чтение оцентрованного заголовка (1.58 – 1.90), затем уход в полёт сквозь облака.
@@ -348,62 +348,58 @@ export function HeroFlight() {
           {/* Белая вспышка облака при смене кадра на море */}
           <div aria-hidden data-whiteout className="pointer-events-none absolute inset-0 z-[18] bg-white opacity-0" />
 
-          {/* Фотореалистичный салон частного джета (Higgsfield, RGBA WebP) + синхронизированная шторка внутри одного SVG 1600×900 */}
+          {/* Фотореалистичный салон частного джета (Higgsfield, нативный HTML img) + синхронизированная шторка в единой 16:9-сцене */}
           <div
             data-cabin-wall
             aria-hidden
             style={{ transformOrigin: "49.5% 48.1%" }}
-            className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
+            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden"
           >
-            <svg
-              viewBox="0 0 1600 900"
-              preserveAspectRatio="xMidYMid slice"
-              className="h-full w-full"
-            >
-              <defs>
-                <clipPath id="ft-cabin-window-clip">
-                  <rect x="596" y="102" width="392" height="662" rx="160" />
-                </clipPath>
-                <linearGradient id="ft-cabin-shade" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#efe7dc" />
-                  <stop offset="72%" stopColor="#dfd3c3" />
-                  <stop offset="100%" stopColor="#ccbba5" />
-                </linearGradient>
-                <linearGradient id="ft-cabin-glass" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(255,250,240,0.24)" />
-                  <stop offset="38%" stopColor="rgba(255,255,255,0.05)" />
-                  <stop offset="62%" stopColor="rgba(255,255,255,0)" />
-                </linearGradient>
-              </defs>
-
-              {/* Шторка и лёгкий блик стекла — жёстко синхронизированы с проёмом иллюминатора на любых экранах */}
-              <g clipPath="url(#ft-cabin-window-clip)">
-                <rect
+            <div className="relative h-[max(100svh,calc(100vw*9/16))] w-[max(100vw,calc(100svh*16/9))] shrink-0">
+              {/* Проём иллюминатора (точные проценты от 1600×900: x=596..988, y=102..764) со шторкой и бликом */}
+              <div
+                className="absolute overflow-hidden"
+                style={{
+                  left: "37.25%",
+                  top: "11.33%",
+                  width: "24.5%",
+                  height: "73.56%",
+                  borderRadius: "40% / 24%",
+                }}
+              >
+                <div
                   data-window-glass
-                  x="596"
-                  y="102"
-                  width="392"
-                  height="662"
-                  fill="url(#ft-cabin-glass)"
-                  opacity="0"
+                  className="absolute inset-0 opacity-0"
+                  style={{
+                    background:
+                      "linear-gradient(135deg, rgba(255,250,240,0.22) 0%, rgba(255,255,255,0.05) 38%, rgba(255,255,255,0) 64%)",
+                  }}
                 />
-                <g data-window-shade>
-                  <rect x="596" y="102" width="392" height="662" fill="url(#ft-cabin-shade)" />
-                  <line x1="728" y1="696" x2="856" y2="696" stroke="rgba(122,94,58,0.22)" strokeWidth="2" strokeLinecap="round" />
-                  <rect x="752" y="706" width="80" height="10" rx="5" fill="rgba(148,116,74,0.34)" />
-                </g>
-              </g>
+                <div
+                  data-window-shade
+                  className="absolute inset-0 flex flex-col items-center justify-end pb-[8%]"
+                  style={{
+                    background: "linear-gradient(180deg, #efe7dc 0%, #dfd3c3 72%, #ccbba5 100%)",
+                  }}
+                >
+                  <div className="h-[2px] w-[34%] rounded-full bg-[#7a5e3a]/25" />
+                  <div className="mt-2 h-2.5 w-[22%] rounded-full bg-[#94744a]/35" />
+                </div>
+              </div>
 
-              {/* Фотореалистичная обшивка салона с прозрачным вырезом окна поверх шторки */}
-              <image
-                href={asset("/media/w/cabin-frame-1440.webp?v=hf2")}
-                x="0"
-                y="0"
-                width="1600"
-                height="900"
-                preserveAspectRatio="none"
+              {/* Фотореалистичная обшивка салона (RGBA WebP с прозрачным вырезом окна) поверх шторки */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset("/media/w/cabin-frame-1440.webp?v=hf3")}
+                alt=""
+                width={1600}
+                height={900}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
+                className="relative z-10 h-full w-full select-none object-fill"
               />
-            </svg>
+            </div>
           </div>
 
           {/* Стартовый сплошной белый экран с лёгким премиальным гильоше-узором и кольцами компаса (на 100% перекрывает иллюминатор до скролла) */}

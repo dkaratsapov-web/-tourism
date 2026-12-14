@@ -147,7 +147,7 @@ export const MEDIA = {
   ],
   "story-wing-1672": [
     1672,
-    940
+    941
   ],
   "story-flatlay-1280": [
     1280,
