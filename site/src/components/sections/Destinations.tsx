@@ -60,12 +60,25 @@ export function Destinations() {
             <h3 className="text-[clamp(1.9rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
               {turkey.city}
             </h3>
-            <p className="mt-2.5 text-[14px] font-medium text-[var(--aegean)]">{turkey.season}</p>
-            <p className="mt-4 text-[16px] leading-[1.6] text-[var(--ink-soft)]">{turkey.text}</p>
+            <p className="mt-2 text-[14px] font-medium text-[var(--aegean)]">
+              {turkey.season} · ✈ {turkey.flight} · {turkey.nights}
+            </p>
+            <p className="mt-3.5 text-[15.5px] leading-[1.6] text-[var(--ink-soft)]">{turkey.text}</p>
+            <ul className="mt-4 space-y-2 border-t border-[var(--ink)]/10 pt-4 text-[14px] leading-[1.5] text-[var(--ink-soft)]">
+              {turkey.highlights.map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--aegean)]" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-3.5 text-[13px] text-[var(--ink-soft)]">
+              <strong className="font-medium text-[var(--ink)]">Курорты:</strong> {turkey.resorts}
+            </p>
             <button
               type="button"
               onClick={() => openLeadDialog(turkey)}
-              className="group mt-7 inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
+              className="group mt-6 inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
             >
               <span>Подобрать поездку в Турцию</span>
               <span
@@ -144,8 +157,21 @@ export function Destinations() {
                           reveal="none"
                           className="aspect-[16/10] w-full rounded-[16px] bg-[var(--surface)]"
                         />
-                        <p className="mt-4 text-[13px] font-medium text-[var(--aegean)]">{d.season}</p>
+                        <p className="mt-4 text-[13px] font-medium text-[var(--aegean)]">
+                          {d.season} · ✈ {d.flight} · {d.nights}
+                        </p>
                         <p className="mt-1.5 text-[15px] leading-[1.55] text-[var(--ink-soft)]">{d.text}</p>
+                        <ul className="mt-3 space-y-1.5 text-[13.5px] leading-[1.5] text-[var(--ink-soft)]">
+                          {d.highlights.map((item) => (
+                            <li key={item} className="flex items-start gap-2">
+                              <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--aegean)]" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                        <p className="mt-3 text-[12.5px] text-[var(--ink-soft)]">
+                          <strong className="font-medium text-[var(--ink)]">Курорты:</strong> {d.resorts}
+                        </p>
                         <button
                           type="button"
                           onClick={() => openLeadDialog(d)}
@@ -162,9 +188,9 @@ export function Destinations() {
             })}
           </ul>
 
-          {/* Sticky-фрейм справа на ПК */}
-          <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+28px)] lg:col-span-5 lg:block">
-            <div className="relative aspect-[4/4.3] overflow-hidden rounded-[24px] bg-[var(--surface)]">
+          {/* Sticky-фрейм справа на ПК с подробным описанием тура */}
+          <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:col-span-5 lg:block">
+            <div className="relative min-h-[590px] overflow-hidden rounded-[26px] bg-[var(--surface)] shadow-[0_24px_56px_-26px_rgba(15,30,54,0.28)]">
               {others.map((d, i) => {
                 const isActive = safeIdx === i;
                 return (
@@ -185,24 +211,56 @@ export function Destinations() {
                 );
               })}
 
+              {/* Верхняя строка бейджей: перелёт, длительность и ориентир цены */}
+              <div className="pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center justify-between gap-2">
+                <span className="liquid-glass-dark rounded-full px-3.5 py-1.5 text-[12px] font-medium text-white">
+                  ✈ {activeDest.flight} · {activeDest.nights}
+                </span>
+                <span className="liquid-glass rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold tabular-nums text-[var(--ink)]">
+                  {activeDest.price}
+                </span>
+              </div>
+
               <div
                 aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#0f1e36]/65 via-[#0f1e36]/18 to-transparent"
+                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[72%] bg-gradient-to-t from-[#0b182c]/92 via-[#0f1e36]/55 to-transparent"
               />
 
-              <div className="liquid-glass-dark absolute inset-x-4 bottom-4 z-20 rounded-[18px] p-5 text-white">
-                <p className="text-[12px] font-medium uppercase tracking-[0.08em] text-white/85">
-                  {activeDest.season}
-                </p>
-                <p className="mt-1.5 text-[15px] leading-[1.5] text-white/95">{activeDest.text}</p>
-                <button
-                  type="button"
-                  onClick={() => openLeadDialog(activeDest)}
-                  className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[14px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
-                >
-                  Подобрать тур
-                  <span aria-hidden>→</span>
-                </button>
+              <div className="liquid-glass-dark absolute inset-x-4 bottom-4 z-20 rounded-[20px] p-5 text-white">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-medium uppercase tracking-[0.08em] text-white/80">
+                  <span>{activeDest.season}</span>
+                  <span>{activeDest.meal}</span>
+                </div>
+
+                <h3 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-white">
+                  {activeDest.city}
+                </h3>
+                <p className="mt-1 text-[12.5px] text-white/75">{activeDest.resorts}</p>
+
+                <p className="mt-2.5 text-[14px] leading-[1.52] text-white/95">{activeDest.text}</p>
+
+                <ul className="mt-3 space-y-1.5 border-t border-white/14 pt-3 text-[13px] leading-[1.45] text-white/90">
+                  {activeDest.highlights.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--sky)]" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/14 pt-3.5">
+                  <span className="text-[12px] text-white/75">
+                    Подойдёт: <strong className="font-medium text-white">{activeDest.audience}</strong>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => openLeadDialog(activeDest)}
+                    className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
+                  >
+                    Подобрать тур
+                    <span aria-hidden>→</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
