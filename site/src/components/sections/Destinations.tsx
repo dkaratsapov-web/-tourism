@@ -91,33 +91,45 @@ export function Destinations() {
           </div>
         </div>
 
-        {/* Зона Б: интерактивный индекс 7 направлений мира */}
-        <div className="mt-16 grid items-start gap-10 lg:mt-20 lg:grid-cols-12">
-          <ul className="lg:col-span-7">
+        {/* Зона Б: интерактивный индекс 7 направлений мира (одинаковая высота левой и правой колонок на ПК) */}
+        <div className="mt-16 grid items-stretch gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-10">
+          <ul className="lg:col-span-7 lg:flex lg:flex-col">
             {others.map((d, i) => {
               const isDesktopActive = safeIdx === i;
               const isMobileOpen = activeIdx === i;
 
               return (
-                <li key={d.code} className="border-t border-[var(--ink)]/12 last:border-b">
+                <li
+                  key={d.code}
+                  className="border-t border-[var(--ink)]/12 last:border-b lg:flex lg:flex-1 lg:flex-col lg:justify-center"
+                >
                   <button
                     type="button"
                     onMouseEnter={() => setActiveIdx(i)}
                     onFocus={() => setActiveIdx(i)}
                     onClick={() => handleRowClick(i, d)}
                     aria-expanded={isMobileOpen}
-                    className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left md:py-5"
+                    className="group flex w-full cursor-pointer items-center justify-between gap-4 py-4 text-left md:py-4 lg:h-full"
                   >
-                    <span className="flex min-w-0 items-baseline gap-4 md:gap-6">
+                    <span className="flex min-w-0 items-center gap-4 md:gap-6">
                       <span className="w-7 shrink-0 text-[12px] font-medium tracking-[0.08em] tabular-nums text-[var(--ink-soft)]">
                         {d.code}
                       </span>
-                      <span
-                        className={`truncate text-[20px] font-medium tracking-[-0.02em] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] sm:text-[23px] lg:text-[26px] ${
-                          isDesktopActive ? "lg:translate-x-2" : "group-hover:translate-x-2"
-                        }`}
-                      >
-                        {d.city}
+                      <span className="min-w-0">
+                        <span
+                          className={`block truncate text-[20px] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] sm:text-[23px] lg:text-[25px] ${
+                            isDesktopActive ? "lg:translate-x-2" : "group-hover:translate-x-2"
+                          }`}
+                        >
+                          {d.city}
+                        </span>
+                        <span
+                          className={`mt-1 hidden truncate text-[12.5px] text-[var(--ink-soft)] transition-transform duration-300 ease-[var(--ease-expo)] lg:block ${
+                            isDesktopActive ? "lg:translate-x-2" : "group-hover:translate-x-2"
+                          }`}
+                        >
+                          {d.season} · ✈ {d.flight} · {d.nights}
+                        </span>
                       </span>
                     </span>
 
@@ -188,11 +200,11 @@ export function Destinations() {
             })}
           </ul>
 
-          {/* Sticky-карточка справа на ПК: чистое фото сверху + контрастный белый блок описания тура снизу */}
-          <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:col-span-5 lg:block">
-            <div className="overflow-hidden rounded-[26px] border border-[var(--ink)]/10 bg-white shadow-[0_24px_56px_-26px_rgba(15,30,54,0.2)]">
+          {/* Карточка справа на ПК: одинаковая высота с левым списком, чистое фото сверху + белый блок снизу */}
+          <div className="hidden lg:col-span-5 lg:flex lg:flex-col">
+            <div className="flex h-full flex-col overflow-hidden rounded-[26px] border border-[var(--ink)]/10 bg-white shadow-[0_24px_56px_-26px_rgba(15,30,54,0.2)]">
               {/* Верхняя зона: 100% чистое фото курорта без текста поверх */}
-              <div className="relative aspect-[16/9.5] w-full overflow-hidden bg-[var(--surface)]">
+              <div className="relative aspect-[16/8.8] w-full shrink-0 overflow-hidden bg-[var(--surface)]">
                 {others.map((d, i) => {
                   const isActive = safeIdx === i;
                   return (
@@ -224,33 +236,35 @@ export function Destinations() {
               </div>
 
               {/* Нижняя зона: контрастное описание тура на чистом белом фоне */}
-              <div className="p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[var(--aegean)]">
-                    {activeDest.season}
-                  </span>
-                  <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-soft)]">
-                    {activeDest.meal}
-                  </span>
+              <div className="flex flex-1 flex-col justify-between p-5 xl:p-6">
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[var(--aegean)]">
+                      {activeDest.season}
+                    </span>
+                    <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-soft)]">
+                      {activeDest.meal}
+                    </span>
+                  </div>
+
+                  <h3 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
+                    {activeDest.city}
+                  </h3>
+                  <p className="mt-1 text-[12.5px] font-medium text-[var(--ink-soft)]">{activeDest.resorts}</p>
+
+                  <p className="mt-2.5 text-[14px] leading-[1.55] text-[var(--ink-soft)]">{activeDest.text}</p>
+
+                  <ul className="mt-3.5 space-y-1.5 border-t border-[var(--ink)]/10 pt-3 text-[13px] leading-[1.48] text-[var(--ink)]">
+                    {activeDest.highlights.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--aegean)]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                <h3 className="mt-2.5 text-[23px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
-                  {activeDest.city}
-                </h3>
-                <p className="mt-1 text-[13px] font-medium text-[var(--ink-soft)]">{activeDest.resorts}</p>
-
-                <p className="mt-3 text-[14.5px] leading-[1.58] text-[var(--ink-soft)]">{activeDest.text}</p>
-
-                <ul className="mt-4 space-y-2 border-t border-[var(--ink)]/10 pt-3.5 text-[13.5px] leading-[1.5] text-[var(--ink)]">
-                  {activeDest.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--aegean)]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ink)]/10 pt-4">
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ink)]/10 pt-3.5">
                   <span className="text-[12.5px] text-[var(--ink-soft)]">
                     Подойдёт: <strong className="font-medium text-[var(--ink)]">{activeDest.audience}</strong>
                   </span>
