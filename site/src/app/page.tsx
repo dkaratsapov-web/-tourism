@@ -6,7 +6,6 @@ import { Marquee } from "@/components/ui/Marquee";
 import { AboutNatalia } from "@/components/sections/AboutNatalia";
 import { Destinations } from "@/components/sections/Destinations";
 import { Formats } from "@/components/sections/Formats";
-import { VisualBreak } from "@/components/sections/VisualBreak";
 import { Cases } from "@/components/sections/Cases";
 import { HotelReviews, Letters } from "@/components/sections/Reviews";
 import { Process } from "@/components/sections/Process";
@@ -38,10 +37,7 @@ export default function Home() {
         <AboutNatalia />
         <Formats />
 
-        {/* 5. Яркий полноэкранный визуальный акцент */}
-        <VisualBreak />
-
-        {/* 6–9. Кейсы-истории, живые обзоры, слайдер отзывов, процесс и чистая форма */}
+        {/* 5. Объединённый акцентный блок: разница с агрегаторами + реальный кейс в Дубае */}
         <Cases />
         <HotelReviews />
         <Letters />
