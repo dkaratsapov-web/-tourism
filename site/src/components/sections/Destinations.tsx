@@ -174,8 +174,8 @@ export function Destinations() {
           </div>
         </div>
 
-        {/* Зона Б: интерактивный индекс 7 направлений мира (фиксированная высота на ПК — 0 скачков при наведении) */}
-        <div className="mt-16 grid items-stretch gap-8 lg:mt-20 lg:h-[672px] lg:grid-cols-12 lg:gap-10">
+        {/* Зона Б: интерактивный индекс 7 направлений мира (жёсткая высота на ПК — 0 скачков при наведении) */}
+        <div className="mt-16 grid items-stretch gap-8 lg:mt-20 lg:h-[696px] lg:grid-cols-12 lg:gap-10">
           <ul className="lg:col-span-7 lg:flex lg:h-full lg:flex-col">
             {others.map((d, i) => {
               const isDesktopActive = safeIdx === i;
@@ -284,11 +284,11 @@ export function Destinations() {
             })}
           </ul>
 
-          {/* Карточка справа на ПК: жёсткая высота h-full = 672px, 0 скачков при переключении стран */}
-          <div className="hidden lg:col-span-5 lg:flex lg:h-full lg:flex-col">
-            <div className="flex h-full flex-col overflow-hidden rounded-[26px] border border-[var(--ink)]/10 bg-white shadow-[0_24px_56px_-26px_rgba(15,30,54,0.2)]">
+          {/* Карточка справа на ПК: жёсткая высота h-full = 696px + min-h-0, 0 скачков при переключении стран */}
+          <div className="hidden lg:col-span-5 lg:flex lg:h-full lg:min-h-0 lg:flex-col">
+            <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-[26px] border border-[var(--ink)]/10 bg-white shadow-[0_24px_56px_-26px_rgba(15,30,54,0.2)]">
               {/* Верхняя зона: 100% чистое фото курорта фиксированной высоты */}
-              <div className="relative h-[248px] w-full shrink-0 overflow-hidden bg-[var(--surface)]">
+              <div className="relative h-[244px] w-full shrink-0 overflow-hidden bg-[var(--surface)]">
                 {others.map((d, i) => {
                   const isActive = safeIdx === i;
                   return (
@@ -320,26 +320,28 @@ export function Destinations() {
               </div>
 
               {/* Нижняя зона: контрастное описание тура на чистом белом фоне */}
-              <div className="flex flex-1 flex-col justify-between p-5 xl:p-6">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[var(--aegean)]">
+              <div className="flex min-h-0 flex-1 flex-col justify-between p-5 xl:p-6">
+                <div className="min-h-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="truncate text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[var(--aegean)]">
                       {activeDest.season}
                     </span>
-                    <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-soft)]">
+                    <span className="shrink-0 rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-soft)]">
                       {activeDest.meal}
                     </span>
                   </div>
 
                   <h3 className="mt-2 flex items-center gap-2.5 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
-                    <span>{activeDest.city}</span>
+                    <span className="truncate">{activeDest.city}</span>
                     <CountryFlag code={activeDest.code} />
                   </h3>
-                  <p className="mt-1 text-[12.5px] font-medium text-[var(--ink-soft)]">{activeDest.resorts}</p>
+                  <p className="mt-1 truncate text-[12.5px] font-medium text-[var(--ink-soft)]">{activeDest.resorts}</p>
 
-                  <p className="mt-2.5 text-[14px] leading-[1.55] text-[var(--ink-soft)]">{activeDest.text}</p>
+                  <p className="mt-2.5 line-clamp-3 min-h-[65px] text-[14px] leading-[1.55] text-[var(--ink-soft)]">
+                    {activeDest.text}
+                  </p>
 
-                  <ul className="mt-3.5 space-y-1.5 border-t border-[var(--ink)]/10 pt-3 text-[13px] leading-[1.48] text-[var(--ink)]">
+                  <ul className="mt-3.5 space-y-1.5 border-t border-[var(--ink)]/10 pt-3 text-[13px] leading-[1.46] text-[var(--ink)]">
                     {activeDest.highlights.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--aegean)]" />
@@ -349,14 +351,14 @@ export function Destinations() {
                   </ul>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ink)]/10 pt-3.5">
-                  <span className="text-[12.5px] text-[var(--ink-soft)]">
+                <div className="mt-4 flex shrink-0 items-center justify-between gap-4 border-t border-[var(--ink)]/10 pt-3.5">
+                  <span className="min-w-0 flex-1 line-clamp-2 text-[12.5px] leading-[1.4] text-[var(--ink-soft)]">
                     Подойдёт: <strong className="font-medium text-[var(--ink)]">{activeDest.audience}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => openLeadDialog(activeDest)}
-                    className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
+                    className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
                   >
                     Подобрать тур
                     <span aria-hidden>→</span>
