@@ -4,22 +4,15 @@ export function Footer() {
   return (
     <footer
       id="contacts"
-      className="overflow-hidden bg-[var(--ink)] px-[var(--gutter)] pb-[calc(84px+env(safe-area-inset-bottom))] pt-10 text-white md:pb-10 md:pt-14"
+      className="overflow-hidden bg-[var(--ink)] pt-12 text-white md:pt-14"
     >
-      <div className="mx-auto max-w-[1520px]">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-[12px] font-medium tracking-[0.12em] text-white/60 uppercase">
+      <div className="mx-auto max-w-[1520px] px-[var(--gutter)]">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-5 text-[12px] font-medium tracking-[0.12em] text-white/60 uppercase">
           <span>Онлайн-турагентство · ~15 лет опыта</span>
           <span>Отдых и индивидуальные маршруты по всему миру</span>
         </div>
 
-        <p
-          aria-hidden
-          className="display select-none whitespace-nowrap text-center text-[clamp(2.75rem,11.6vw,11.8rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-white uppercase"
-        >
-          Fashion Tours
-        </p>
-
-        <div className="mt-8 grid gap-6 border-t border-white/15 pt-7 text-[14px] md:mt-10 md:grid-cols-3">
+        <div className="mt-7 grid gap-6 text-[14px] md:grid-cols-3">
           <div>
             <p className="label text-[var(--sky)]">Мессенджеры</p>
             <div className="mt-3 flex flex-wrap gap-4">
@@ -44,6 +37,16 @@ export function Footer() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Полноширинный мастхед «в пол» от края до края экрана */}
+      <div className="mt-8 w-full overflow-hidden pb-[calc(64px+env(safe-area-inset-bottom))] md:mt-10 md:pb-0">
+        <p
+          aria-hidden
+          className="display -mb-[0.08em] w-full select-none whitespace-nowrap text-center text-[13.2vw] font-semibold leading-[0.78] tracking-[-0.045em] text-white uppercase"
+        >
+          Fashion Tours
+        </p>
       </div>
     </footer>
   );
