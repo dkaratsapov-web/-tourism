@@ -188,74 +188,76 @@ export function Destinations() {
             })}
           </ul>
 
-          {/* Sticky-фрейм справа на ПК с подробным описанием тура */}
+          {/* Sticky-карточка справа на ПК: чистое фото сверху + контрастный белый блок описания тура снизу */}
           <div className="hidden lg:sticky lg:top-[calc(var(--header-h)+24px)] lg:col-span-5 lg:block">
-            <div className="relative min-h-[590px] overflow-hidden rounded-[26px] bg-[var(--surface)] shadow-[0_24px_56px_-26px_rgba(15,30,54,0.28)]">
-              {others.map((d, i) => {
-                const isActive = safeIdx === i;
-                return (
-                  <div
-                    key={d.code}
-                    aria-hidden={!isActive}
-                    className={`absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease-expo)] ${
-                      isActive ? "z-10 scale-100 opacity-100" : "pointer-events-none z-0 scale-[1.04] opacity-0"
-                    }`}
-                  >
-                    <Picture
-                      id={d.image}
-                      alt={`Атмосферный кадр: ${d.city}`}
-                      sizes="(min-width: 1024px) 40vw, 100vw"
-                      className="block h-full w-full"
-                    />
-                  </div>
-                );
-              })}
+            <div className="overflow-hidden rounded-[26px] border border-[var(--ink)]/10 bg-white shadow-[0_24px_56px_-26px_rgba(15,30,54,0.2)]">
+              {/* Верхняя зона: 100% чистое фото курорта без текста поверх */}
+              <div className="relative aspect-[16/9.5] w-full overflow-hidden bg-[var(--surface)]">
+                {others.map((d, i) => {
+                  const isActive = safeIdx === i;
+                  return (
+                    <div
+                      key={d.code}
+                      aria-hidden={!isActive}
+                      className={`absolute inset-0 transition-[opacity,transform] duration-500 ease-[var(--ease-expo)] ${
+                        isActive ? "z-10 scale-100 opacity-100" : "pointer-events-none z-0 scale-[1.04] opacity-0"
+                      }`}
+                    >
+                      <Picture
+                        id={d.image}
+                        alt={`Атмосферный кадр: ${d.city}`}
+                        sizes="(min-width: 1024px) 40vw, 100vw"
+                        className="block h-full w-full"
+                      />
+                    </div>
+                  );
+                })}
 
-              {/* Верхняя строка бейджей: перелёт, длительность и ориентир цены */}
-              <div className="pointer-events-none absolute inset-x-4 top-4 z-20 flex flex-wrap items-center justify-between gap-2">
-                <span className="liquid-glass-dark rounded-full px-3.5 py-1.5 text-[12px] font-medium text-white">
-                  ✈ {activeDest.flight} · {activeDest.nights}
-                </span>
-                <span className="liquid-glass rounded-full px-3.5 py-1.5 text-[12.5px] font-semibold tabular-nums text-[var(--ink)]">
-                  {activeDest.price}
-                </span>
+                <div className="pointer-events-none absolute inset-x-3.5 top-3.5 z-20 flex flex-wrap items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#0f1e36]/80 px-3.5 py-1.5 text-[12px] font-medium text-white shadow-[0_6px_18px_-6px_rgba(15,30,54,0.45)] backdrop-blur-md">
+                    ✈ {activeDest.flight} · {activeDest.nights}
+                  </span>
+                  <span className="rounded-full bg-white/95 px-3.5 py-1.5 text-[12.5px] font-semibold tabular-nums text-[var(--ink)] shadow-[0_6px_18px_-6px_rgba(15,30,54,0.28)]">
+                    {activeDest.price}
+                  </span>
+                </div>
               </div>
 
-              <div
-                aria-hidden
-                className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[72%] bg-gradient-to-t from-[#0b182c]/92 via-[#0f1e36]/55 to-transparent"
-              />
-
-              <div className="liquid-glass-dark absolute inset-x-4 bottom-4 z-20 rounded-[20px] p-5 text-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px] font-medium uppercase tracking-[0.08em] text-white/80">
-                  <span>{activeDest.season}</span>
-                  <span>{activeDest.meal}</span>
+              {/* Нижняя зона: контрастное описание тура на чистом белом фоне */}
+              <div className="p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-[var(--aegean)]">
+                    {activeDest.season}
+                  </span>
+                  <span className="rounded-full bg-[var(--surface)] px-2.5 py-0.5 text-[11.5px] font-medium text-[var(--ink-soft)]">
+                    {activeDest.meal}
+                  </span>
                 </div>
 
-                <h3 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-white">
+                <h3 className="mt-2.5 text-[23px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
                   {activeDest.city}
                 </h3>
-                <p className="mt-1 text-[12.5px] text-white/75">{activeDest.resorts}</p>
+                <p className="mt-1 text-[13px] font-medium text-[var(--ink-soft)]">{activeDest.resorts}</p>
 
-                <p className="mt-2.5 text-[14px] leading-[1.52] text-white/95">{activeDest.text}</p>
+                <p className="mt-3 text-[14.5px] leading-[1.58] text-[var(--ink-soft)]">{activeDest.text}</p>
 
-                <ul className="mt-3 space-y-1.5 border-t border-white/14 pt-3 text-[13px] leading-[1.45] text-white/90">
+                <ul className="mt-4 space-y-2 border-t border-[var(--ink)]/10 pt-3.5 text-[13.5px] leading-[1.5] text-[var(--ink)]">
                   {activeDest.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-2">
-                      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--sky)]" />
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span aria-hidden className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--aegean)]" />
                       <span>{item}</span>
                     </li>
                   ))}
                 </ul>
 
-                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/14 pt-3.5">
-                  <span className="text-[12px] text-white/75">
-                    Подойдёт: <strong className="font-medium text-white">{activeDest.audience}</strong>
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--ink)]/10 pt-4">
+                  <span className="text-[12.5px] text-[var(--ink-soft)]">
+                    Подойдёт: <strong className="font-medium text-[var(--ink)]">{activeDest.audience}</strong>
                   </span>
                   <button
                     type="button"
                     onClick={() => openLeadDialog(activeDest)}
-                    className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-white px-5 text-[13.5px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
+                    className="inline-flex min-h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
                   >
                     Подобрать тур
                     <span aria-hidden>→</span>
