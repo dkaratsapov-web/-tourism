@@ -502,37 +502,25 @@ export function HeroFlight() {
                 <p className="text-[14px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase md:text-[15px]">
                   Премиальное турагентство · 15 лет опыта
                 </p>
-                <div className="mt-7 flex flex-col items-center gap-2.5 md:mt-9">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      window.scrollBy({ top: Math.round(window.innerHeight * 0.92), behavior: "smooth" })
-                    }
-                    className="group pointer-events-auto inline-flex cursor-pointer items-center gap-3 rounded-full border border-[var(--ink)]/18 bg-white/95 py-2 pl-5 pr-2.5 shadow-[0_12px_28px_-14px_rgba(15,30,54,0.28)] transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-[var(--aegean)]/55 hover:shadow-[0_16px_32px_-14px_rgba(29,111,150,0.34)]"
-                  >
-                    <span className="text-[12px] font-semibold tracking-[0.16em] text-[var(--ink)] uppercase">
-                      Листайте вниз
-                    </span>
-                    <span
-                      aria-hidden
-                      className="grid size-7 place-items-center rounded-full bg-[var(--ink)] text-white transition-colors duration-300 group-hover:bg-[var(--aegean)]"
-                    >
-                      <svg
-                        viewBox="0 0 16 16"
-                        className="animate-scroll-chevron size-3.5"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.8"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M8 3.25v9.5M4.25 9.25 8 13l3.75-3.75" />
-                      </svg>
-                    </span>
-                  </button>
-                  <span aria-hidden className="relative h-7 w-px overflow-hidden bg-[var(--ink)]/16">
-                    <span className="animate-scroll-line absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-transparent via-[var(--aegean)] to-[var(--ink)]" />
+                <div className="mt-8 flex flex-col items-center gap-2.5 md:mt-10">
+                  <span className="text-[12px] font-semibold tracking-[0.22em] text-[var(--ink)] uppercase">
+                    Листайте вниз
                   </span>
+                  <span aria-hidden className="relative h-9 w-px overflow-hidden bg-[var(--ink)]/18">
+                    <span className="animate-scroll-line absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-transparent via-[var(--aegean)] to-[var(--ink)]" />
+                  </span>
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 16 16"
+                    className="animate-scroll-chevron -mt-1.5 size-4 text-[var(--aegean)]"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M3.5 6.25 8 10.75l4.5-4.5" />
+                  </svg>
                 </div>
               </div>
             </div>
