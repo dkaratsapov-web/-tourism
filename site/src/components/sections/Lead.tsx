@@ -18,9 +18,9 @@ import { Lines } from "@/components/ui/Type";
 
 const CHIPS = [...DESTINATIONS.map((d) => d.chip), "Другая страна / маршрут", "Пока не определились"];
 
-const WHEN_PRESETS = ["Ближайший месяц", "Лето", "Осень", "Зима / НГ"] as const;
+const WHEN_PRESETS = ["Ближайший месяц", "Лето", "Осень / зима"] as const;
 const WHO_PRESETS = ["Вдвоём", "Семья с детьми", "Компания"] as const;
-const BUDGET_PRESETS = ["до 250 тыс. ₽", "250–400 тыс. ₽", "400–600 тыс. ₽", "600 тыс. ₽+"] as const;
+const BUDGET_PRESETS = ["до 250 тыс. ₽", "250–400 тыс. ₽", "400+ тыс. ₽"] as const;
 
 const LEAD_FACTS = [
   {
@@ -44,6 +44,9 @@ type Errors = Partial<Record<"name" | "contact" | "consent", string>>;
 
 const field =
   "mt-1.5 block w-full rounded-[14px] border border-[var(--ink)]/10 bg-[#f7f8fb] px-4 py-3 text-[15.5px] text-[var(--ink)] outline-none transition-[background-color,border-color,box-shadow] duration-200 placeholder:text-[var(--ink-soft)]/75 hover:border-[var(--ink)]/22 focus:border-[var(--aegean)] focus:bg-white focus:shadow-[0_0_0_3px_rgb(169_205_235/0.38)] aria-[invalid=true]:border-[var(--brick)] aria-[invalid=true]:bg-white";
+
+const fieldCompact =
+  "mt-1 block w-full rounded-[12px] border border-[var(--ink)]/10 bg-[#f7f8fb] px-3.5 py-2 text-[14.5px] text-[var(--ink)] outline-none transition-[background-color,border-color,box-shadow] duration-200 placeholder:text-[var(--ink-soft)]/75 hover:border-[var(--ink)]/22 focus:border-[var(--aegean)] focus:bg-white focus:shadow-[0_0_0_3px_rgb(169_205_235/0.38)] aria-[invalid=true]:border-[var(--brick)] aria-[invalid=true]:bg-white";
 
 function buildMessage(v: {
   name: string;
@@ -123,6 +126,10 @@ function NataliaQuoteCard({ dark = false }: { dark?: boolean }) {
 export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
   const uid = useId();
   const [name, setName] = useState("");
+  const [contactLive, setContactLive] = useState<{ method: ContactMethod; value: string }>({
+    method: "telegram",
+    value: "",
+  });
   const [when, setWhen] = useState("");
   const [who, setWho] = useState("");
   const [budget, setBudget] = useState("");
@@ -135,14 +142,17 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
 
   const toggle = (c: string) => setDest((d) => (d.includes(c) ? d.filter((x) => x !== c) : [...d, c]));
 
-  // Живой расчёт готовности заявки (5 критериев) для плавной полоски прогресса
+  const inputCls = popup ? fieldCompact : field;
+
+  // Живой расчёт готовности заявки (6 критериев) для плавной полоски прогресса
   const filledCount =
     (name.trim() ? 1 : 0) +
+    (contactLive.value.trim() ? 1 : 0) +
     (when.trim() ? 1 : 0) +
     (who.trim() ? 1 : 0) +
     (budget.trim() ? 1 : 0) +
     (dest.length > 0 ? 1 : 0);
-  const progressPct = Math.max(14, Math.round((filledCount / 5) * 100));
+  const progressPct = Math.max(12, Math.round((filledCount / 6) * 100));
 
   const submit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -230,12 +240,12 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
       aria-label="Заявка на подбор поездки"
       className={
         popup
-          ? "grid gap-5"
+          ? "grid gap-3.5"
           : "grid gap-6 rounded-[28px] border border-[var(--ink)]/8 bg-white p-6 shadow-[0_28px_64px_-32px_rgba(15,30,54,0.16)] sm:p-8 md:p-10"
       }
     >
       {/* Интерактивный индикатор заполнения заявки */}
-      <div className="flex items-center justify-between gap-3">
+      <div className={`flex items-center justify-between gap-3 ${popup ? "pr-11" : ""}`}>
         <div className="h-[3px] flex-1 overflow-hidden rounded-full bg-[var(--ink)]/8">
           <div
             className="h-full rounded-full bg-gradient-to-r from-[var(--aegean)] via-[var(--ink)] to-[#c79d63] transition-[width] duration-500 ease-[var(--ease-expo)]"
@@ -245,16 +255,16 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
         <span className="shrink-0 text-[11.5px] font-medium tabular-nums text-[var(--ink-soft)]">
           {filledCount === 0
             ? "Пара штрихов до подборки"
-            : filledCount < 5
-              ? `Заполнено ${filledCount} из 5`
+            : filledCount < 6
+              ? `Заполнено ${filledCount} из 6`
               : "Готово к отправке"}
         </span>
       </div>
 
       {/* Имя и способ связи */}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className={popup ? "grid gap-3.5 sm:grid-cols-2" : "grid gap-5 sm:grid-cols-2"}>
         <div>
-          <label htmlFor={`${uid}-name`} className="block text-[13.5px] font-medium text-[var(--ink)]">
+          <label htmlFor={`${uid}-name`} className="block text-[13px] font-medium text-[var(--ink)]">
             Как к вам обращаться *
           </label>
           <input
@@ -269,24 +279,26 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
             }}
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? `${uid}-name-err` : undefined}
-            className={field}
+            className={inputCls}
           />
           {err("name")}
         </div>
 
         <ContactFields
           id={`${uid}-contact`}
-          inputClass={field}
-          labelClass="block text-[13.5px] font-medium text-[var(--ink)]"
+          inputClass={inputCls}
+          labelClass="block text-[13px] font-medium text-[var(--ink)]"
           error={errors.contact}
+          compact={!!popup}
+          onValueChange={setContactLive}
           onEdit={() => setErrors((previous) => (previous.contact ? { ...previous, contact: undefined } : previous))}
         />
       </div>
 
       {/* Даты, состав и бюджет с быстрыми интерактивными пресетами */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className={popup ? "grid gap-3 sm:grid-cols-3" : "grid gap-4 sm:grid-cols-3"}>
         <div>
-          <label htmlFor={`${uid}-when`} className="block text-[13.5px] font-medium text-[var(--ink)]">
+          <label htmlFor={`${uid}-when`} className="block text-[13px] font-medium text-[var(--ink)]">
             Когда планируете
           </label>
           <input
@@ -295,9 +307,9 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
             value={when}
             onChange={(e) => setWhen(e.target.value)}
             placeholder="Июнь / осень"
-            className={field}
+            className={inputCls}
           />
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1">
             {WHEN_PRESETS.map((preset) => {
               const active = when === preset;
               return (
@@ -305,7 +317,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
                   key={preset}
                   type="button"
                   onClick={() => setWhen(active ? "" : preset)}
-                  className={`cursor-pointer rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
                     active
                       ? "bg-[var(--ink)] text-white"
                       : "bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-[var(--ink)]/10 hover:text-[var(--ink)]"
@@ -319,7 +331,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
         </div>
 
         <div>
-          <label htmlFor={`${uid}-who`} className="block text-[13.5px] font-medium text-[var(--ink)]">
+          <label htmlFor={`${uid}-who`} className="block text-[13px] font-medium text-[var(--ink)]">
             Кто едет
           </label>
           <input
@@ -328,9 +340,9 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
             value={who}
             onChange={(e) => setWho(e.target.value)}
             placeholder="2 взрослых, ребёнок 6 лет"
-            className={field}
+            className={inputCls}
           />
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1">
             {WHO_PRESETS.map((preset) => {
               const active = who === preset;
               return (
@@ -338,7 +350,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
                   key={preset}
                   type="button"
                   onClick={() => setWho(active ? "" : preset)}
-                  className={`cursor-pointer rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
                     active
                       ? "bg-[var(--ink)] text-white"
                       : "bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-[var(--ink)]/10 hover:text-[var(--ink)]"
@@ -352,7 +364,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
         </div>
 
         <div>
-          <label htmlFor={`${uid}-budget`} className="block text-[13.5px] font-medium text-[var(--ink)]">
+          <label htmlFor={`${uid}-budget`} className="block text-[13px] font-medium text-[var(--ink)]">
             Ориентир бюджета
           </label>
           <input
@@ -361,9 +373,9 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
             value={budget}
             onChange={(e) => setBudget(e.target.value)}
             placeholder="Например, до 400 тыс. ₽"
-            className={field}
+            className={inputCls}
           />
-          <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-1.5 flex flex-wrap gap-1">
             {BUDGET_PRESETS.map((preset) => {
               const active = budget === preset;
               return (
@@ -371,7 +383,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
                   key={preset}
                   type="button"
                   onClick={() => setBudget(active ? "" : preset)}
-                  className={`cursor-pointer rounded-full px-2.5 py-1 text-[11.5px] font-medium transition-colors ${
+                  className={`cursor-pointer rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors ${
                     active
                       ? "bg-[var(--ink)] text-white"
                       : "bg-[var(--surface)] text-[var(--ink-soft)] hover:bg-[var(--ink)]/10 hover:text-[var(--ink)]"
@@ -387,14 +399,16 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
 
       {/* Интерактивные чипы направлений с галочкой */}
       <fieldset>
-        <legend className="block text-[13.5px] font-medium text-[var(--ink)]">Интересующие направления</legend>
-        <div className="mt-2.5 flex flex-wrap gap-2">
+        <legend className="block text-[13px] font-medium text-[var(--ink)]">Интересующие направления</legend>
+        <div className={popup ? "mt-1.5 flex flex-wrap gap-1.5" : "mt-2.5 flex flex-wrap gap-2"}>
           {CHIPS.map((c) => {
             const on = dest.includes(c);
             return (
               <label
                 key={c}
-                className={`inline-flex min-h-10 cursor-pointer select-none items-center gap-1.5 rounded-full border px-3.5 text-[13.5px] font-medium transition-all duration-200 active:scale-[0.97] ${
+                className={`inline-flex cursor-pointer select-none items-center gap-1.5 rounded-full border font-medium transition-all duration-200 active:scale-[0.97] ${
+                  popup ? "min-h-8 px-3 text-[12.5px]" : "min-h-10 px-3.5 text-[13.5px]"
+                } ${
                   on
                     ? "border-[var(--ink)] bg-[var(--ink)] text-white shadow-[0_8px_18px_-10px_rgba(15,30,54,0.65)]"
                     : "border-[var(--ink)]/12 bg-[#f7f8fb] text-[var(--ink)] hover:border-[var(--ink)]/35 hover:bg-white"
@@ -421,22 +435,33 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
       </fieldset>
 
       <div>
-        <label htmlFor={`${uid}-comment`} className="block text-[13.5px] font-medium text-[var(--ink)]">
+        <label htmlFor={`${uid}-comment`} className="block text-[13px] font-medium text-[var(--ink)]">
           Пожелания к отдыху
         </label>
-        <textarea
-          id={`${uid}-comment`}
-          name="comment"
-          rows={popup ? 2 : 3}
-          placeholder="Например: пологий песок для ребёнка, свежий номер, прямой перелёт"
-          value={comment}
-          onChange={(e) => setComment(e.target.value)}
-          className={`${field} resize-y`}
-        />
+        {popup ? (
+          <input
+            id={`${uid}-comment`}
+            name="comment"
+            placeholder="Например: пологий песок для ребёнка, свежий номер, прямой перелёт"
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className={inputCls}
+          />
+        ) : (
+          <textarea
+            id={`${uid}-comment`}
+            name="comment"
+            rows={3}
+            placeholder="Например: пологий песок для ребёнка, свежий номер, прямой перелёт"
+            value={comment}
+            onChange={(e) => setComment(e.target.value)}
+            className={`${inputCls} resize-y`}
+          />
+        )}
       </div>
 
       <div>
-        <label htmlFor={`${uid}-consent`} className="flex cursor-pointer items-start gap-3 py-0.5 text-[12.5px] leading-[1.5] text-[var(--ink-soft)]">
+        <label htmlFor={`${uid}-consent`} className="flex cursor-pointer items-start gap-2.5 py-0.5 text-[12px] leading-[1.45] text-[var(--ink-soft)]">
           <input
             id={`${uid}-consent`}
             type="checkbox"
@@ -447,17 +472,19 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
             }}
             aria-invalid={!!errors.consent}
             aria-describedby={errors.consent ? `${uid}-consent-err` : undefined}
-            className="mt-0.5 h-5 w-5 shrink-0 accent-[var(--ink)]"
+            className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--ink)]"
           />
           <span>Согласен(на) на обработку персональных данных по 152-ФЗ. Политика обработки данных — документ готовится.</span>
         </label>
         {err("consent")}
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
+      <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
         <button
           type="submit"
-          className="group relative isolate inline-flex h-13 cursor-pointer select-none items-center justify-between gap-4 overflow-hidden rounded-full bg-[var(--ink)] pl-7 pr-2 text-[15px] font-medium text-white shadow-[0_14px_30px_-14px_rgba(15,30,54,0.55)] transition-transform duration-150 ease-[var(--ease-ui)] active:scale-[0.97]"
+          className={`group relative isolate inline-flex cursor-pointer select-none items-center justify-between gap-3.5 overflow-hidden rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14.5px] font-medium text-white shadow-[0_14px_30px_-14px_rgba(15,30,54,0.55)] transition-transform duration-150 ease-[var(--ease-ui)] active:scale-[0.97] ${
+            popup ? "h-11" : "h-13"
+          }`}
         >
           <span
             aria-hidden
@@ -478,12 +505,12 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
     </form>
   );
 
-  // Режим модального окна: двухколоночная консьерж-карточка с тёмной панелью Натальи + живым талоном поездки
+  // Режим модального окна: компактная двухколоночная консьерж-карточка в 1 экран без скролла на ПК
   if (popup) {
     return (
       <section aria-labelledby={headingId} className="grid bg-white lg:grid-cols-12">
-        {/* Левая тёмно-сапфировая консьерж-панель с цитатой Натальи и живой сводкой поездки */}
-        <aside className="relative flex flex-col justify-between overflow-hidden bg-[#0c1b33] p-6 text-white sm:p-7 lg:col-span-5 lg:p-8">
+        {/* Левая тёмно-сапфировая консьерж-панель с полной живой сводкой всех полей и цитатой Натальи */}
+        <aside className="relative flex flex-col justify-between overflow-hidden bg-[#0c1b33] p-5 text-white sm:p-6 lg:col-span-5 lg:p-6">
           <div
             aria-hidden
             className="pointer-events-none absolute -right-24 -top-24 size-72 rounded-full bg-[radial-gradient(circle,rgba(230,193,138,0.2)_0%,transparent_70%)]"
@@ -494,56 +521,75 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
           />
 
           <div className="relative z-10">
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[11px] font-semibold tracking-[0.09em] text-[#e6c18a] uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[10.5px] font-semibold tracking-[0.09em] text-[#e6c18a] uppercase">
               <span className="size-1.5 rounded-full bg-[#e6c18a]" />
               {popup.destination ? popup.destination.city : "Личный подбор Fashion Tours"}
             </span>
 
-            <h2 id={headingId} className="display mt-4 text-[clamp(1.75rem,3vw,2.35rem)] leading-[1.08] text-white">
+            <h2 id={headingId} className="display mt-3 text-[clamp(1.6rem,2.6vw,2.15rem)] leading-[1.08] text-white">
               Назовите даты и бюджет
             </h2>
-            <p className="mt-2.5 text-[14px] leading-[1.58] text-white/75">
+            <p className="mt-2 text-[13.5px] leading-[1.52] text-white/75">
               Подготовим 3–5 честных вариантов с полной ценой (перелёт + трансфер) и разбором нюансов каждого отеля.
             </p>
 
-            {/* Живая мини-карточка «Ваш маршрут» — обновляется мгновенно при выборе чипов */}
-            <div className="mt-5 rounded-[16px] border border-white/12 bg-white/[0.05] p-4">
-              <div className="flex items-center justify-between text-[10.5px] font-semibold tracking-[0.1em] text-white/50 uppercase">
+            {/* Живая полная сводка «Ваш запрос» — отображает все поля формы в реальном времени */}
+            <div className="mt-4 space-y-2 rounded-[16px] border border-white/12 bg-white/[0.05] p-3.5">
+              <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.1em] text-white/50 uppercase">
                 <span>Ваш запрос</span>
                 <span>{dest.length ? `${dest.length} напр.` : "черновик"}</span>
               </div>
-              <div className="mt-2.5 flex flex-wrap gap-1.5">
+
+              {(name.trim() || contactLive.value.trim()) && (
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12.5px] text-white">
+                  {name.trim() && <span className="font-semibold">{name.trim()}</span>}
+                  {contactLive.value.trim() && (
+                    <span className="text-white/75">
+                      {CONTACT_LABELS[contactLive.method]}: {contactLive.value.trim()}
+                    </span>
+                  )}
+                </div>
+              )}
+
+              <div className="flex flex-wrap gap-1.5">
                 {dest.length > 0 ? (
                   dest.map((item) => (
-                    <span key={item} className="rounded-full bg-white/14 px-2.5 py-0.5 text-[12px] font-medium text-white">
+                    <span key={item} className="rounded-full bg-white/14 px-2.5 py-0.5 text-[11.5px] font-medium text-white">
                       {item}
                     </span>
                   ))
                 ) : (
-                  <span className="text-[12.5px] text-white/55">Выберите страну справа</span>
+                  <span className="text-[12px] text-white/55">Выберите страну справа</span>
                 )}
               </div>
-              {(when || who || budget) && (
-                <div className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 border-t border-white/10 pt-2.5 text-[12px] text-[#e6c18a]">
-                  {when && <span>✈ {when}</span>}
-                  {who && <span>· {who}</span>}
-                  {budget && <span>· {budget}</span>}
+
+              {(when.trim() || who.trim() || budget.trim()) && (
+                <div className="flex flex-wrap gap-x-2.5 gap-y-1 border-t border-white/10 pt-2 text-[11.5px] text-[#e6c18a]">
+                  {when.trim() && <span>✈ {when.trim()}</span>}
+                  {who.trim() && <span>· {who.trim()}</span>}
+                  {budget.trim() && <span>· {budget.trim()}</span>}
                 </div>
+              )}
+
+              {comment.trim() && (
+                <p className="line-clamp-2 border-t border-white/10 pt-2 text-[11.5px] leading-[1.45] text-white/78">
+                  «{comment.trim()}»
+                </p>
               )}
             </div>
           </div>
 
-          <div className="relative z-10 mt-6 space-y-4">
+          <div className="relative z-10 mt-4 space-y-3">
             <NataliaQuoteCard dark />
-            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[11.5px] text-white/60">
+            <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-white/60">
               <li>• Полная цена без доплат</li>
               <li>• Telegram / MAX без спама</li>
             </ul>
           </div>
         </aside>
 
-        {/* Правая светлая часть: интерактивная форма */}
-        <div className="p-5 pt-6 sm:p-7 lg:col-span-7 lg:p-8">{formBody}</div>
+        {/* Правая светлая часть: компактная интерактивная форма в 1 экран */}
+        <div className="p-5 sm:p-6 lg:col-span-7 lg:p-6">{formBody}</div>
       </section>
     );
   }
@@ -639,14 +685,14 @@ export function LeadDialog() {
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close();
       }}
-      className="m-auto max-h-[calc(100dvh-2rem)] w-[min(calc(100%-1.5rem),64rem)] max-w-none overflow-y-auto overscroll-contain rounded-[28px] bg-white text-[var(--ink)] shadow-[0_32px_90px_rgba(10,22,41,0.48)] backdrop:bg-[#091426]/65 backdrop:backdrop-blur-[6px]"
+      className="m-auto max-h-[calc(100dvh-1.5rem)] w-[min(calc(100%-1.5rem),70rem)] max-w-none overflow-y-auto overscroll-contain rounded-[28px] bg-white text-[var(--ink)] shadow-[0_32px_90px_rgba(10,22,41,0.48)] backdrop:bg-[#091426]/65 backdrop:backdrop-blur-[6px] lg:overflow-hidden"
     >
-      <div className="pointer-events-none sticky top-0 z-30 -mb-14 flex h-14 justify-end p-3.5">
+      <div className="pointer-events-none sticky top-0 z-30 -mb-12 flex h-12 justify-end p-3">
         <button
           type="button"
           aria-label="Закрыть заявку"
           onClick={() => dialog.current?.close()}
-          className="pointer-events-auto grid size-10 cursor-pointer place-items-center rounded-full border border-[var(--ink)]/14 bg-white/95 text-[22px] text-[var(--ink)] shadow-[0_8px_20px_-6px_rgba(15,30,54,0.28)] backdrop-blur-md transition-colors hover:bg-[var(--ink)] hover:text-white"
+          className="pointer-events-auto grid size-9 cursor-pointer place-items-center rounded-full border border-[var(--ink)]/14 bg-white/95 text-[20px] text-[var(--ink)] shadow-[0_8px_20px_-6px_rgba(15,30,54,0.28)] backdrop-blur-md transition-colors hover:bg-[var(--ink)] hover:text-white"
         >
           ×
         </button>

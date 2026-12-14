@@ -18,16 +18,20 @@ export function ContactFields({
   labelClass,
   error,
   onEdit,
+  onValueChange,
   leadingField,
   dark = false,
+  compact = false,
 }: {
   id?: string;
   inputClass: string;
   labelClass: string;
   error?: string;
   onEdit?: () => void;
+  onValueChange?: (state: { method: ContactMethod; value: string }) => void;
   leadingField?: ReactNode;
   dark?: boolean;
+  compact?: boolean;
 }) {
   const uid = useId();
   const reduced = useReducedMotion();
@@ -56,6 +60,7 @@ export function ContactFields({
                 onChange={() => {
                   setMethod(option);
                   onEdit?.();
+                  onValueChange?.({ method: option, value: drafts[option] });
                 }}
                 className="peer sr-only"
               />
@@ -70,7 +75,7 @@ export function ContactFields({
                 />
               )}
               <span
-                className={`relative z-10 inline-flex min-h-9 items-center rounded-full px-3.5 text-[13px] font-medium transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${
+                className={`relative z-10 inline-flex ${compact ? "min-h-7 px-3 text-[12px]" : "min-h-9 px-3.5 text-[13px]"} items-center rounded-full font-medium transition-colors peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 ${
                   dark
                     ? `${isSelected ? "text-[var(--ink)]" : "text-white/90 hover:text-white"} peer-focus-visible:outline-[var(--sky)]`
                     : `${isSelected ? "text-white" : "text-[var(--ink-soft)] hover:text-[var(--ink)]"} peer-focus-visible:outline-[var(--aegean)]`
@@ -114,6 +119,7 @@ export function ContactFields({
               }
               setDrafts((previous) => ({ ...previous, [method]: formatted }));
               onEdit?.();
+              onValueChange?.({ method, value: formatted });
             }}
             className={inputClass}
           />
