@@ -2,14 +2,24 @@ import { MAX_URL, TELEGRAM_URL } from "@/lib/site";
 
 export function Footer() {
   return (
-    <footer id="contacts" className="bg-[var(--ink)] px-[var(--gutter)] pb-[calc(84px+env(safe-area-inset-bottom))] pt-12 text-white md:pb-10 md:pt-14">
+    <footer
+      id="contacts"
+      className="overflow-hidden bg-[var(--ink)] px-[var(--gutter)] pb-[calc(84px+env(safe-area-inset-bottom))] pt-10 text-white md:pb-10 md:pt-14"
+    >
       <div className="mx-auto max-w-[1520px]">
-        <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-white/15 pb-8">
-          <p className="text-[28px] font-semibold tracking-[-0.03em] md:text-[36px]">Fashion Tours</p>
-          <p className="text-[14px] text-white/70">Онлайн-турагентство · отдых и индивидуальные маршруты по всему миру</p>
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-[12px] font-medium tracking-[0.12em] text-white/60 uppercase">
+          <span>Онлайн-турагентство · ~15 лет опыта</span>
+          <span>Отдых и индивидуальные маршруты по всему миру</span>
         </div>
 
-        <div className="mt-8 grid gap-6 text-[14px] md:grid-cols-3">
+        <p
+          aria-hidden
+          className="display select-none whitespace-nowrap text-center text-[clamp(2.75rem,11.6vw,11.8rem)] font-semibold leading-[0.88] tracking-[-0.045em] text-white uppercase"
+        >
+          Fashion Tours
+        </p>
+
+        <div className="mt-8 grid gap-6 border-t border-white/15 pt-7 text-[14px] md:mt-10 md:grid-cols-3">
           <div>
             <p className="label text-[var(--sky)]">Мессенджеры</p>
             <div className="mt-3 flex flex-wrap gap-4">
