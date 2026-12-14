@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Onest } from "next/font/google";
+import { asset } from "@/lib/site";
 import "./globals.css";
 
 const onest = Onest({
@@ -13,6 +14,14 @@ export const metadata: Metadata = {
   title: "Fashion Tours — подбор туров и индивидуальных путешествий по всему миру",
   description:
     "Онлайн-турагентство Fashion Tours Натальи: отдых под ключ по всему миру — Турция, ОАЭ, Египет, Мальдивы, Таиланд, Вьетнам, Тунис, Китай и индивидуальные маршруты.",
+  icons: {
+    icon: [
+      { url: asset("/favicon.ico?v=2"), sizes: "any" },
+      { url: asset("/icon.png?v=2"), type: "image/png", sizes: "192x192" },
+    ],
+    shortcut: asset("/favicon.ico?v=2"),
+    apple: asset("/apple-touch-icon.png?v=2"),
+  },
   openGraph: {
     title: "Fashion Tours — отдых по всему миру под ключ",
     description:
