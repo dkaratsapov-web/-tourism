@@ -279,7 +279,7 @@ export function HeroFlight() {
         {/* Интерактивная карта мира с реальными курортами под «шторкой» */}
         <div
           data-after-curtain
-          className="absolute inset-0 flex flex-col items-center justify-start overflow-hidden bg-white px-[var(--gutter)] pt-[calc(var(--header-h)+12px)] text-center md:pt-[calc(var(--header-h)+20px)]"
+          className="absolute inset-0 z-0 isolate flex flex-col items-center justify-start overflow-hidden bg-white px-[var(--gutter)] pt-[calc(var(--header-h)+12px)] text-center md:pt-[calc(var(--header-h)+20px)]"
         >
           <InteractiveWorldMap />
 
@@ -314,7 +314,7 @@ export function HeroFlight() {
         </div>
 
         {/* Основная сцена: небо и море сзади, поверх — лёгкая векторная стена салона с вертикальным иллюминатором */}
-        <div data-curtain className="absolute inset-0 overflow-hidden bg-[var(--ink)]">
+        <div data-curtain className="absolute inset-0 z-10 isolate overflow-hidden bg-[var(--ink)]">
           {/* Слой неба с крылом самолёта */}
           <div className="absolute inset-0 z-0 overflow-hidden bg-[var(--ink)]">
             <Photo
