@@ -1,7 +1,7 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
 - **Обновлено:** 2026-12-15
-- **Кем:** Antigravity (v2.18 — премиальная двухколоночная консьерж-форма заявки `Lead` / `LeadDialog` с цитатой Натальи и быстрыми пресетами)
+- **Кем:** Antigravity (v2.20 — 4 вертикальных 9:16 превью-заглушки видеообзоров отелей через Higgsfield Soul Cinematic)
 - **Активная ветка:** `claude/youthful-noether-s4q0b3` (превью `gh-pages`: `https://dkaratsapov-web.github.io/-tourism/`)
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
@@ -30,6 +30,7 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-15 (v2.20 — 4 вертикальных 9:16 превью-заглушки в `HotelReviews` через Higgsfield):** серые градиентные заглушки в `Reviews.tsx` (`HotelReviews`) заменены на 4 атмосферных вертикальных кадра `540×960` от Higgsfield `soul_cinematic` (`hotel-preview-01..04.webp`: пирс с кабанами в бухте Бодрума, светлый люкс с видом на море, ресторан на террасе на закате, инфинити-бассейн и пляж) с честной пометкой «Превью · слот под видео Натальи», стеклянными тегами и плавным hover-зумом.
 - **2026-12-15 (v2.19 — открытая расширенная форма подбора под списком стран + мультивыбор приоритетов во всех формах):** в `Destinations.tsx` нижняя строка «Нужна другая страна или сложный маршрут?» заменена на открытую интерактивную форму `CustomRouteInlineForm` (из `Lead.tsx`), а также расширена основная форма `Lead` и модалка `LeadDialog`: добавлены отдельные поля `Имя`, `Телефон` (с маской и выбором канала ответа Telegram/MAX/звонок), счётчики `Количество человек` (взрослые/дети), `Ориентировочный бюджет` с пресетами, `Длительность` и кастомное выпадающее меню с мультивыбором `PrioritiesDropdown` на вопрос «Что для вас важно в поездке?» (10 критериев).
 - **2026-12-15 (v2.18.6 — модалка заявки без скролла в 1 экран + полная живая сводка всех полей):** в `Lead.tsx` и `ContactFields.tsx` модалка расширена до `70rem` и сжата по вертикали (`lg:overflow-hidden`, `fieldCompact`, поле пожеланий в 1 строку в модалке, `pr-11` на прогресс-баре, чтобы крестик `×` не наезжал на статус); в левый блок «Ваш запрос» теперь в реальном времени прокидываются абсолютно все поля — имя, способ связи и контакт, направления, даты, состав, бюджет и пожелания.
 - **2026-12-15 (v2.18.5 — фирменный фавикон Fashion Tours):** стандартный фавикон Next.js заменён на логотип Fashion Tours на белой скруглённой подложке (`site/src/app/favicon.ico`, `site/public/favicon.ico`, `site/public/icon.png` 192×192, `site/public/apple-touch-icon.png` 180×180), подключён в `site/src/app/layout.tsx` через `asset(...?v=2)` с учётом `basePath: "/-tourism"`.

@@ -3,8 +3,38 @@
 import { useEffect, useRef, useState } from "react";
 import { Picture } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
+import { asset } from "@/lib/site";
 
-const POSTERS = ["hotel-1", "hotel-2", "hotel-3", "hotel-4"] as const;
+const HOTEL_PREVIEWS = [
+  {
+    n: "01",
+    image: "/media/w/hotel-preview-01.webp",
+    tag: "Пляж и пирс",
+    title: "Вход в море и кабаны в бухте",
+    alt: "Атмосферное превью: деревянный пирс с белыми кабанами и бирюзовая вода бухты Бодрума",
+  },
+  {
+    n: "02",
+    image: "/media/w/hotel-preview-02.webp",
+    tag: "Номер вживую",
+    title: "Свежая реновация и вид с балкона",
+    alt: "Атмосферное превью: светлый номер люкс с панорамным выходом на балкон и видом на море",
+  },
+  {
+    n: "03",
+    image: "/media/w/hotel-preview-03.webp",
+    tag: "Ресторан у моря",
+    title: "Что реально подают на ужине",
+    alt: "Атмосферное превью: сервированный стол на террасе ресторана у моря на закате",
+  },
+  {
+    n: "04",
+    image: "/media/w/hotel-preview-04.webp",
+    tag: "Территория",
+    title: "Бассейны, зелень и зона отдыха",
+    alt: "Атмосферное превью: инфинити-бассейн и зелёная территория курортного отеля с видом на море",
+  },
+] as const;
 
 const LETTERS = [
   {
@@ -60,24 +90,43 @@ export function HotelReviews() {
         </div>
 
         <ul className="mt-12 grid grid-cols-2 items-start gap-4 md:grid-cols-4 md:gap-6">
-          {POSTERS.map((tone, i) => (
-            <li key={tone} className={i % 2 === 1 ? "mt-5 md:mt-12" : ""}>
+          {HOTEL_PREVIEWS.map((item, i) => (
+            <li key={item.n} className={i % 2 === 1 ? "mt-5 md:mt-12" : ""}>
               <div
                 role="img"
-                aria-label={`Плейсхолдер: видеообзор отеля 0${i + 1} (уточняется у Натальи)`}
+                aria-label={`Превью-заглушка: видеообзор отеля ${item.n} — ${item.title} (готовится к публикации)`}
                 data-reveal="photo"
-                className="photo group relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[var(--ink)]"
+                className="photo group relative aspect-[9/16] w-full overflow-hidden rounded-[22px] bg-[var(--ink)] shadow-[0_22px_50px_-26px_rgba(15,30,54,0.34)]"
               >
                 <div className="photo-mask">
-                  <div className={`photo-in tone-${tone}`} data-photo-in="" />
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={asset(item.image)}
+                    alt={item.alt}
+                    width={540}
+                    height={960}
+                    loading="lazy"
+                    decoding="async"
+                    data-photo-in=""
+                    className="photo-in h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.04]"
+                  />
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(15,30,54,0.06)_0%,rgba(15,30,54,0.18)_48%,rgba(15,30,54,0.74)_100%)]"
+                    className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(15,30,54,0.22)_0%,rgba(15,30,54,0.08)_36%,rgba(15,30,54,0.78)_100%)]"
                   />
+
+                  <div className="absolute inset-x-3.5 top-3.5 z-10 flex items-center justify-between gap-2 md:inset-x-4 md:top-4">
+                    <span className="rounded-full border border-white/25 bg-[#0f1e36]/55 px-2.5 py-1 text-[10.5px] font-medium tracking-[0.06em] text-white backdrop-blur-md uppercase">
+                      {item.tag}
+                    </span>
+                    <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.05em] text-[var(--ink)] uppercase">
+                      Превью
+                    </span>
+                  </div>
 
                   <span
                     aria-hidden
-                    className="liquid-glass-dark absolute left-1/2 top-[44%] z-10 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white transition-transform duration-300 ease-[var(--ease-expo)] group-hover:scale-105 md:size-16"
+                    className="liquid-glass-dark absolute left-1/2 top-[46%] z-10 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full text-white transition-transform duration-300 ease-[var(--ease-expo)] group-hover:scale-108 md:size-16"
                   >
                     <svg viewBox="0 0 16 16" width="17" height="17" fill="currentColor" className="translate-x-[1px] drop-shadow-[0_2px_6px_rgba(15,30,54,0.45)]">
                       <path d="M5 3.2v9.6L13 8z" />
@@ -85,11 +134,11 @@ export function HotelReviews() {
                   </span>
 
                   <div className="absolute inset-x-4 bottom-4 z-10 text-white md:inset-x-5 md:bottom-5">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-white/80">
-                      Видеообзор 0{i + 1} · готовим к публикации
+                    <p className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-white/80">
+                      Обзор {item.n} · слот под видео Натальи
                     </p>
-                    <p className="mt-1 text-[13px] font-medium leading-[1.35] text-white">
-                      Слот под живой обзор отеля от Натальи
+                    <p className="mt-1 text-[14px] font-medium leading-[1.32] text-white md:text-[15px]">
+                      {item.title}
                     </p>
                   </div>
                 </div>
