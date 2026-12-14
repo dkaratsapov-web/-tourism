@@ -1,7 +1,7 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
-- **Обновлено:** 2026-12-14
-- **Кем:** Antigravity (v2.7 — реальные бесплатные стоковые фото курортов для всех 8 стран в `Destinations`)
+- **Обновлено:** 2026-12-15
+- **Кем:** Antigravity (v2.16 — премиальный салон частного джета и вид из иллюминатора через Higgsfield GPT Image 2.6 + Soul Cinematic)
 - **Активная ветка:** `claude/youthful-noether-s4q0b3` (превью `gh-pages`: `https://dkaratsapov-web.github.io/-tourism/`)
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
@@ -30,6 +30,7 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-15 (v2.16 — салон частного джета и небо/крыло через Higgsfield):** авторизован `higgsfield` CLI (workspace `Private`), через `gpt_image_2_6` (2K) сгенерирован премиальный салон бизнес-класса / частного джета (итальянская замша, латунная рамка иллюминатора, стеганое кожаное кресло, орех и тёплый солнечный луч) с чистым chroma-key + despill (`site/public/media/w/cabin-frame-1440.webp`, 124 КБ RGBA), через `soul_cinematic` (2K) обновлён кинематографичный вид на крыло, облака и Эгейское море (`site/public/media/story-wing.webp` + ретина-варианты `800/1280/1672w`); в `HeroFlight.tsx` синхронизированы новые координаты окна (`596×102`, `392×662`, `transformOrigin: 49.5% 48.1%`), полный ход тёплой шторки (`y: -670`) и плавный наезд (`scale 1 → 2.85`).
 - **2026-12-15 (v2.15 — фотореалистичный салон самолёта вокруг иллюминатора в `HeroFlight`):** плоская белая стена салона заменена на фотореалистичный широкоформатный салон с панелями обшивки, мягкой подсветкой, объёмным иллюминатором и краем кресла (`site/public/media/w/cabin-frame-1440.webp`, 33 КБ RGBA с вырезанным окном и деспиллом), синхронизированный с поднимающейся шторкой внутри единого SVG `1600×900` и плавно наезжающий/растворяющийся в небо (`scale 1 → 3.45`, `opacity 1 → 0`, 0 переполнения GPU).
 - **2026-12-15 (v2.14.3 — крупный мастхед в футере):** в `Footer.tsx` возвращён фирменный крупноформатный заголовок `FASHION TOURS` на всю ширину контейнера (`clamp(2.75rem, 11.6vw, 11.8rem)`) над 3-колоночной строкой контактов и документов.
 - **2026-12-15 (v2.14.2 — фикс скачков высоты и SVG-флаги стран в `Destinations`):** зафиксирована единая высота двухколоночного блока на ПК (`lg:h-[672px]`, фото `h-[248px]`) — при наведении на любые страны блок больше не прыгает; справа от названий всех 8 стран добавлены чёткие векторные SVG-флаги (`CountryFlag`), корректно отображающиеся на Windows и macOS.

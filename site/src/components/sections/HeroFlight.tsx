@@ -130,7 +130,7 @@ export function HeroFlight() {
         .fromTo(
           q("[data-window-shade]"),
           { y: 0 },
-          { y: -355, duration: 0.42, ease: "power2.inOut" },
+          { y: -670, duration: 0.42, ease: "power2.inOut" },
           0.32,
         )
         .fromTo(
@@ -146,10 +146,10 @@ export function HeroFlight() {
           0.3,
         );
 
-      // Шаг 3 (0.72 – 1.38): плавный наезд камеры в иллюминатор (scale 1 → 3.4) и мягкое растворение салона в открытое небо.
+      // Шаг 3 (0.72 – 1.38): плавный наезд камеры в иллюминатор (scale 1 → 2.85) и мягкое растворение салона в открытое небо.
       tl.to(
         q("[data-cabin-wall]"),
-        { scale: desktop ? 3.45 : 3.05, duration: 0.66, ease: "power2.in" },
+        { scale: desktop ? 2.85 : 2.55, duration: 0.66, ease: "power2.in" },
         0.72,
       )
         .to(q("[data-cabin-wall]"), { opacity: 0, duration: 0.32, ease: "power2.inOut" }, 1.02)
@@ -348,11 +348,11 @@ export function HeroFlight() {
           {/* Белая вспышка облака при смене кадра на море */}
           <div aria-hidden data-whiteout className="pointer-events-none absolute inset-0 z-[18] bg-white opacity-0" />
 
-          {/* Фотореалистичный салон самолёта (33 КБ RGBA WebP) + синхронизированная шторка внутри одного SVG 1600×900 */}
+          {/* Фотореалистичный салон частного джета (Higgsfield, RGBA WebP) + синхронизированная шторка внутри одного SVG 1600×900 */}
           <div
             data-cabin-wall
             aria-hidden
-            style={{ transformOrigin: "50% 50.6%" }}
+            style={{ transformOrigin: "49.5% 48.1%" }}
             className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
           >
             <svg
@@ -362,15 +362,15 @@ export function HeroFlight() {
             >
               <defs>
                 <clipPath id="ft-cabin-window-clip">
-                  <rect x="664" y="282" width="272" height="348" rx="116" />
+                  <rect x="596" y="102" width="392" height="662" rx="160" />
                 </clipPath>
                 <linearGradient id="ft-cabin-shade" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#f3f1ed" />
-                  <stop offset="82%" stopColor="#e8e5df" />
-                  <stop offset="100%" stopColor="#dcd8d0" />
+                  <stop offset="0%" stopColor="#efe7dc" />
+                  <stop offset="72%" stopColor="#dfd3c3" />
+                  <stop offset="100%" stopColor="#ccbba5" />
                 </linearGradient>
                 <linearGradient id="ft-cabin-glass" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="rgba(255,255,255,0.28)" />
+                  <stop offset="0%" stopColor="rgba(255,250,240,0.24)" />
                   <stop offset="38%" stopColor="rgba(255,255,255,0.05)" />
                   <stop offset="62%" stopColor="rgba(255,255,255,0)" />
                 </linearGradient>
@@ -380,23 +380,23 @@ export function HeroFlight() {
               <g clipPath="url(#ft-cabin-window-clip)">
                 <rect
                   data-window-glass
-                  x="664"
-                  y="282"
-                  width="272"
-                  height="348"
+                  x="596"
+                  y="102"
+                  width="392"
+                  height="662"
                   fill="url(#ft-cabin-glass)"
                   opacity="0"
                 />
                 <g data-window-shade>
-                  <rect x="664" y="282" width="272" height="348" fill="url(#ft-cabin-shade)" />
-                  <line x1="742" y1="588" x2="858" y2="588" stroke="rgba(15,30,54,0.12)" strokeWidth="2" strokeLinecap="round" />
-                  <rect x="762" y="596" width="76" height="10" rx="5" fill="rgba(15,30,54,0.15)" />
+                  <rect x="596" y="102" width="392" height="662" fill="url(#ft-cabin-shade)" />
+                  <line x1="728" y1="696" x2="856" y2="696" stroke="rgba(122,94,58,0.22)" strokeWidth="2" strokeLinecap="round" />
+                  <rect x="752" y="706" width="80" height="10" rx="5" fill="rgba(148,116,74,0.34)" />
                 </g>
               </g>
 
               {/* Фотореалистичная обшивка салона с прозрачным вырезом окна поверх шторки */}
               <image
-                href={asset("/media/w/cabin-frame-1440.webp")}
+                href={asset("/media/w/cabin-frame-1440.webp?v=hf2")}
                 x="0"
                 y="0"
                 width="1600"
