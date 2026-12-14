@@ -5,8 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Photo } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
-import { asset } from "@/lib/asset";
-import { openLeadDialog } from "@/lib/site";
+import { asset, openLeadDialog } from "@/lib/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
 gsap.registerPlugin(ScrollTrigger);
