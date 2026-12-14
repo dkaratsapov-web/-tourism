@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { DESTINATIONS, openLeadDialog, type TripDestination } from "@/lib/site";
+import { CountryFlag, type FlagCode } from "./CountryFlag";
 import { projectGeo, WORLD_LAND_PATH, WORLD_MAP_VIEWBOX } from "./worldMapData";
 
 type LabelSide = "left" | "right" | "top" | "bottom";
@@ -9,6 +10,7 @@ type LabelSide = "left" | "right" | "top" | "bottom";
 interface ResortPoint {
   id: string;
   iata: string;
+  flagCode: FlagCode;
   pinLabel: string;
   resort: string;
   country: string;
@@ -35,6 +37,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "turkey",
     iata: "AYT · BJV",
+    flagCode: "TR",
     pinLabel: "Белек · Бодрум",
     resort: "Белек и Бодрум",
     country: "Турция",
@@ -53,6 +56,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "uae",
     iata: "DXB · AUH",
+    flagCode: "AE",
     pinLabel: "Дубай",
     resort: "Дубай и о. Саадият",
     country: "ОАЭ",
@@ -70,6 +74,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "egypt",
     iata: "SSH",
+    flagCode: "EG",
     pinLabel: "Шарм-эль-Шейх",
     resort: "Шарм-эль-Шейх",
     country: "Египет",
@@ -87,6 +92,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "maldives",
     iata: "MLE",
+    flagCode: "MV",
     pinLabel: "Мальдивы",
     resort: "Атоллы Мале и Баа",
     country: "Мальдивы",
@@ -104,6 +110,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "thailand",
     iata: "HKT · USM",
+    flagCode: "TH",
     pinLabel: "Пхукет",
     resort: "Пхукет и Самуи",
     country: "Таиланд",
@@ -121,6 +128,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "vietnam",
     iata: "CXR · PQC",
+    flagCode: "VN",
     pinLabel: "Нячанг",
     resort: "Нячанг и Фукуок",
     country: "Вьетнам",
@@ -138,6 +146,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "china",
     iata: "SYX",
+    flagCode: "CN",
     pinLabel: "о. Хайнань",
     resort: "Санья · о. Хайнань",
     country: "Китай",
@@ -155,6 +164,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "tunisia",
     iata: "NBE · DJE",
+    flagCode: "TN",
     pinLabel: "Хаммамет",
     resort: "Хаммамет и Джерба",
     country: "Тунис",
@@ -172,6 +182,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "cuba",
     iata: "VRA",
+    flagCode: "CU",
     pinLabel: "Варадеро",
     resort: "Варадеро",
     country: "Куба",
@@ -188,6 +199,7 @@ const RESORTS: readonly ResortPoint[] = [
   {
     id: "mexico",
     iata: "CUN",
+    flagCode: "MX",
     pinLabel: "Канкун",
     resort: "Канкун и Ривьера-Майя",
     country: "Мексика",
@@ -530,6 +542,7 @@ export function InteractiveWorldMap() {
                       : "border-[var(--ink)]/12 bg-white/90 text-[var(--ink)] group-hover:border-[var(--aegean)]/50 group-hover:bg-white"
                   }`}
                 >
+                  <CountryFlag code={r.flagCode} className="h-[11px] w-[16px]" />
                   <span>{r.pinLabel}</span>
                   {r.pinLabel !== r.country && (
                     <span
@@ -584,9 +597,10 @@ export function InteractiveWorldMap() {
                 </span>
               </div>
 
-              <div className="mt-1 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                <h3 className="text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
-                  {activeResort.resort} · {activeResort.country}
+              <div className="mt-1 flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
+                <h3 className="flex items-center gap-2 text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink)]">
+                  <CountryFlag code={activeResort.flagCode} className="h-[13px] w-[19px]" />
+                  <span>{activeResort.resort} · {activeResort.country}</span>
                 </h3>
                 <span className="text-[13px] font-semibold tabular-nums text-[var(--aegean)]">
                   {activeResort.price}
@@ -643,7 +657,7 @@ export function InteractiveWorldMap() {
                   key={r.id}
                   type="button"
                   onClick={() => selectResort(r.id)}
-                  className={`shrink-0 cursor-pointer rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors ${
+                  className={`inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors ${
                     isAct
                       ? r.flagship
                         ? "border-[var(--brick)] bg-[var(--brick)] text-white"
@@ -651,7 +665,8 @@ export function InteractiveWorldMap() {
                       : "border-[var(--ink)]/14 bg-white/88 text-[var(--ink)] backdrop-blur-md"
                   }`}
                 >
-                  {r.pinLabel}
+                  <CountryFlag code={r.flagCode} className="h-[11px] w-[16px]" />
+                  <span>{r.pinLabel}</span>
                 </button>
               );
             })}
@@ -659,8 +674,9 @@ export function InteractiveWorldMap() {
 
           <div className="liquid-glass rounded-[18px] p-3.5 text-left">
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[14.5px] font-semibold text-[var(--ink)]">
-                {activeResort.resort} · {activeResort.country}
+              <p className="flex items-center gap-1.5 text-[14.5px] font-semibold text-[var(--ink)]">
+                <CountryFlag code={activeResort.flagCode} className="h-[12px] w-[17px]" />
+                <span>{activeResort.resort} · {activeResort.country}</span>
               </p>
               <span className="text-[11px] font-medium text-[var(--aegean)]">
                 ✈ {activeResort.flight}
