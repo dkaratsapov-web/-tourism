@@ -123,8 +123,8 @@ export function HeroFlight() {
       // Шаг 2 (0.14 – 0.88): проявляется салон частного джета с закрытой шторкой, шторка плавно поднимается вверх, открывая крыло и небо.
       tl.fromTo(
         q("[data-cabin-wall]"),
-        { scale: 0.96, opacity: 0.72 },
-        { scale: 1, opacity: 1, duration: 0.22, ease: "power2.out" },
+        { scale: 0.96, autoAlpha: 0.72 },
+        { scale: 1, autoAlpha: 1, duration: 0.22, ease: "power2.out" },
         0.14,
       )
         .fromTo(
@@ -152,8 +152,7 @@ export function HeroFlight() {
         { scale: desktop ? 2.85 : 2.55, duration: 0.62, ease: "power2.in" },
         0.94,
       )
-        .to(q("[data-cabin-wall]"), { opacity: 0, duration: 0.3, ease: "power2.inOut" }, 1.24)
-        .set(q("[data-cabin-wall]"), { autoAlpha: 0 }, 1.56);
+        .to(q("[data-cabin-wall]"), { autoAlpha: 0, duration: 0.32, ease: "power2.inOut" }, 1.24);
 
       const wisps = q("[data-portal-wisp]");
       PORTAL_WISPS.forEach((w, i) => {
@@ -181,7 +180,7 @@ export function HeroFlight() {
       // Пауза на чтение оцентрованного заголовка (1.58 – 1.90), затем уход в полёт сквозь облака.
       tl.to(q("[data-hero-intro]"), { autoAlpha: 0, y: -28, duration: 0.38, ease: "power2.in" }, 1.9)
         .to(q("[data-wing] [data-photo-in]"), { scale: desktop ? 1.07 : 1.04, duration: 1.35, ease: "power1.inOut" }, 1.88)
-        .to(q("[data-flight-clouds]"), { opacity: 1, duration: 0.3, ease: "sine.inOut" }, 1.92);
+        .fromTo(q("[data-flight-clouds]"), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: "sine.inOut" }, 1.92);
 
       const cloudLayers = q("[data-cloud-layer]");
       CLOUDS.forEach(({ drift, start }, i) => {
@@ -203,7 +202,7 @@ export function HeroFlight() {
 
       // Белый переход сквозь облако → яркий берег моря сверху (скрываем облака под белым)
       tl.to(q("[data-whiteout]"), { opacity: 1, duration: 0.38 }, 3.18)
-        .set(q("[data-flight-clouds]"), { autoAlpha: 0 }, 3.54)
+        .to(q("[data-flight-clouds]"), { autoAlpha: 0, duration: 0.04 }, 3.52)
         .to(q("[data-sea]"), { opacity: 1, duration: 0.05 }, 3.52)
         .fromTo(q("[data-sea] [data-photo-in]"), { scale: 1.15 }, { scale: 1, duration: 1.25, ease: "power2.out" }, 3.54)
         .to(q("[data-whiteout]"), { opacity: 0, duration: 0.45 }, 3.64);
