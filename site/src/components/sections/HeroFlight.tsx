@@ -531,14 +531,13 @@ export function HeroFlight() {
             <div data-logo-mark className="relative z-10 flex flex-col items-center">
               <div className="rise">
                 <Image
-                  src={asset("/media/fashion-tours-logo.webp")}
+                  src={asset("/media/fashion-tours-logo-alpha.webp")}
                   alt="Fashion Tours"
                   width={420}
                   height={286}
                   unoptimized
                   priority
                   className="h-auto w-[min(80vw,440px)] md:w-[min(46vw,560px)]"
-                  style={{ filter: "url(#fashion-tours-paper-cutout)" }}
                 />
               </div>
             </div>

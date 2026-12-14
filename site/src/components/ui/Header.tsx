@@ -126,13 +126,13 @@ export function Header() {
           aria-label="Fashion Tours — в начало"
         >
           <Image
-            src={asset("/media/fashion-tours-logo.webp")}
+            src={asset("/media/fashion-tours-logo-alpha.webp")}
             alt="Fashion Tours"
             width={420}
             height={286}
             unoptimized
             loading="eager"
-            className="h-8 w-auto mix-blend-multiply md:h-9"
+            className="h-8 w-auto md:h-9"
           />
         </a>
 
