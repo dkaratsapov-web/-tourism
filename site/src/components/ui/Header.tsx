@@ -2,10 +2,32 @@
 
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import Image from "next/image";
-import { NAV, LEAD_ID, asset, openLeadDialog } from "@/lib/site";
+import { MAX_URL, NAV, LEAD_ID, TELEGRAM_URL, asset, openLeadDialog } from "@/lib/site";
 import { scroller, scrollToId } from "@/lib/scroll";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { CtaButton } from "./CtaButton";
+
+/** Официальный знак Telegram (бумажный самолётик) в монохромном стиле сайта. */
+function TelegramLogo({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d="M21.44 4.21a1.1 1.1 0 0 0-1.15-.16L2.77 11.15a.92.92 0 0 0 .06 1.72l4.41 1.41 1.71 5.27a.9.9 0 0 0 1.49.36l2.49-2.46 4.53 3.34a1.1 1.1 0 0 0 1.72-.66l2.63-14.79a1.1 1.1 0 0 0-.37-1.13ZM9.46 14.37l8.21-6.51a.2.2 0 0 1 .26.3l-6.77 7.4-.37 2.86-1.33-4.05Z" />
+    </svg>
+  );
+}
+
+/** Официальный знак мессенджера MAX (речевое кольцо с хвостиком слева-снизу) в монохромном стиле сайта. */
+function MaxLogo({ className = "size-4" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12.2 2.5C6.84 2.5 2.5 6.72 2.5 11.95c0 2.02.64 3.89 1.74 5.43-.3 1.44-.97 2.74-1.56 3.58-.23.33.04.78.44.71 1.84-.3 3.67-.92 5.02-1.56 1.25.49 2.62.76 4.06.76 5.36 0 9.7-4.22 9.7-9.45S17.56 2.5 12.2 2.5Zm0 4.35a4.95 4.95 0 1 0 0 9.9 4.95 4.95 0 0 0 0-9.9Z"
+      />
+    </svg>
+  );
+}
 
 /**
  * Чистая светлая шапка-капсула.
@@ -157,7 +179,31 @@ export function Header() {
           ))}
         </nav>
 
-        <div className="relative z-10 hidden justify-self-end md:block">
+        <div className="relative z-10 hidden justify-self-end md:flex md:items-center md:gap-2">
+          <div className="flex items-center gap-1.5">
+            <a
+              href={TELEGRAM_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label="Написать в Telegram"
+              title="Написать в Telegram"
+              className="group inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)]/12 bg-white/75 px-3 text-[13px] font-medium text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-6px_rgba(15,30,54,0.22)] backdrop-blur-md transition-all duration-300 ease-[var(--ease-expo)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white xl:px-3.5"
+            >
+              <TelegramLogo className="size-[15px] shrink-0 text-[var(--aegean)] transition-colors group-hover:text-white" />
+              <span className="hidden xl:inline">Telegram</span>
+            </a>
+            <a
+              href={MAX_URL}
+              target="_blank"
+              rel="noopener"
+              aria-label="Написать в MAX"
+              title="Написать в MAX"
+              className="group inline-flex h-10 items-center justify-center gap-1.5 rounded-full border border-[var(--ink)]/12 bg-white/75 px-3 text-[13px] font-medium text-[var(--ink)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_4px_12px_-6px_rgba(15,30,54,0.22)] backdrop-blur-md transition-all duration-300 ease-[var(--ease-expo)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-white xl:px-3.5"
+            >
+              <MaxLogo className="size-[15px] shrink-0 text-[var(--ink)] transition-colors group-hover:text-white" />
+              <span className="hidden xl:inline">MAX</span>
+            </a>
+          </div>
           <CtaButton size="sm" magnetic={false} onOpenDialog={() => openLeadDialog()} />
         </div>
 
@@ -195,7 +241,27 @@ export function Header() {
             </li>
           ))}
         </ul>
-        <div className="mt-5">
+        <div className="mt-5 grid grid-cols-2 gap-2.5">
+          <a
+            href={TELEGRAM_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--ink)]/14 bg-white/85 px-4 text-[14px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
+          >
+            <TelegramLogo className="size-4 text-[var(--aegean)]" />
+            <span>Telegram</span>
+          </a>
+          <a
+            href={MAX_URL}
+            target="_blank"
+            rel="noopener"
+            className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-[var(--ink)]/14 bg-white/85 px-4 text-[14px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--ink)] hover:text-white"
+          >
+            <MaxLogo className="size-4 text-[var(--ink)]" />
+            <span>MAX</span>
+          </a>
+        </div>
+        <div className="mt-3">
           <CtaButton
             className="w-full"
             magnetic={false}
