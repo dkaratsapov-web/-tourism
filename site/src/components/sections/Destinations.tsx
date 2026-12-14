@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CustomRouteInlineForm } from "@/components/sections/Lead";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Photo, Picture } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
@@ -288,20 +289,8 @@ export function Destinations() {
           </div>
         </div>
 
-        {/* Нижняя строка под списком без серой коробки */}
-        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--ink)]/10 pt-6">
-          <p className="max-w-[48rem] text-[15px] leading-[1.6] text-[var(--ink-soft)]">
-            <strong className="font-medium text-[var(--ink)]">Нужна другая страна или сложный маршрут?</strong> Собираем поездки на Кубу, в Мексику, на Гавайи и в Европу, стыкуем несколько городов, отелей и перелётов под ваш бюджет.
-          </p>
-          <button
-            type="button"
-            onClick={() => openLeadDialog()}
-            className="link-draw inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-2 text-[15px] font-medium text-[var(--ink)]"
-          >
-            Обсудить запрос
-            <span aria-hidden>→</span>
-          </button>
-        </div>
+        {/* Открытая расширенная форма подбора для другой страны или сложного маршрута */}
+        <CustomRouteInlineForm />
       </div>
     </section>
   );
