@@ -3,7 +3,89 @@
 import { useState } from "react";
 import { Photo, Picture } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
-import { DESTINATIONS, openLeadDialog } from "@/lib/site";
+import { DESTINATIONS, openLeadDialog, type TripDestination } from "@/lib/site";
+
+/** Чёткие векторные флаги стран (работают одинаково на Windows, macOS и телефонах без багов эмодзи). */
+function CountryFlag({ code, className = "h-[15px] w-[22px]" }: { code: TripDestination["code"]; className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 16"
+      aria-hidden="true"
+      className={`inline-block shrink-0 rounded-[3px] ring-1 ring-black/10 shadow-[0_1px_2px_rgba(15,30,54,0.08)] ${className}`}
+    >
+      {code === "TR" && (
+        <>
+          <rect width="24" height="16" fill="#E30A17" />
+          <circle cx="9.6" cy="8" r="4" fill="#FFFFFF" />
+          <circle cx="10.7" cy="8" r="3.2" fill="#E30A17" />
+          <polygon points="14.2,8 16.5,7.2 15.1,9.2 15.1,6.8 16.5,8.8" fill="#FFFFFF" />
+        </>
+      )}
+      {code === "AE" && (
+        <>
+          <rect width="24" height="5.33" y="0" fill="#00732F" />
+          <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+          <rect width="24" height="5.33" y="10.67" fill="#111111" />
+          <rect width="6.2" height="16" fill="#FF0000" />
+        </>
+      )}
+      {code === "EG" && (
+        <>
+          <rect width="24" height="5.33" y="0" fill="#CE1126" />
+          <rect width="24" height="5.34" y="5.33" fill="#FFFFFF" />
+          <rect width="24" height="5.33" y="10.67" fill="#111111" />
+          <path d="M10.8 6.4h2.4l-.4 3.2h-1.6z" fill="#C09300" />
+        </>
+      )}
+      {code === "MV" && (
+        <>
+          <rect width="24" height="16" fill="#D21034" />
+          <rect x="4" y="3.2" width="16" height="9.6" fill="#007E3A" />
+          <circle cx="12.6" cy="8" r="2.9" fill="#FFFFFF" />
+          <circle cx="13.6" cy="8" r="2.5" fill="#007E3A" />
+        </>
+      )}
+      {code === "TH" && (
+        <>
+          <rect width="24" height="16" fill="#A51931" />
+          <rect width="24" height="10.6" y="2.7" fill="#FFFFFF" />
+          <rect width="24" height="5.4" y="5.3" fill="#2D2A4A" />
+        </>
+      )}
+      {code === "VN" && (
+        <>
+          <rect width="24" height="16" fill="#DA251D" />
+          <polygon
+            points="12,3.6 13.1,6.9 16.6,6.9 13.8,9 14.8,12.3 12,10.2 9.2,12.3 10.2,9 7.4,6.9 10.9,6.9"
+            fill="#FFCD00"
+          />
+        </>
+      )}
+      {code === "TN" && (
+        <>
+          <rect width="24" height="16" fill="#E70013" />
+          <circle cx="12" cy="8" r="4.2" fill="#FFFFFF" />
+          <circle cx="12.3" cy="8" r="2.9" fill="#E70013" />
+          <circle cx="13.2" cy="8" r="2.3" fill="#FFFFFF" />
+          <circle cx="13.4" cy="8" r="1.05" fill="#E70013" />
+        </>
+      )}
+      {code === "CN" && (
+        <>
+          <rect width="24" height="16" fill="#DE2910" />
+          <polygon
+            points="5,3.2 5.6,5 7.5,5 6,6.1 6.6,7.9 5,6.8 3.4,7.9 4,6.1 2.5,5 4.4,5"
+            fill="#FFDE00"
+          />
+          <circle cx="9.2" cy="3.1" r="0.65" fill="#FFDE00" />
+          <circle cx="10.4" cy="4.4" r="0.65" fill="#FFDE00" />
+          <circle cx="10.4" cy="6.2" r="0.65" fill="#FFDE00" />
+          <circle cx="9.2" cy="7.5" r="0.65" fill="#FFDE00" />
+        </>
+      )}
+    </svg>
+  );
+}
 
 /**
  * Секция 8 направлений:
@@ -57,8 +139,9 @@ export function Destinations() {
           </div>
 
           <div data-reveal="fade" className="lg:col-span-4 lg:pl-4">
-            <h3 className="text-[clamp(1.9rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
-              {turkey.city}
+            <h3 className="flex items-center gap-3 text-[clamp(1.9rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
+              <span>{turkey.city}</span>
+              <CountryFlag code={turkey.code} className="h-[18px] w-[27px]" />
             </h3>
             <p className="mt-2 text-[14px] font-medium text-[var(--aegean)]">
               {turkey.season} · ✈ {turkey.flight} · {turkey.nights}
@@ -91,9 +174,9 @@ export function Destinations() {
           </div>
         </div>
 
-        {/* Зона Б: интерактивный индекс 7 направлений мира (одинаковая высота левой и правой колонок на ПК) */}
-        <div className="mt-16 grid items-stretch gap-8 lg:mt-20 lg:grid-cols-12 lg:gap-10">
-          <ul className="lg:col-span-7 lg:flex lg:flex-col">
+        {/* Зона Б: интерактивный индекс 7 направлений мира (фиксированная высота на ПК — 0 скачков при наведении) */}
+        <div className="mt-16 grid items-stretch gap-8 lg:mt-20 lg:h-[672px] lg:grid-cols-12 lg:gap-10">
+          <ul className="lg:col-span-7 lg:flex lg:h-full lg:flex-col">
             {others.map((d, i) => {
               const isDesktopActive = safeIdx === i;
               const isMobileOpen = activeIdx === i;
@@ -117,11 +200,12 @@ export function Destinations() {
                       </span>
                       <span className="min-w-0">
                         <span
-                          className={`block truncate text-[20px] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] sm:text-[23px] lg:text-[25px] ${
+                          className={`flex items-center gap-2.5 text-[20px] font-medium leading-tight tracking-[-0.02em] text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] sm:text-[23px] lg:text-[25px] ${
                             isDesktopActive ? "lg:translate-x-2" : "group-hover:translate-x-2"
                           }`}
                         >
-                          {d.city}
+                          <span className="truncate">{d.city}</span>
+                          <CountryFlag code={d.code} />
                         </span>
                         <span
                           className={`mt-1 hidden truncate text-[12.5px] text-[var(--ink-soft)] transition-transform duration-300 ease-[var(--ease-expo)] lg:block ${
@@ -200,11 +284,11 @@ export function Destinations() {
             })}
           </ul>
 
-          {/* Карточка справа на ПК: одинаковая высота с левым списком, чистое фото сверху + белый блок снизу */}
-          <div className="hidden lg:col-span-5 lg:flex lg:flex-col">
+          {/* Карточка справа на ПК: жёсткая высота h-full = 672px, 0 скачков при переключении стран */}
+          <div className="hidden lg:col-span-5 lg:flex lg:h-full lg:flex-col">
             <div className="flex h-full flex-col overflow-hidden rounded-[26px] border border-[var(--ink)]/10 bg-white shadow-[0_24px_56px_-26px_rgba(15,30,54,0.2)]">
-              {/* Верхняя зона: 100% чистое фото курорта без текста поверх */}
-              <div className="relative aspect-[16/8.8] w-full shrink-0 overflow-hidden bg-[var(--surface)]">
+              {/* Верхняя зона: 100% чистое фото курорта фиксированной высоты */}
+              <div className="relative h-[248px] w-full shrink-0 overflow-hidden bg-[var(--surface)]">
                 {others.map((d, i) => {
                   const isActive = safeIdx === i;
                   return (
@@ -247,8 +331,9 @@ export function Destinations() {
                     </span>
                   </div>
 
-                  <h3 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
-                    {activeDest.city}
+                  <h3 className="mt-2 flex items-center gap-2.5 text-[22px] font-semibold leading-tight tracking-[-0.02em] text-[var(--ink)]">
+                    <span>{activeDest.city}</span>
+                    <CountryFlag code={activeDest.code} />
                   </h3>
                   <p className="mt-1 text-[12.5px] font-medium text-[var(--ink-soft)]">{activeDest.resorts}</p>
 
