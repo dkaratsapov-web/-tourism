@@ -81,6 +81,14 @@ export const MEDIA = {
     1120,
     630
   ],
+  "founder-preview-640": [
+    640,
+    853
+  ],
+  "founder-preview-960": [
+    864,
+    1152
+  ],
   "story-coast-1120": [
     1120,
     630

@@ -34,6 +34,7 @@ PLAN = {
     "dest-vietnam": ([640, 1120], 82),
     "dest-tunisia": ([640, 1120], 82),
     "dest-china": ([640, 1120], 82),
+    "founder-preview": ([640, 960], 84),
     "story-coast": ([1120, 1672], 87),
     "story-terrace": ([1120, 1672], 88),
     "story-window": ([1280, 1920], 74),
