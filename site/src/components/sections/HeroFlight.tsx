@@ -446,13 +446,79 @@ export function HeroFlight() {
             </svg>
           </div>
 
-          {/* Стартовый сплошной белый экран с кольцами-компасом (на 100% перекрывает иллюминатор до скролла) */}
-          <div data-logo-veil aria-hidden className="pointer-events-none absolute inset-0 z-[22] overflow-hidden bg-white">
-            <div className="animate-ambient-drift absolute left-1/2 top-1/2 h-[64vw] w-[64vw] max-h-[700px] max-w-[700px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.22)_0%,rgba(169,205,235,0.05)_50%,transparent_72%)]" />
+          {/* Стартовый сплошной белый экран с лёгким премиальным гильоше-узором и кольцами компаса (на 100% перекрывает иллюминатор до скролла) */}
+          <div data-logo-veil aria-hidden className="pointer-events-none absolute inset-0 z-[22] overflow-hidden bg-[#fcfdff]">
+            {/* Мягкое небесное свечение по краям и в центре */}
+            <div className="animate-ambient-drift absolute left-1/2 top-1/2 h-[68vw] w-[68vw] max-h-[760px] max-w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(169,205,235,0.22)_0%,rgba(169,205,235,0.06)_52%,transparent_74%)]" />
+
+            {/* Деликатный полноэкранный геометрический гильоше-узор + линии меридианов */}
+            <svg
+              viewBox="0 0 1600 900"
+              preserveAspectRatio="xMidYMid slice"
+              className="absolute inset-0 h-full w-full"
+              fill="none"
+            >
+              <defs>
+                {/* Премиальная ромбическая сетка-гильоше с микро-звёздочками на стыках */}
+                <pattern id="ft-hero-guilloche" width="64" height="64" patternUnits="userSpaceOnUse">
+                  <path
+                    d="M 32 0 L 64 32 L 32 64 L 0 32 Z"
+                    stroke="rgba(15, 30, 54, 0.048)"
+                    strokeWidth="0.85"
+                  />
+                  <path
+                    d="M 32 10 L 54 32 L 32 54 L 10 32 Z"
+                    stroke="rgba(29, 111, 150, 0.036)"
+                    strokeWidth="0.7"
+                  />
+                  <circle cx="32" cy="32" r="1.15" fill="rgba(29, 111, 150, 0.14)" />
+                  <circle cx="0" cy="0" r="1" fill="rgba(15, 30, 54, 0.09)" />
+                  <circle cx="64" cy="0" r="1" fill="rgba(15, 30, 54, 0.09)" />
+                  <circle cx="0" cy="64" r="1" fill="rgba(15, 30, 54, 0.09)" />
+                  <circle cx="64" cy="64" r="1" fill="rgba(15, 30, 54, 0.09)" />
+                </pattern>
+                <radialGradient id="ft-hero-center-mist" cx="50%" cy="48%" r="44%">
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="0.96" />
+                  <stop offset="56%" stopColor="#ffffff" stopOpacity="0.76" />
+                  <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+                </radialGradient>
+              </defs>
+
+              <rect width="1600" height="900" fill="url(#ft-hero-guilloche)" />
+
+              {/* Тонкие дуги глобуса и воздушных маршрутов по периферии */}
+              <g stroke="rgba(29, 111, 150, 0.1)" strokeWidth="1">
+                <ellipse cx="800" cy="450" rx="680" ry="300" />
+                <ellipse cx="800" cy="450" rx="520" ry="440" strokeDasharray="3 10" />
+                <path d="M -80 650 Q 420 260 800 450 T 1680 230" strokeDasharray="4 10" stroke="rgba(29, 111, 150, 0.14)" />
+                <path d="M -60 220 Q 480 640 860 430 T 1660 660" strokeDasharray="2 11" stroke="rgba(15, 30, 54, 0.08)" />
+              </g>
+
+              {/* Чистый белый ореол в центре — чтобы логотип читался с идеальным контрастом */}
+              <rect width="1600" height="900" fill="url(#ft-hero-center-mist)" />
+            </svg>
+
+            {/* Тонкая редакционная паспарту-рамка с уголками */}
+            <div className="pointer-events-none absolute inset-4 rounded-[20px] border border-[var(--ink)]/[0.06] md:inset-7 md:rounded-[26px]">
+              <span className="absolute -left-px -top-px h-5 w-5 rounded-tl-[20px] border-l-[1.5px] border-t-[1.5px] border-[var(--aegean)]/35 md:rounded-tl-[26px]" />
+              <span className="absolute -right-px -top-px h-5 w-5 rounded-tr-[20px] border-r-[1.5px] border-t-[1.5px] border-[var(--aegean)]/35 md:rounded-tr-[26px]" />
+              <span className="absolute -bottom-px -left-px h-5 w-5 rounded-bl-[20px] border-b-[1.5px] border-l-[1.5px] border-[var(--aegean)]/35 md:rounded-bl-[26px]" />
+              <span className="absolute -bottom-px -right-px h-5 w-5 rounded-br-[20px] border-b-[1.5px] border-r-[1.5px] border-[var(--aegean)]/35 md:rounded-br-[26px]" />
+            </div>
+
+            {/* Вращающиеся концентрические кольца-компас вокруг логотипа */}
             <div data-compass-rings className="pointer-events-none absolute inset-0">
-              <svg viewBox="0 0 800 800" className="absolute left-1/2 top-1/2 h-[min(86vw,680px)] w-[min(86vw,680px)] -translate-x-1/2 -translate-y-1/2" fill="none">
-                <circle cx="400" cy="400" r="290" stroke="rgba(29, 111, 150, 0.14)" strokeWidth="1" strokeDasharray="3 12" className="animate-orbit-slow origin-[400px_400px]" />
-                <circle cx="400" cy="400" r="360" stroke="rgba(15, 30, 54, 0.08)" strokeWidth="1" strokeDasharray="1 14" className="animate-orbit-reverse origin-[400px_400px]" />
+              <svg viewBox="0 0 800 800" className="absolute left-1/2 top-1/2 h-[min(92vw,740px)] w-[min(92vw,740px)] -translate-x-1/2 -translate-y-1/2" fill="none">
+                <circle cx="400" cy="400" r="268" stroke="rgba(15, 30, 54, 0.075)" strokeWidth="1" />
+                <circle cx="400" cy="400" r="306" stroke="rgba(29, 111, 150, 0.2)" strokeWidth="1.15" strokeDasharray="3 11" className="animate-orbit-slow origin-[400px_400px]" />
+                <circle cx="400" cy="400" r="368" stroke="rgba(15, 30, 54, 0.11)" strokeWidth="1" strokeDasharray="1.5 13" className="animate-orbit-reverse origin-[400px_400px]" />
+                {/* Деликатные компасные риски по 4 сторонам света */}
+                <g stroke="rgba(29, 111, 150, 0.28)" strokeWidth="1.15" strokeLinecap="round">
+                  <line x1="400" y1="22" x2="400" y2="38" />
+                  <line x1="400" y1="762" x2="400" y2="778" />
+                  <line x1="22" y1="400" x2="38" y2="400" />
+                  <line x1="762" y1="400" x2="778" y2="400" />
+                </g>
               </svg>
             </div>
           </div>
@@ -482,12 +548,36 @@ export function HeroFlight() {
                 <p className="text-[14px] font-medium tracking-[0.14em] text-[var(--ink-soft)] uppercase md:text-[15px]">
                   Премиальное турагентство · 15 лет опыта
                 </p>
-                <div className="mt-8 flex flex-col items-center gap-3 md:mt-10" aria-hidden="true">
-                  <span className="text-[11px] font-medium tracking-[0.2em] text-[var(--ink-soft)]/75 uppercase">
-                    Листайте вниз
-                  </span>
-                  <span className="relative h-10 w-px overflow-hidden bg-[var(--ink)]/14">
-                    <span className="animate-scroll-line absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-transparent via-[var(--aegean)] to-[var(--ink)]" />
+                <div className="mt-7 flex flex-col items-center gap-2.5 md:mt-9">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      window.scrollBy({ top: Math.round(window.innerHeight * 0.92), behavior: "smooth" })
+                    }
+                    className="group pointer-events-auto inline-flex cursor-pointer items-center gap-3 rounded-full border border-[var(--ink)]/18 bg-white/95 py-2 pl-5 pr-2.5 shadow-[0_12px_28px_-14px_rgba(15,30,54,0.28)] transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-0.5 hover:border-[var(--aegean)]/55 hover:shadow-[0_16px_32px_-14px_rgba(29,111,150,0.34)]"
+                  >
+                    <span className="text-[12px] font-semibold tracking-[0.16em] text-[var(--ink)] uppercase">
+                      Листайте вниз
+                    </span>
+                    <span
+                      aria-hidden
+                      className="grid size-7 place-items-center rounded-full bg-[var(--ink)] text-white transition-colors duration-300 group-hover:bg-[var(--aegean)]"
+                    >
+                      <svg
+                        viewBox="0 0 16 16"
+                        className="animate-scroll-chevron size-3.5"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="1.8"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <path d="M8 3.25v9.5M4.25 9.25 8 13l3.75-3.75" />
+                      </svg>
+                    </span>
+                  </button>
+                  <span aria-hidden className="relative h-7 w-px overflow-hidden bg-[var(--ink)]/16">
+                    <span className="animate-scroll-line absolute inset-x-0 top-0 h-4 bg-gradient-to-b from-transparent via-[var(--aegean)] to-[var(--ink)]" />
                   </span>
                 </div>
               </div>
