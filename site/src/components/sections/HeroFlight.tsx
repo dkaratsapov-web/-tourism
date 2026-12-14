@@ -24,11 +24,6 @@ const CLOUDS = [
   { x: 32, y: 58, size: 50, sprite: 1, drift: -42, start: 2.54 },
 ];
 
-function roundedRectPath(hw: number, hh: number, r: number) {
-  const cr = Math.min(r, hw, hh);
-  return `M ${(-hw + cr).toFixed(1)} ${(-hh).toFixed(1)} H ${(hw - cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${hw.toFixed(1)} ${(-hh + cr).toFixed(1)} V ${(hh - cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(hw - cr).toFixed(1)} ${hh.toFixed(1)} H ${(-hw + cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(-hw).toFixed(1)} ${(hh - cr).toFixed(1)} V ${(-hh + cr).toFixed(1)} A ${cr.toFixed(1)} ${cr.toFixed(1)} 0 0 1 ${(-hw + cr).toFixed(1)} ${(-hh).toFixed(1)} Z`;
-}
-
 /** Статичный первый экран для prefers-reduced-motion: оцентрованный контент, без скролл-пина. */
 function StaticHero() {
   return (
@@ -96,45 +91,6 @@ export function HeroFlight() {
 
     const build = (desktop: boolean) => {
       const q = gsap.utils.selector(el);
-      const wallPath = el.querySelector<SVGPathElement>("[data-wall-path]") ?? undefined;
-      const outerRim = el.querySelector<SVGRectElement>("[data-rim-outer]") ?? undefined;
-      const midRim = el.querySelector<SVGRectElement>("[data-rim-mid]") ?? undefined;
-      const innerRim = el.querySelector<SVGRectElement>("[data-rim-inner]") ?? undefined;
-
-      // Базовые полуразмеры вертикального иллюминатора (пропорция ~1 : 1.46)
-      const baseHw = desktop ? 134 : 108;
-      const baseHh = desktop ? 196 : 158;
-      const baseR = desktop ? 110 : 88;
-      const zoom = { z: 1 };
-
-      const applyWindowGeometry = () => {
-        const z = zoom.z;
-        const hw = baseHw * z;
-        const hh = baseHh * z;
-        const r = baseR * z;
-        if (wallPath) {
-          wallPath.setAttribute(
-            "d",
-            `M -4500 -4500 H 4500 V 4500 H -4500 Z ${roundedRectPath(hw, hh, r)}`,
-          );
-        }
-        const setRect = (node: SVGRectElement | undefined, pad: number, sw: number) => {
-          if (!node) return;
-          const rw = (hw + pad * z) * 2;
-          const rh = (hh + pad * z) * 2;
-          const rr = Math.min(r + pad * z, rw / 2, rh / 2);
-          node.setAttribute("x", (-rw / 2).toFixed(1));
-          node.setAttribute("y", (-rh / 2).toFixed(1));
-          node.setAttribute("width", rw.toFixed(1));
-          node.setAttribute("height", rh.toFixed(1));
-          node.setAttribute("rx", rr.toFixed(1));
-          node.setAttribute("stroke-width", (sw * Math.min(z, 3.5)).toFixed(1));
-        };
-        setRect(outerRim, 14, 22);
-        setRect(midRim, 3, 6);
-        setRect(innerRim, 0, 2);
-      };
-      applyWindowGeometry();
 
       const tl = gsap.timeline({
         defaults: { ease: "none" },
@@ -147,53 +103,57 @@ export function HeroFlight() {
         },
       });
 
-      // Шаг 1 (0.00 – 0.34): логотип, подпись и кольца компаса уходят в расфокус на сплошном белом фоне.
+      // Шаг 1 (0.00 – 0.38): логотип и кольца мягко уходят в расфокус, белый экран растворяется в фотореалистичный салон самолёта.
       tl.to(q("[data-logo-meta]"), { opacity: 0, y: -18, duration: 0.2, ease: "power2.in" }, 0.01)
         .fromTo(
           q("[data-logo-mark]"),
           { scale: 1, filter: "blur(0px)", opacity: 1 },
-          { scale: 1.26, filter: "blur(18px)", opacity: 0, duration: 0.26, ease: "power2.inOut" },
+          { scale: 1.24, filter: "blur(16px)", opacity: 0, duration: 0.26, ease: "power2.inOut" },
           0.02,
         )
         .fromTo(
           q("[data-compass-rings]"),
           { scale: 1, rotate: 0, opacity: 1 },
-          { scale: 1.5, rotate: 18, opacity: 0, duration: 0.28, ease: "power2.inOut" },
+          { scale: 1.45, rotate: 16, opacity: 0, duration: 0.28, ease: "power2.inOut" },
           0.02,
         )
-        .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.16, ease: "power2.inOut" }, 0.22)
+        .to(q("[data-logo-veil]"), { autoAlpha: 0, duration: 0.22, ease: "power2.inOut" }, 0.18)
         .set(q("[data-logo-foreground]"), { autoAlpha: 0 }, 0.36);
 
-      // Шаг 2 (0.22 – 0.70): проявляется рама вертикального иллюминатора, шторка поднимается вверх.
+      // Шаг 2 (0.18 – 0.74): проявляется салон самолёта с закрытой шторкой, затем шторка плавно поднимается вверх, открывая небо.
       tl.fromTo(
-        q("[data-window-rims], [data-window-glass]"),
-        { opacity: 0 },
-        { opacity: 1, duration: 0.18, ease: "power2.out" },
-        0.22,
+        q("[data-cabin-wall]"),
+        { scale: 0.96, opacity: 0.65 },
+        { scale: 1, opacity: 1, duration: 0.24, ease: "power2.out" },
+        0.18,
       )
         .fromTo(
           q("[data-window-shade]"),
-          { yPercent: 0 },
-          { yPercent: -105, duration: 0.4, ease: "power2.inOut" },
-          0.3,
+          { y: 0 },
+          { y: -355, duration: 0.42, ease: "power2.inOut" },
+          0.32,
         )
-        .set(q("[data-window-aperture]"), { autoAlpha: 0 }, 0.71)
+        .fromTo(
+          q("[data-window-glass]"),
+          { opacity: 0 },
+          { opacity: 1, duration: 0.26, ease: "sine.out" },
+          0.42,
+        )
         .fromTo(
           q("[data-wing] [data-photo-in]"),
-          { scale: 1.2 },
+          { scale: 1.18 },
           { scale: 1.0, duration: 1.08, ease: "power2.out" },
-          0.28,
+          0.3,
         );
 
-      // Шаг 3 (0.68 – 1.36): векторное окно иллюминатора физически увеличивается за все углы экрана
-      // без создания гигантских GPU-слоёв, затем SVG-стена скрывается.
+      // Шаг 3 (0.72 – 1.38): плавный наезд камеры в иллюминатор (scale 1 → 3.4) и мягкое растворение салона в открытое небо.
       tl.to(
-        zoom,
-        { z: desktop ? 11.5 : 9.5, duration: 0.68, ease: "power3.in", onUpdate: applyWindowGeometry },
-        0.68,
+        q("[data-cabin-wall]"),
+        { scale: desktop ? 3.45 : 3.05, duration: 0.66, ease: "power2.in" },
+        0.72,
       )
-        .to(q("[data-window-rims]"), { opacity: 0, duration: 0.22 }, 1.14)
-        .set(q("[data-cabin-wall]"), { autoAlpha: 0 }, 1.37);
+        .to(q("[data-cabin-wall]"), { opacity: 0, duration: 0.32, ease: "power2.inOut" }, 1.02)
+        .set(q("[data-cabin-wall]"), { autoAlpha: 0 }, 1.36);
 
       const wisps = q("[data-portal-wisp]");
       PORTAL_WISPS.forEach((w, i) => {
@@ -388,61 +348,61 @@ export function HeroFlight() {
           {/* Белая вспышка облака при смене кадра на море */}
           <div aria-hidden data-whiteout className="pointer-events-none absolute inset-0 z-[18] bg-white opacity-0" />
 
-          {/* Лёгкая векторная стена салона (1× экранный SVG с evenodd-вырезом вертикального иллюминатора — 0 лишнего VRAM и 0 белых полос по краям) */}
+          {/* Фотореалистичный салон самолёта (33 КБ RGBA WebP) + синхронизированная шторка внутри одного SVG 1600×900 */}
           <div
             data-cabin-wall
             aria-hidden
-            className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden"
+            style={{ transformOrigin: "50% 50.6%" }}
+            className="pointer-events-none absolute inset-0 z-20 overflow-hidden"
           >
-            {/* Внутренний проём окна фиксированного размера: поднимающаяся шторка и блик стекла (отключаются перед пролётом) */}
-            <div
-              data-window-aperture
-              className="relative z-10 h-[316px] w-[216px] overflow-hidden rounded-[88px] md:h-[392px] md:w-[268px] md:rounded-[110px]"
+            <svg
+              viewBox="0 0 1600 900"
+              preserveAspectRatio="xMidYMid slice"
+              className="h-full w-full"
             >
-              <div
-                data-window-glass
-                className="pointer-events-none absolute inset-0 rounded-[inherit] bg-[linear-gradient(132deg,rgba(255,255,255,0.32)_0%,rgba(255,255,255,0.05)_34%,transparent_58%)] opacity-0 shadow-[inset_0_10px_22px_rgba(15,30,54,0.24)]"
-              >
-                <span className="absolute bottom-3.5 left-1/2 size-1 -translate-x-1/2 rounded-full bg-white/55" />
-              </div>
-              <div
-                data-window-shade
-                className="absolute inset-0 flex flex-col justify-end bg-[linear-gradient(180deg,#ffffff_0%,#f7f9fc_86%,#eaeff6_100%)] shadow-[0_10px_24px_rgba(15,30,54,0.2)]"
-              >
-                <div className="mb-4 flex flex-col items-center gap-1.5">
-                  <span className="h-px w-16 bg-[var(--ink)]/8" />
-                  <span className="h-1.5 w-11 rounded-full bg-[var(--ink)]/12 shadow-[inset_0_1px_1.5px_rgba(15,30,54,0.24)]" />
-                </div>
-              </div>
-            </div>
-
-            {/* Векторная белая стена + многослойный объёмный откос вертикального иллюминатора */}
-            <svg className="pointer-events-none absolute inset-0 z-20 h-full w-full">
               <defs>
-                <linearGradient id="ft-window-bevel" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stopColor="#e8eef6" />
-                  <stop offset="50%" stopColor="#f6f8fb" />
-                  <stop offset="100%" stopColor="#ffffff" />
+                <clipPath id="ft-cabin-window-clip">
+                  <rect x="664" y="282" width="272" height="348" rx="116" />
+                </clipPath>
+                <linearGradient id="ft-cabin-shade" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stopColor="#f3f1ed" />
+                  <stop offset="82%" stopColor="#e8e5df" />
+                  <stop offset="100%" stopColor="#dcd8d0" />
                 </linearGradient>
-                <linearGradient id="ft-window-inner" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#cfd9e6" />
-                  <stop offset="55%" stopColor="#eef2f7" />
-                  <stop offset="100%" stopColor="#dce4ef" />
+                <linearGradient id="ft-cabin-glass" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="rgba(255,255,255,0.28)" />
+                  <stop offset="38%" stopColor="rgba(255,255,255,0.05)" />
+                  <stop offset="62%" stopColor="rgba(255,255,255,0)" />
                 </linearGradient>
               </defs>
-              <g style={{ transform: "translate(50%, 50%)" }}>
-                <path
-                  data-wall-path
-                  fill="#ffffff"
-                  fillRule="evenodd"
-                  d={`M -4500 -4500 H 4500 V 4500 H -4500 Z ${roundedRectPath(134, 196, 110)}`}
+
+              {/* Шторка и лёгкий блик стекла — жёстко синхронизированы с проёмом иллюминатора на любых экранах */}
+              <g clipPath="url(#ft-cabin-window-clip)">
+                <rect
+                  data-window-glass
+                  x="664"
+                  y="282"
+                  width="272"
+                  height="348"
+                  fill="url(#ft-cabin-glass)"
+                  opacity="0"
                 />
-                <g data-window-rims className="opacity-0">
-                  <rect data-rim-outer fill="none" stroke="url(#ft-window-bevel)" />
-                  <rect data-rim-mid fill="none" stroke="url(#ft-window-inner)" />
-                  <rect data-rim-inner fill="none" stroke="rgba(15, 30, 54, 0.18)" />
+                <g data-window-shade>
+                  <rect x="664" y="282" width="272" height="348" fill="url(#ft-cabin-shade)" />
+                  <line x1="742" y1="588" x2="858" y2="588" stroke="rgba(15,30,54,0.12)" strokeWidth="2" strokeLinecap="round" />
+                  <rect x="762" y="596" width="76" height="10" rx="5" fill="rgba(15,30,54,0.15)" />
                 </g>
               </g>
+
+              {/* Фотореалистичная обшивка салона с прозрачным вырезом окна поверх шторки */}
+              <image
+                href={asset("/media/w/cabin-frame-1440.webp")}
+                x="0"
+                y="0"
+                width="1600"
+                height="900"
+                preserveAspectRatio="none"
+              />
             </svg>
           </div>
 
