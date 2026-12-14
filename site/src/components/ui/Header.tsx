@@ -115,12 +115,25 @@ export function Header() {
         data-scrolled={scrolled ? "true" : "false"}
         aria-hidden={!visible || undefined}
         inert={!visible || undefined}
-        className={`liquid-glass relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1520px] items-center justify-between gap-3 rounded-full pr-1.5 pl-4 transition-all duration-500 ease-[var(--ease-expo)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-6 ${
+        className={`liquid-glass relative mx-auto flex h-[calc(var(--header-h)-var(--header-inset))] max-w-[1520px] items-center justify-between gap-3 rounded-full pr-1.5 pl-1.5 transition-all duration-500 ease-[var(--ease-expo)] md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4 md:pr-2.5 md:pl-2.5 ${
           visible ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-[120%] opacity-0"
         }`}
       >
-        <a href="#main" onClick={open ? onMenuClick : undefined} className="relative z-10 flex h-11 w-fit shrink-0 items-center gap-3 rounded-full whitespace-nowrap" aria-label="Fashion Tours — в начало">
-          <Image src={asset("/media/fashion-tours-logo.webp")} alt="Fashion Tours" width={420} height={286} unoptimized loading="eager" className="h-10 w-auto md:h-12" style={{ filter: "url(#fashion-tours-paper-cutout)" }} />
+        <a
+          href="#main"
+          onClick={open ? onMenuClick : undefined}
+          className="relative z-10 flex h-10 w-fit shrink-0 items-center rounded-full bg-white/92 px-3.5 shadow-[0_4px_14px_-6px_rgba(15,30,54,0.22),inset_0_1px_0_rgba(255,255,255,0.95)] ring-1 ring-white/85 transition-colors hover:bg-white md:h-11 md:px-4"
+          aria-label="Fashion Tours — в начало"
+        >
+          <Image
+            src={asset("/media/fashion-tours-logo.webp")}
+            alt="Fashion Tours"
+            width={420}
+            height={286}
+            unoptimized
+            loading="eager"
+            className="h-8 w-auto mix-blend-multiply md:h-9"
+          />
         </a>
 
         <nav aria-label="Основное меню" className="relative z-10 hidden items-center gap-1 md:flex lg:gap-1.5">
