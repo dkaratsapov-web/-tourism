@@ -16,8 +16,8 @@ export const LEAD_DIALOG_ID = "trip-dialog";
 export const LEAD_DIALOG_EVENT = "ft:open-lead-dialog";
 
 export const NAV = [
-  { id: "napravleniya", label: "Направления" },
   { id: "natalia", label: "О нас" },
+  { id: "napravleniya", label: "Направления" },
   { id: "formaty", label: "Форматы" },
   { id: "kejsy", label: "Кейсы" },
   { id: "otzyvy", label: "Отзывы" },
@@ -35,7 +35,7 @@ export const DESTINATIONS = [
     resorts: "Белек, Бодрум, Кемер, Каппадокия, Стамбул",
     meal: "Ultra All Inclusive или завтраки в бутик-отелях",
     audience: "Семьям с детьми, парам и компаниям",
-    text: "Пологий песок для детей или пирс для взрослых, свежие корпуса после реновации и реальное время дороги из Антальи или Бодрума. Наталья жила в стране 4 года и проводит здесь до 120 дней в году.",
+    text: "Пологий песок для детей или пирс для взрослых, свежие корпуса после реновации и реальное время дороги из Антальи или Бодрума. Наталия прожила в Турции три года.",
     highlights: [
       "Прямой перелёт, индивидуальный или групповой трансфер и медстраховка",
       "Отбираем отели с сильным питанием, детскими клубами и свежим номерным фондом",
@@ -188,8 +188,18 @@ export const DESTINATIONS = [
 
 export type TripDestination = (typeof DESTINATIONS)[number];
 
-export function openLeadDialog(destination?: TripDestination) {
-  window.dispatchEvent(new CustomEvent(LEAD_DIALOG_EVENT, { detail: destination }));
+export interface LeadDialogPayload {
+  destination?: TripDestination;
+  format?: string;
+}
+
+export function openLeadDialog(input?: TripDestination | LeadDialogPayload) {
+  const detail: LeadDialogPayload | undefined = input
+    ? "code" in input
+      ? { destination: input }
+      : input
+    : undefined;
+  window.dispatchEvent(new CustomEvent<LeadDialogPayload | undefined>(LEAD_DIALOG_EVENT, { detail }));
 }
 
 export const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;

@@ -48,7 +48,7 @@ const RESORTS: readonly ResortPoint[] = [
     season: "Май — ноябрь",
     price: "от 180 000 ₽ на двоих",
     summary:
-      "Белек — пологий песок и сильные детские клубы; Бодрум — хвойные бухты Эгейского моря без влажной жары. Личная экспертиза Натальи.",
+      "Белек — пологий песок и сильные детские клубы; Бодрум — хвойные бухты Эгейского моря без влажной жары. Личная экспертиза Наталии.",
     destCode: "TR",
     flagship: true,
     labelSide: "right",
@@ -582,7 +582,7 @@ export function InteractiveWorldMap() {
                       : "bg-[var(--aegean)]/14 text-[var(--aegean)]"
                   }`}
                 >
-                  {activeResort.flagship ? "Флагман · 120 дней в году" : activeResort.iata}
+                  {activeResort.flagship ? "Флагман" : activeResort.iata}
                 </span>
                 <span className="text-[11.5px] font-medium tabular-nums text-[var(--ink-soft)]">
                   {activeResort.coordsLabel}

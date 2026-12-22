@@ -10,7 +10,7 @@ import {
   TELEGRAM_URL,
   asset,
   telegramLink,
-  type TripDestination,
+  type LeadDialogPayload,
 } from "@/lib/site";
 import { CONTACT_LABELS, maskPhone, phoneDigits, type ContactMethod } from "@/lib/contact";
 import { Lines } from "@/components/ui/Type";
@@ -81,6 +81,7 @@ function buildMessage(v: {
   when: string;
   nights: string;
   budget: string;
+  format?: string;
   dest: string[];
   priorities: string[];
   comment: string;
@@ -90,6 +91,7 @@ function buildMessage(v: {
     `Имя: ${v.name}`,
     `Телефон: ${v.phone} (удобнее: ${CONTACT_LABELS[v.replyChannel]})`,
     `Количество человек: ${v.guests}`,
+    v.format && `Формат поездки: ${v.format}`,
     v.when && `Когда: ${v.when}`,
     v.nights && `Длительность: ${v.nights}`,
     v.budget && `Ориентир бюджета: ${v.budget}`,
@@ -119,7 +121,7 @@ function NataliaQuoteCard({ dark = false }: { dark?: boolean }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={asset("/media/w/founder-preview-640.webp")}
-            alt="Наталья, основатель Fashion Tours"
+            alt="Наталия, основательница Fashion Tours"
             width={96}
             height={96}
             loading="lazy"
@@ -128,10 +130,10 @@ function NataliaQuoteCard({ dark = false }: { dark?: boolean }) {
         </div>
         <div className="min-w-0">
           <figcaption className={`text-[14px] font-semibold ${dark ? "text-white" : "text-[var(--ink)]"}`}>
-            Наталья · основатель Fashion Tours
+            Наталия · основательница Fashion Tours
           </figcaption>
           <p className={`text-[12px] ${dark ? "text-[#e6c18a]" : "text-[var(--aegean)]"}`}>
-            ~15 лет в туризме · личный контроль подбора
+            15 лет в туризме · личный контроль подбора
           </p>
         </div>
       </div>
@@ -302,7 +304,7 @@ function PrioritiesDropdown({
  * имя, телефон, выбор мессенджера, количество человек (взрослые/дети), даты, длительность,
  * ориентировочный бюджет, направления и мультивыбор «Что важно в поездке».
  */
-export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
+export function Lead({ popup }: { popup?: LeadDialogPayload }) {
   const uid = useId();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -319,6 +321,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const selectedFormat = popup?.format;
 
   const toggleDest = (c: string) => setDest((d) => (d.includes(c) ? d.filter((x) => x !== c) : [...d, c]));
   const togglePriority = (item: string) =>
@@ -357,6 +360,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
       when: when.trim(),
       nights: nights.trim(),
       budget: budget.trim(),
+      format: selectedFormat,
       dest,
       priorities,
       comment: comment.trim(),
@@ -524,7 +528,7 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
       <div className={popup ? "grid gap-3.5 sm:grid-cols-2" : "grid gap-5 sm:grid-cols-2"}>
         <div>
           <span className="block text-[13.5px] font-medium text-[var(--ink)]">Количество человек</span>
-          <div className={`grid grid-cols-2 gap-2 ${popup ? "mt-1" : "mt-1.5"}`}>
+          <div className={`grid grid-cols-1 gap-2 min-[440px]:grid-cols-2 ${popup ? "mt-1" : "mt-1.5"}`}>
             <div className={`flex items-center justify-between rounded-[13px] border border-[var(--ink)]/10 bg-[#f7f8fb] ${popup ? "px-3 py-1.5" : "px-3.5 py-2.5"}`}>
               <span className="text-[13px] text-[var(--ink-soft)]">Взрослых</span>
               <div className="flex items-center gap-2">
@@ -814,7 +818,11 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
           <div className="relative z-10">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1 text-[10.5px] font-semibold tracking-[0.09em] text-[#e6c18a] uppercase">
               <span className="size-1.5 rounded-full bg-[#e6c18a]" />
-              {popup.destination ? popup.destination.city : "Личный подбор Fashion Tours"}
+              {popup.destination
+                ? popup.destination.city
+                : selectedFormat
+                  ? selectedFormat
+                  : "Личный подбор Fashion Tours"}
             </span>
 
             <h2 id={headingId} className="display mt-3 text-[clamp(1.55rem,2.5vw,2.1rem)] leading-[1.08] text-white">
@@ -843,15 +851,20 @@ export function Lead({ popup }: { popup?: { destination?: TripDestination } }) {
               )}
 
               <div className="flex flex-wrap gap-1.5">
+                {selectedFormat && (
+                  <span className="rounded-full border border-[#e6c18a]/40 bg-[#e6c18a]/15 px-2.5 py-0.5 text-[11.5px] font-medium text-[#f4d7a7]">
+                    Формат: {selectedFormat}
+                  </span>
+                )}
                 {dest.length > 0 ? (
                   dest.map((item) => (
                     <span key={item} className="rounded-full bg-white/14 px-2.5 py-0.5 text-[11.5px] font-medium text-white">
                       {item}
                     </span>
                   ))
-                ) : (
+                ) : !selectedFormat ? (
                   <span className="text-[12px] text-white/55">Выберите страну справа</span>
-                )}
+                ) : null}
               </div>
 
               {(when.trim() || nights.trim() || budget.trim()) && (
@@ -1007,10 +1020,10 @@ export function CustomRouteInlineForm() {
   };
 
   return (
-    <div className="mt-14 rounded-[28px] border border-[var(--ink)]/10 bg-[var(--surface)] p-6 shadow-[0_24px_60px_-34px_rgba(15,30,54,0.16)] sm:p-8 lg:mt-16 lg:p-10">
-      <div className="grid items-start gap-8 lg:grid-cols-12 lg:gap-10">
+    <div className="mt-14 w-full max-w-full overflow-x-clip rounded-[24px] border border-[var(--ink)]/10 bg-[var(--surface)] p-4 shadow-[0_24px_60px_-34px_rgba(15,30,54,0.16)] sm:rounded-[28px] sm:p-8 lg:mt-16 lg:p-10">
+      <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-10">
         {/* Левая колонка: заголовок, пояснение и живая мини-сводка */}
-        <div className="lg:col-span-4">
+        <div className="min-w-0 lg:col-span-4">
           <p className="label text-[var(--aegean)]">Индивидуальный расчёт</p>
           <h3 className="display mt-2.5 text-[clamp(1.65rem,2.6vw,2.3rem)] leading-[1.1] text-[var(--ink)]">
             Нужна другая страна или сложный маршрут?
@@ -1040,15 +1053,15 @@ export function CustomRouteInlineForm() {
         </div>
 
         {/* Правая колонка: открытая расширенная форма */}
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           {sent ? (
-            <div role="status" className="rounded-[22px] bg-white p-6 shadow-sm sm:p-8">
+            <div role="status" className="rounded-[22px] bg-white p-5 shadow-sm sm:p-8">
               <p className="label text-[var(--aegean)]">Заявка готова</p>
               <h4 className="mt-2 text-[22px] font-semibold text-[var(--ink)]">
                 Открыли Telegram с вашим запросом
               </h4>
               <p className="mt-2 text-[14.5px] leading-[1.6] text-[var(--ink-soft)]">
-                Если окно не открылось автоматически — нажмите кнопку ниже, чтобы отправить заявку Наталье.
+                Если окно не открылось автоматически — нажмите кнопку ниже, чтобы отправить заявку Наталии.
               </p>
               <div className="mt-5 flex flex-wrap gap-3">
                 <a
@@ -1073,11 +1086,11 @@ export function CustomRouteInlineForm() {
               noValidate
               onSubmit={submit}
               aria-label="Открытая форма подбора тура"
-              className="grid gap-4 rounded-[22px] bg-white p-5 shadow-[0_14px_38px_-24px_rgba(15,30,54,0.18)] sm:p-6"
+              className="grid w-full min-w-0 gap-4 rounded-[20px] bg-white p-4 shadow-[0_14px_38px_-24px_rgba(15,30,54,0.18)] sm:rounded-[22px] sm:p-6"
             >
               {/* Имя + Телефон */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
                   <label htmlFor={`${uid}-name`} className="block text-[13.5px] font-medium text-[var(--ink)]">
                     Имя *
                   </label>
@@ -1121,13 +1134,13 @@ export function CustomRouteInlineForm() {
               </div>
 
               {/* Количество человек + Ориентировочный бюджет */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
+              <div className="grid min-w-0 gap-4 sm:grid-cols-2">
+                <div className="min-w-0">
                   <span className="block text-[13.5px] font-medium text-[var(--ink)]">Количество человек</span>
-                  <div className="mt-1.5 grid grid-cols-2 gap-2">
-                    <div className="flex items-center justify-between rounded-[14px] border border-[var(--ink)]/10 bg-[#f7f8fb] px-3 py-2.5">
+                  <div className="mt-1.5 grid grid-cols-1 gap-2 min-[440px]:grid-cols-2">
+                    <div className="flex min-w-0 items-center justify-between gap-2 rounded-[14px] border border-[var(--ink)]/10 bg-[#f7f8fb] px-3 py-2.5">
                       <span className="text-[13px] text-[var(--ink-soft)]">Взрослых</span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           type="button"
                           aria-label="Уменьшить взрослых"
@@ -1150,9 +1163,9 @@ export function CustomRouteInlineForm() {
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between rounded-[14px] border border-[var(--ink)]/10 bg-[#f7f8fb] px-3 py-2.5">
+                    <div className="flex min-w-0 items-center justify-between gap-2 rounded-[14px] border border-[var(--ink)]/10 bg-[#f7f8fb] px-3 py-2.5">
                       <span className="text-[13px] text-[var(--ink-soft)]">Детей</span>
-                      <div className="flex items-center gap-1.5">
+                      <div className="flex shrink-0 items-center gap-1.5">
                         <button
                           type="button"
                           aria-label="Уменьшить детей"
@@ -1277,12 +1290,14 @@ export function CustomRouteInlineForm() {
 
 export function LeadDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [popup, setPopup] = useState<{ destination?: TripDestination } | null>(null);
+  const [popup, setPopup] = useState<LeadDialogPayload | null>(null);
+  const [openKey, setOpenKey] = useState(0);
 
   useEffect(() => {
     const show = (event: Event) => {
-      const destination = (event as CustomEvent<TripDestination | undefined>).detail;
-      setPopup({ destination });
+      const detail = (event as CustomEvent<LeadDialogPayload | undefined>).detail;
+      setPopup(detail ?? {});
+      setOpenKey((k) => k + 1);
       const el = dialog.current;
       if (el && !el.open) el.showModal();
     };
@@ -1312,7 +1327,7 @@ export function LeadDialog() {
           ×
         </button>
       </div>
-      {popup && <Lead popup={popup} />}
+      {popup && <Lead key={openKey} popup={popup} />}
     </dialog>
   );
 }

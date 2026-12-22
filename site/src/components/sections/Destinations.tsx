@@ -32,7 +32,7 @@ export function Destinations() {
         <Lines
           id="dest-title"
           className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
-          lines={["Куда лететь в ваши даты", "и на что смотреть в отеле"]}
+          lines={["Куда лететь в ваши даты?"]}
         />
 
         {/* Зона А: флагманская экспертиза — Турция */}
@@ -59,9 +59,12 @@ export function Destinations() {
           </div>
 
           <div data-reveal="fade" className="lg:col-span-4 lg:pl-4">
-            <h3 className="flex items-center gap-3 text-[clamp(1.9rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
-              <span>{turkey.city}</span>
-              <CountryFlag code={turkey.code} className="h-[18px] w-[27px]" />
+            <h3 className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[clamp(1.9rem,2.8vw,2.5rem)] font-medium leading-[1.12] tracking-[-0.03em] text-[var(--ink)]">
+              <span>Наша любимая</span>
+              <span className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                <span>{turkey.city}</span>
+                <CountryFlag code={turkey.code} className="h-[18px] w-[27px]" />
+              </span>
             </h3>
             <p className="mt-2 text-[14px] font-medium text-[var(--aegean)]">
               {turkey.season} · ✈ {turkey.flight} · {turkey.nights}
