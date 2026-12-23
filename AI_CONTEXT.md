@@ -1,7 +1,7 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
 - **Обновлено:** 2026-12-24
-- **Кем:** Antigravity (v2.22 — полноэкранная кинематографичная скролл-сцена «О Наталии» с широкоформатным портретом у моря от Higgsfield + унификация имени «Наталия»)
+- **Кем:** Antigravity (`ft-creative-director` + `ft-web-designer`, v2.23 — объёмная 3D-сцена и WebGL Three.js армиллярная сфера в блоке «О Наталии»)
 - **Активная ветка:** `claude/youthful-noether-s4q0b3` (превью `gh-pages`: `https://dkaratsapov-web.github.io/-tourism/`)
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
@@ -30,6 +30,10 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-24 (v2.23 — объёмная 3D-сцена и WebGL Three.js в `AboutNatalia.tsx`, `ft-creative-director` + `ft-web-designer`):**
+  - Создана полная арт-дирекция `docs/concept/about-natalia-3d-spec.md` (на базе скиллов `lume` + `motion-art-direction`).
+  - Создан ленивый 3D WebGL-канвас `site/src/components/motion/FounderAtelierCanvas.tsx` (`three` + `@react-three/fiber`, ~9 draw calls, пауза вне экрана через `IntersectionObserver`, отдельный lazy-чанк): 3D-армиллярная сфера с золотым меридианом `#E6C18A`, эгейской орбитой `#4CA9CF`, 72 навигационными рисками (`InstancedMesh`), 3 дугами перелётов (`TubeGeometry` с `setDrawRange` по скроллу `0.45→0.85`), 4 маячками и 150 световыми частицами + `FounderAtelierFallbackSvg.tsx` для мобильных и `reduced-motion`.
+  - Полностью пересобран `AboutNatalia.tsx` на глубоком сапфире `#081629` с OKLCH-ореолами и шумом `0.025`: на ПК (`h-[290svh]`, CSS `sticky`) полноэкранный портрет и цитата отлетают по оси Z (`translateZ: -240px`), проявляется Double-Bezel 3D-монолит (`perspective: 1400px`, `preserve-3d`) с внутренним параллаксом и парящей в `z = +52px` плашкой цитаты, справа вылетают рассказ и веер из 4 объёмных карточек показателей с `gsap.quickTo` 3D-tilt и радиальным бликом `--mx/--my` на ховере + инвертированная белая кнопка «Обсудить путешествие».
 - **2026-12-24 (v2.22 — полноэкранная кинематографичная скролл-сцена в `AboutNatalia.tsx` + унификация имени «Наталия»):**
   - Через Higgsfield (`soul_cinematic` 16:9 2K) сгенерирован широкоформатный editorial-портрет у Эгейского моря (`site/public/media/w/founder-wide-cinema.webp`, 58 КБ) с композицией фигуры в левой трети и воздухом справа.
   - В `AboutNatalia.tsx` на ПК (`≥ 1024px`) собрана 2-фазная GSAP ScrollTrigger сцена на CSS `sticky` (`h-[230svh]`): на старте — полноэкранный портрет + крупная цитата Наталии справа; при скролле цитата уходит, фон «отлетает» (`clip-path: inset(0%) → inset(11.5% 56% 7.5% 4.5% round 28px)`), оставляя Наталию в левой портретной раме, а справа каскадом вылетают рассказ от 1-го лица, 4 показателя-буллета (`15 лет / 2 года / 3 года / Десятки стран`) и кнопка «Обсудить путешествие». На мобильных и `prefers-reduced-motion` — чистая вертикальная постановка.
