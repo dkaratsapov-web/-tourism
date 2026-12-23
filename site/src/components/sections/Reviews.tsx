@@ -82,7 +82,7 @@ export function HotelReviews() {
           <Lines
             id="obzory-title"
             className="display max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] text-[var(--ink)]"
-            lines={["Отели без фотошопа:", "обзоры от Натальи"]}
+            lines={["Отели без фотошопа:", "обзоры от Наталии"]}
           />
           <p data-reveal="fade" className="mt-4 max-w-[36rem] text-[16px] leading-[1.6] text-[var(--ink-soft)] md:text-[17px]">
             Короткие видео прямо с территории: какой вход в море, как выглядят номера вживую и что реально подают в ресторане.
@@ -135,7 +135,7 @@ export function HotelReviews() {
 
                   <div className="absolute inset-x-4 bottom-4 z-10 text-white md:inset-x-5 md:bottom-5">
                     <p className="text-[10.5px] font-medium uppercase tracking-[0.1em] text-white/80">
-                      Обзор {item.n} · слот под видео Натальи
+                      Обзор {item.n} · слот под видео Наталии
                     </p>
                     <p className="mt-1 text-[14px] font-medium leading-[1.32] text-white md:text-[15px]">
                       {item.title}
