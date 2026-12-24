@@ -135,14 +135,14 @@ function FounderCtaButton({
       ref={buttonRef}
       type="button"
       onClick={() => openLeadDialog()}
-      className={`group inline-flex h-[52px] cursor-pointer items-center justify-between gap-4 rounded-full bg-white pl-6 pr-2 text-[14.5px] font-medium text-[#0F1E36] shadow-[0_18px_40px_-14px_rgba(2,9,20,0.62)] transition-colors duration-300 ease-[var(--ease-expo)] hover:bg-[#F5E3C6] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E6C18A] active:scale-[0.98] [@media(max-height:780px)]:h-12 [@media(max-height:780px)]:text-[14px] ${
+      className={`group inline-flex h-[52px] cursor-pointer items-center justify-between gap-4 rounded-full bg-white pl-6 pr-2 text-[14.5px] font-medium text-[#0F1E36] shadow-[0_18px_40px_-14px_rgba(2,9,20,0.62)] transition-colors duration-300 ease-[var(--ease-expo)] hover:bg-[#F5E3C6] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E6C18A] active:scale-[0.98] [@media(max-height:800px)]:h-11 [@media(max-height:800px)]:text-[14px] ${
         fullWidthMobile ? "w-full sm:w-auto sm:justify-start" : ""
       } ${className}`}
     >
       <span>{CTA_LABEL}</span>
       <span
         aria-hidden
-        className="grid size-9 shrink-0 place-items-center rounded-full bg-[#0F1E36] text-[15px] text-white transition-transform duration-300 ease-[var(--ease-expo)] group-hover:translate-x-0.5 [@media(max-height:780px)]:size-8"
+        className="grid size-9 shrink-0 place-items-center rounded-full bg-[#0F1E36] text-[15px] text-white transition-transform duration-300 ease-[var(--ease-expo)] group-hover:translate-x-0.5 [@media(max-height:800px)]:size-8"
       >
         →
       </span>
@@ -151,29 +151,33 @@ function FounderCtaButton({
 }
 
 /**
- * Блок 07 · Знакомство с основательницей (3D-версия по docs/concept/about-natalia-3d-spec.md):
- * — На ПК (≥ 1024px, без reduced-motion): сапфировый 3D-зал #081629 с ленивой WebGL армиллярной
- *   сферой (FounderAtelierCanvas), CSS sticky h-[290svh] и сквозным таймлайном 0.00 → 1.00.
- *   Портрет реализован по Плану Б (однослойный founder-wide-cinema.webp внутри Double-Bezel
- *   preserve-3d монолита с внутренним параллаксом, бликом стекла и вынесенной на +52px плашкой цитаты).
- * — На мобильных (< 1024px): единая сапфировая эстетика, нативный скролл без WebGL и sticky,
- *   вертикальный портрет 3:4 (founder-preview) с лёгким параллаксом и сетка показателей 2×2.
- * — При prefers-reduced-motion: статичная сапфировая 2-колоночная композиция (ПК) / стек (моб.).
+ * Блок 07 · Знакомство с основательницей (бесшовная однокадровая 3D-сцена v2.24):
+ * — На ПК (≥ 1024px, без reduced-motion): единый непрерывный 3D-кадр (БЕЗ дублирования слоёв фото
+ *   и двоения лица на промежуточном скролле). На старте (0.00–0.10) портрет заполняет весь экран 16:9
+ *   с крупной цитатой справа; затем цитата уходит (0.08–0.22), а ТОТ ЖЕ САМЫЙ кадр физически
+ *   отделяется от краёв окна и по 3D-дуге (perspective: 1500px, preserve-3d, rotateY/rotateX/translateZ)
+ *   стыкуется в левую колонку как Double-Bezel монолит с парящей на +52px Z плашкой цитаты, открывая
+ *   сапфировый 3D-зал #081629 с WebGL армиллярной сферой (FounderAtelierCanvas), рассказом и веером 4 показателей.
+ * — На мобильных (< 1024px) и при prefers-reduced-motion: чистая сапфировая постановка без sticky и WebGL.
  */
 export function AboutNatalia() {
   const sectionRef = useRef<HTMLElement>(null);
   const desktopRootRef = useRef<HTMLDivElement>(null);
+  const stickyStageRef = useRef<HTMLDivElement>(null);
+  const monolithSlotRef = useRef<HTMLDivElement>(null);
+  const monolithRigRef = useRef<HTMLDivElement>(null);
+  const rightColRef = useRef<HTMLDivElement>(null);
   const mobileRootRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const phaseLabelRef = useRef<HTMLSpanElement>(null);
   const heroQuoteRef = useRef<HTMLDivElement>(null);
-  const monolithStageRef = useRef<HTMLDivElement>(null);
   const ctaBtnRef = useRef<HTMLButtonElement>(null);
 
-  // Мутабельные ref для 60 fps WebGL и интерактивов — 0 React ререндеров в скролле/движении мыши.
+  // Мутабельные ref для 60 fps WebGL и интерактивов — 0 React ререндеров при скролле и движении мыши.
   const scrollProgressRef = useRef(0);
   const pointerRef = useRef({ x: 0, y: 0 });
   const hoverEnabledRef = useRef(false);
+  const resetHoverRef = useRef<(() => void) | null>(null);
 
   const reduced = useReducedMotion();
   const isDesktop = useIsDesktop();
@@ -227,10 +231,29 @@ export function AboutNatalia() {
 
     const mm = gsap.matchMedia();
 
-    // === 1. ПК: 3D скролл-таймлайн 0.00 → 1.00 (scrub: 0.65, CSS sticky h-[290svh]) ===
+    // === 1. ПК: бесшовный однокадровый 3D-таймлайн 0.00 → 1.00 ===
     mm.add("(min-width: 1024px)", () => {
       const root = desktopRootRef.current;
-      if (!root) return;
+      const stageEl = stickyStageRef.current;
+      const slotEl = monolithSlotRef.current;
+      const rigEl = monolithRigRef.current;
+      if (!root || !stageEl || !slotEl || !rigEl) return;
+
+      // Инвариантные относительно скролла координаты целевого слота монолита внутри sticky-сцены.
+      const getSlotMetrics = () => {
+        const stageW = stageEl.clientWidth || window.innerWidth;
+        const stageH = stageEl.clientHeight || window.innerHeight;
+        const stageRect = stageEl.getBoundingClientRect();
+        const slotRect = slotEl.getBoundingClientRect();
+        return {
+          stageW,
+          stageH,
+          slotX: slotRect.left - stageRect.left,
+          slotY: slotRect.top - stageRect.top,
+          slotW: slotRect.width || Math.min(480, stageW * 0.35),
+          slotH: slotRect.height || Math.min(640, stageH * 0.74),
+        };
+      };
 
       const ctx = gsap.context(() => {
         const q = gsap.utils.selector(root);
@@ -241,129 +264,175 @@ export function AboutNatalia() {
             trigger: root,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.65,
+            scrub: 0.55,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
               const p = self.progress;
               scrollProgressRef.current = p;
-              hoverEnabledRef.current = p >= 0.48;
 
+              const canHover = p >= 0.48;
+              if (hoverEnabledRef.current && !canHover) {
+                resetHoverRef.current?.();
+              }
+              hoverEnabledRef.current = canHover;
+
+              if (rightColRef.current) {
+                rightColRef.current.style.pointerEvents = p >= 0.44 ? "auto" : "none";
+              }
               if (progressBarRef.current) {
                 progressBarRef.current.style.transform = `scaleY(${Math.max(0.02, p)})`;
               }
               if (phaseLabelRef.current) {
-                phaseLabelRef.current.textContent = p >= 0.42 ? "02" : "01";
+                phaseLabelRef.current.textContent = p >= 0.44 ? "02" : "01";
               }
               if (heroQuoteRef.current) {
-                heroQuoteRef.current.setAttribute("aria-hidden", p > 0.24 ? "true" : "false");
+                heroQuoteRef.current.setAttribute("aria-hidden", p > 0.22 ? "true" : "false");
               }
             },
           },
         });
 
-        // Бит 1 (0.00 – 0.14): лёгкое дыхание широкоформатного кадра у моря (Hold)
+        // Бит 1 (0.00 – 0.12): мягкое дыхание полноэкранного кадра на входе
         tl.fromTo(
-          q("[data-natalia-l2-img]"),
-          { scale: 1.05 },
-          { scale: 1.01, duration: 0.14, ease: "none" },
+          q("[data-natalia-photo-scroll]"),
+          { scale: 1.045, xPercent: 0 },
+          { scale: 1.02, xPercent: 0, duration: 0.12, ease: "none" },
           0,
         );
 
-        // Бит 2 (0.12 – 0.28): стартовый титр и правый вуаль улетают вверх и в глубину
+        // Бит 2 (0.07 – 0.22): стартовая полноэкранная цитата и правый вуаль полностью уходят
+        // ДО того, как начнёт появляться правая колонка текста (0 пересечений текстов).
         tl.fromTo(
           q("[data-natalia-hero-quote]"),
           { y: 0, z: 0, scale: 1, autoAlpha: 1 },
-          { y: -44, z: -80, scale: 0.95, autoAlpha: 0, duration: 0.16, ease: "power3.in" },
-          0.12,
-        ).fromTo(
-          q("[data-natalia-hero-scrim]"),
-          { opacity: 1 },
-          { opacity: 0, duration: 0.18, ease: "power3.inOut" },
-          0.12,
-        );
-
-        // Бит 3A (0.18 – 0.50): полноэкранный слой L2 отлетает в глубину и растворяется
-        tl.fromTo(
-          q("[data-natalia-l2]"),
-          { scale: 1, z: 0, autoAlpha: 1 },
-          { scale: 1.16, z: -240, autoAlpha: 0, duration: 0.32, ease: "power3.inOut" },
-          0.18,
-        );
-
-        // Бит 3B (0.16 – 0.58): посадка 3D Double-Bezel монолита (План Б)
-        // ВАЖНО: opacity меняем только на внутренних плоскостях, не на самом preserve-3d родителе.
-        tl.fromTo(
-          q("[data-natalia-monolith-fade]"),
-          { autoAlpha: 0 },
-          { autoAlpha: 1, duration: 0.08, ease: "power2.out" },
-          0.16,
+          { y: -48, z: -90, scale: 0.96, autoAlpha: 0, duration: 0.14, ease: "power2.inOut" },
+          0.07,
         )
           .fromTo(
-            q("[data-natalia-monolith-scroll]"),
-            { rotateY: -22, rotateX: 8, z: 150, scale: 1.14 },
-            { rotateY: 7, rotateX: -2, z: 0, scale: 1, duration: 0.38, ease: "power3.inOut" },
-            0.18,
+            q("[data-natalia-hero-scrim]"),
+            { opacity: 1 },
+            { opacity: 0, duration: 0.17, ease: "power2.inOut" },
+            0.09,
           )
           .fromTo(
+            q("[data-natalia-hero-vignette]"),
+            { opacity: 1 },
+            { opacity: 0, duration: 0.2, ease: "power2.inOut" },
+            0.12,
+          );
+
+        // Бит 3A (0.12 – 0.48): ЕДИНСТВЕННЫЙ кадр портрета отделяется от краёв экрана
+        // и стыкуется в левый слот (col 1–5) без единого дубля изображения!
+        tl.fromTo(
+          rigEl,
+          {
+            x: 0,
+            y: 0,
+            width: () => getSlotMetrics().stageW,
+            height: () => getSlotMetrics().stageH,
+          },
+          {
+            x: () => getSlotMetrics().slotX,
+            y: () => getSlotMetrics().slotY,
+            width: () => getSlotMetrics().slotW,
+            height: () => getSlotMetrics().slotH,
+            duration: 0.36,
+            ease: "power3.inOut",
+          },
+          0.12,
+        )
+          .fromTo(
+            q("[data-natalia-monolith-frame]"),
+            { borderRadius: "0px" },
+            { borderRadius: "24px", duration: 0.24, ease: "power2.out" },
+            0.12,
+          )
+          .to(
             q("[data-natalia-photo-scroll]"),
-            { x: 14 },
-            { x: -10, duration: 0.38, ease: "power3.inOut" },
-            0.18,
+            { scale: 1.06, xPercent: 0, duration: 0.36, ease: "power3.inOut" },
+            0.12,
+          );
+
+        // Бит 3B (0.16 – 0.50): объёмный 3D-разворот монолита по дуге в пространстве
+        // (лёгкий отход по Z назад держит все 4 скруглённых угла внутри сапфировых полей на 0.20–0.35).
+        tl.fromTo(
+          q("[data-natalia-monolith-orbit]"),
+          { rotateY: 0, rotateX: 0, z: 0 },
+          { rotateY: 9.5, rotateX: 1.6, z: -95, duration: 0.17, ease: "power2.inOut" },
+          0.16,
+        ).to(
+          q("[data-natalia-monolith-orbit]"),
+          { rotateY: 7.5, rotateX: -1.8, z: 0, duration: 0.17, ease: "power2.out" },
+          0.33,
+        );
+
+        // Бит 3C (0.22 – 0.48): проявление внешнего Double-Bezel стекла (z = -18px), канта и нижней тени
+        tl.fromTo(
+          q("[data-natalia-monolith-bezel]"),
+          { autoAlpha: 0 },
+          { autoAlpha: 1, duration: 0.22, ease: "power2.out" },
+          0.22,
+        )
+          .fromTo(
+            q("[data-natalia-card-scrim]"),
+            { opacity: 0.25 },
+            { opacity: 1, duration: 0.24, ease: "power2.out" },
+            0.22,
           )
           .fromTo(
             q("[data-natalia-quote]"),
-            { z: 18, autoAlpha: 0 },
-            { z: 52, autoAlpha: 1, duration: 0.14, ease: "expo.out" },
-            0.44,
+            { z: 16, y: 14, autoAlpha: 0 },
+            { z: 52, y: 0, autoAlpha: 1, duration: 0.13, ease: "expo.out" },
+            0.46,
           )
           .fromTo(
             q("[data-natalia-quote-sheen]"),
             { xPercent: -120 },
-            { xPercent: 140, duration: 0.16, ease: "power2.inOut" },
-            0.46,
+            { xPercent: 145, duration: 0.16, ease: "power2.inOut" },
+            0.48,
           );
 
-        // Бит 4A (0.42 – 0.56): надзаголовок, H2, золотая линия и жирный лид
+        // Бит 4A (0.44 – 0.57): надзаголовок, H2, золотая линия и лид в чистой правой колонке
         tl.fromTo(
           q("[data-natalia-story-head]"),
-          { y: 28, z: -60, rotateX: 12, autoAlpha: 0, transformOrigin: "50% 100%" },
-          { y: 0, z: 0, rotateX: 0, autoAlpha: 1, duration: 0.14, ease: "expo.out" },
-          0.42,
+          { y: 26, z: -50, rotateX: 10, autoAlpha: 0, transformOrigin: "50% 100%" },
+          { y: 0, z: 0, rotateX: 0, autoAlpha: 1, duration: 0.13, ease: "expo.out" },
+          0.44,
         ).fromTo(
           q("[data-natalia-gold-line]"),
           { scaleX: 0, transformOrigin: "left center" },
           { scaleX: 1, duration: 0.12, ease: "expo.out" },
-          0.44,
+          0.46,
         );
 
-        // Бит 4B (0.50 – 0.68): 3 абзаца рассказа вылетают справа
+        // Бит 4B (0.51 – 0.68): 3 абзаца рассказа вылетают каскадом
         tl.fromTo(
           q("[data-natalia-story-p]"),
-          { x: 36, z: -40, rotateY: -7, autoAlpha: 0 },
+          { x: 28, y: 10, z: -32, autoAlpha: 0 },
           {
             x: 0,
+            y: 0,
             z: 0,
-            rotateY: 0,
             autoAlpha: 1,
             duration: 0.08,
-            stagger: 0.05,
+            stagger: 0.045,
             ease: "expo.out",
           },
-          0.5,
+          0.51,
         );
 
-        // Бит 5 (0.60 – 0.80): веерный 3D-вход 4 карточек показателей
+        // Бит 5 (0.62 – 0.80): веерный 3D-вход 4 карточек показателей
         const metricNodes = q("[data-natalia-metric-scroll]");
         metricNodes.forEach((node, idx) => {
           const fanY = METRICS[idx]?.fanY ?? 0;
           tl.fromTo(
             node,
             {
-              rotateX: 34,
+              rotateX: 30,
               rotateY: fanY,
-              y: 42,
-              z: -80,
-              scale: 0.92,
+              y: 34,
+              z: -68,
+              scale: 0.93,
               autoAlpha: 0,
               transformOrigin: "50% 100%",
             },
@@ -377,23 +446,23 @@ export function AboutNatalia() {
               duration: 0.065,
               ease: "expo.out",
             },
-            0.6 + idx * 0.045,
+            0.62 + idx * 0.04,
           );
         });
 
         // Бит 6 (0.74 – 0.84): кнопка CTA
         tl.fromTo(
           q("[data-natalia-cta]"),
-          { y: 22, z: -24, autoAlpha: 0 },
+          { y: 20, z: -20, autoAlpha: 0 },
           { y: 0, z: 0, autoAlpha: 1, duration: 0.1, ease: "expo.out" },
           0.74,
         );
 
-        // Бит 7 (0.84 – 1.00): зона покоя (Hold) — без .set autoAlpha: 0 для идеального реверса!
+        // Бит 7 (0.84 – 1.00): комфортная зона покоя для чтения и hover-интерактива
         tl.to({}, { duration: 0.16 }, 0.84);
       }, root);
 
-      // Отслеживание позиции курсора для параллакса WebGL-камеры (только fine pointer).
+      // Отслеживание позиции курсора для параллакса WebGL-камеры и 3D-tilt карточек (fine pointer).
       const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
       const cleanups: Array<() => void> = [];
 
@@ -407,64 +476,65 @@ export function AboutNatalia() {
         window.addEventListener("pointermove", onWindowMove, { passive: true });
         cleanups.push(() => window.removeEventListener("pointermove", onWindowMove));
 
-        // 3D-tilt на монолите портрета (активен при progress ≥ 0.48)
-        const stage = monolithStageRef.current;
-        if (stage) {
-          const tiltEl = stage.querySelector<HTMLElement>("[data-natalia-monolith-tilt]");
-          const photoHoverEl = stage.querySelector<HTMLElement>("[data-natalia-photo-hover]");
-          const quoteHoverEl = stage.querySelector<HTMLElement>("[data-natalia-quote-hover]");
-          const glassSheenEl = stage.querySelector<HTMLElement>("[data-natalia-glass-sheen]");
+        // 3D-tilt на состыкованном монолите портрета (активен при progress ≥ 0.48)
+        const tiltEl = rigEl.querySelector<HTMLElement>("[data-natalia-monolith-tilt]");
+        const photoHoverEl = rigEl.querySelector<HTMLElement>("[data-natalia-photo-hover]");
+        const quoteHoverEl = rigEl.querySelector<HTMLElement>("[data-natalia-quote-hover]");
+        const glassSheenEl = rigEl.querySelector<HTMLElement>("[data-natalia-glass-sheen]");
 
-          if (tiltEl && photoHoverEl && quoteHoverEl && glassSheenEl) {
-            const tiltRotY = gsap.quickTo(tiltEl, "rotateY", { duration: 0.6, ease: "power3.out" });
-            const tiltRotX = gsap.quickTo(tiltEl, "rotateX", { duration: 0.6, ease: "power3.out" });
-            const photoX = gsap.quickTo(photoHoverEl, "x", { duration: 0.6, ease: "power3.out" });
-            const photoY = gsap.quickTo(photoHoverEl, "y", { duration: 0.6, ease: "power3.out" });
-            const quoteX = gsap.quickTo(quoteHoverEl, "x", { duration: 0.6, ease: "power3.out" });
-            const quoteY = gsap.quickTo(quoteHoverEl, "y", { duration: 0.6, ease: "power3.out" });
-            const sheenX = gsap.quickTo(glassSheenEl, "xPercent", {
-              duration: 0.55,
-              ease: "power3.out",
-            });
+        if (tiltEl && photoHoverEl && quoteHoverEl && glassSheenEl) {
+          const tiltRotY = gsap.quickTo(tiltEl, "rotateY", { duration: 0.55, ease: "power3.out" });
+          const tiltRotX = gsap.quickTo(tiltEl, "rotateX", { duration: 0.55, ease: "power3.out" });
+          const photoX = gsap.quickTo(photoHoverEl, "x", { duration: 0.55, ease: "power3.out" });
+          const photoY = gsap.quickTo(photoHoverEl, "y", { duration: 0.55, ease: "power3.out" });
+          const quoteX = gsap.quickTo(quoteHoverEl, "x", { duration: 0.55, ease: "power3.out" });
+          const quoteY = gsap.quickTo(quoteHoverEl, "y", { duration: 0.55, ease: "power3.out" });
+          const sheenX = gsap.quickTo(glassSheenEl, "xPercent", {
+            duration: 0.55,
+            ease: "power3.out",
+          });
 
-            const onMove = (e: PointerEvent) => {
-              if (!hoverEnabledRef.current) return;
-              const r = stage.getBoundingClientRect();
-              const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-              const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-              tiltRotY(nx * 5);
-              tiltRotX(-ny * 3.5);
-              photoX(-nx * 10);
-              photoY(-ny * 7);
-              quoteX(nx * 20);
-              quoteY(ny * 8);
-              sheenX(nx * 28);
-            };
-            const onLeave = () => {
-              tiltRotY(0);
-              tiltRotX(0);
-              photoX(0);
-              photoY(0);
-              quoteX(0);
-              quoteY(0);
-              sheenX(0);
-            };
+          const resetTilt = () => {
+            tiltRotY(0);
+            tiltRotX(0);
+            photoX(0);
+            photoY(0);
+            quoteX(0);
+            quoteY(0);
+            sheenX(0);
+          };
+          resetHoverRef.current = resetTilt;
 
-            stage.addEventListener("pointermove", onMove, { passive: true });
-            stage.addEventListener("pointerleave", onLeave);
-            cleanups.push(() => {
-              stage.removeEventListener("pointermove", onMove);
-              stage.removeEventListener("pointerleave", onLeave);
-            });
-          }
+          const onMove = (e: PointerEvent) => {
+            if (!hoverEnabledRef.current) return;
+            const r = rigEl.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+            const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+            tiltRotY(nx * 5);
+            tiltRotX(-ny * 3.5);
+            photoX(-nx * 9);
+            photoY(-ny * 6);
+            quoteX(nx * 18);
+            quoteY(ny * 7);
+            sheenX(nx * 26);
+          };
+
+          rigEl.addEventListener("pointermove", onMove, { passive: true });
+          rigEl.addEventListener("pointerleave", resetTilt);
+          cleanups.push(() => {
+            resetHoverRef.current = null;
+            rigEl.removeEventListener("pointermove", onMove);
+            rigEl.removeEventListener("pointerleave", resetTilt);
+          });
         }
 
         // 3D-tilt + радиальный блик --mx/--my на 4 карточках показателей
         const metricTilts = root.querySelectorAll<HTMLElement>("[data-natalia-metric-tilt]");
         metricTilts.forEach((card) => {
-          const rotY = gsap.quickTo(card, "rotateY", { duration: 0.55, ease: "power3.out" });
-          const rotX = gsap.quickTo(card, "rotateX", { duration: 0.55, ease: "power3.out" });
-          const tz = gsap.quickTo(card, "z", { duration: 0.55, ease: "power3.out" });
+          const rotY = gsap.quickTo(card, "rotateY", { duration: 0.5, ease: "power3.out" });
+          const rotX = gsap.quickTo(card, "rotateX", { duration: 0.5, ease: "power3.out" });
+          const tz = gsap.quickTo(card, "z", { duration: 0.5, ease: "power3.out" });
 
           const onMove = (e: PointerEvent) => {
             const r = card.getBoundingClientRect();
@@ -476,7 +546,7 @@ export function AboutNatalia() {
             const ny = Math.max(-1, Math.min(1, py / 50 - 1));
             rotY(nx * 10);
             rotX(-ny * 9);
-            tz(16);
+            tz(14);
           };
           const onLeave = () => {
             rotY(0);
@@ -563,7 +633,7 @@ export function AboutNatalia() {
           );
         }
 
-        // Единый короткий вход сетки 2×2 карточек (абзацы рассказа НЕ анимируются)
+        // Единый короткий вход сетки 2×2 карточек
         const metricGrid = q("[data-mob-metrics]");
         if (metricGrid.length) {
           gsap.fromTo(
@@ -596,8 +666,11 @@ export function AboutNatalia() {
     >
       {/* === ДЕСКТОПНАЯ 3D-СЦЕНА (≥ 1024px, без reduced-motion) === */}
       {!reduced && (
-        <div ref={desktopRootRef} className="relative hidden h-[290svh] lg:block">
-          <div className="sticky top-0 h-svh overflow-x-clip overflow-y-hidden bg-[#081629]">
+        <div ref={desktopRootRef} className="relative hidden h-[285svh] lg:block">
+          <div
+            ref={stickyStageRef}
+            className="sticky top-0 h-svh overflow-x-clip overflow-y-hidden bg-[#081629]"
+          >
             {/* L0: Глубокий сапфировый зал + 2 OKLCH-ореола + статичное зерно */}
             <SapphireBackdrop />
 
@@ -617,61 +690,152 @@ export function AboutNatalia() {
               )}
             </div>
 
-            {/* L2: Полноэкранная вводная плита (в 0.18–0.50 отлетает по Z в глубину и растворяется) */}
+            {/* L3: ЕДИНЫЙ 3D-КАДР ПОРТРЕТА (стартует 100vw×100svh и перелетает в левый 3D-монолит — 0 дублей фото!) */}
             <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 z-[5]"
-              style={{ perspective: "1400px" }}
+              className="pointer-events-none absolute inset-0 z-[12]"
+              style={{ perspective: "1500px" }}
             >
               <div
-                data-natalia-l2
-                className="relative h-full w-full overflow-hidden bg-[#081629] will-change-transform"
+                ref={monolithRigRef}
+                data-natalia-monolith-rig
+                className="pointer-events-auto absolute top-0 left-0 h-full w-full will-change-transform"
+                style={{ transformStyle: "preserve-3d" }}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- статический экспорт: предподготовленный 16:9 кадр */}
-                <img
-                  data-natalia-l2-img
-                  src={asset("/media/w/founder-wide-cinema.webp")}
-                  alt=""
-                  width={1600}
-                  height={900}
-                  loading="eager"
-                  decoding="async"
-                  draggable={false}
-                  className="h-full w-full scale-[1.05] object-cover object-[32%_20%]"
-                />
-                {/* Направленный сапфировый вуаль справа под стартовую цитату */}
                 <div
-                  data-natalia-hero-scrim
-                  className="absolute inset-0 supports-[background:linear-gradient(in_oklch,red,blue)]:hidden"
-                  style={{
-                    background:
-                      "linear-gradient(90deg, rgba(8,22,41,0.04) 0%, rgba(8,22,41,0.18) 38%, rgba(8,22,41,0.64) 68%, rgba(8,22,41,0.86) 100%)",
-                  }}
-                />
-                <div
-                  data-natalia-hero-scrim
-                  className="absolute inset-0 hidden supports-[background:linear-gradient(in_oklch,red,blue)]:block"
-                  style={{
-                    background:
-                      "linear-gradient(90deg in oklch, oklch(0.195 0.045 256 / 0.04) 0%, oklch(0.195 0.045 256 / 0.18) 38%, oklch(0.195 0.045 256 / 0.62) 68%, oklch(0.195 0.045 256 / 0.84) 100%)",
-                  }}
-                />
-                {/* Мягкая виньетка снизу и по краям */}
-                <div
-                  className="absolute inset-0"
-                  style={{
-                    background:
-                      "radial-gradient(120% 90% at 32% 40%, rgba(8,22,41,0) 45%, rgba(8,22,41,0.58) 100%)",
-                  }}
-                />
+                  data-natalia-monolith-orbit
+                  className="relative h-full w-full will-change-transform"
+                  style={{ transformStyle: "preserve-3d" }}
+                >
+                  <div
+                    data-natalia-monolith-tilt
+                    className="relative h-full w-full will-change-transform"
+                    style={{ transformStyle: "preserve-3d" }}
+                  >
+                    {/* Плоскость 1 (z = -18px): внешний стеклянный корпус Double-Bezel и глубокая сапфировая тень */}
+                    <div
+                      data-natalia-monolith-bezel
+                      aria-hidden
+                      className="invisible pointer-events-none absolute -inset-2 rounded-[32px] border border-white/18 bg-white/[0.05]"
+                      style={{
+                        transform: "translateZ(-18px)",
+                        boxShadow:
+                          "0 40px 100px -24px rgba(2, 9, 20, 0.76), inset 0 1px 0 rgba(255, 244, 220, 0.36)",
+                      }}
+                    />
+
+                    {/* Плоскость 2 (z = 0px): рама единственного портрета (border-radius: 0px → 24px) */}
+                    <div
+                      data-natalia-monolith-frame
+                      className="relative h-full w-full overflow-hidden rounded-none bg-[#0c1b33]"
+                      style={{ transform: "translateZ(0px)" }}
+                    >
+                      <div data-natalia-photo-scroll className="h-full w-full will-change-transform">
+                        <div data-natalia-photo-hover className="h-full w-full will-change-transform">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- единый кадр для 16:9 старта и 3:4 монолита */}
+                          <img
+                            src={asset("/media/w/founder-wide-cinema.webp")}
+                            alt="Наталия, основательница туристического агентства Fashion Tours, на террасе у моря"
+                            width={1600}
+                            height={900}
+                            loading="eager"
+                            decoding="async"
+                            draggable={false}
+                            className="h-full w-full object-cover object-[17%_18%]"
+                          />
+                        </div>
+                      </div>
+
+                      {/* Стартовый правый сапфировый вуаль под крупную цитату (растворяется в 0.09–0.26) */}
+                      <div
+                        data-natalia-hero-scrim
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            "linear-gradient(90deg, rgba(8,22,41,0) 0%, rgba(8,22,41,0.05) 34%, rgba(8,22,41,0.68) 62%, rgba(8,22,41,0.88) 100%)",
+                        }}
+                      />
+                      {/* Стартовая мягкая краевая виньетка (растворяется в 0.12–0.32) */}
+                      <div
+                        data-natalia-hero-vignette
+                        aria-hidden
+                        className="pointer-events-none absolute inset-0"
+                        style={{
+                          background:
+                            "radial-gradient(120% 92% at 28% 42%, rgba(8,22,41,0) 48%, rgba(8,22,41,0.52) 100%)",
+                        }}
+                      />
+
+                      {/* Тонкий внутренний кант и нижняя глубина карточки монолита */}
+                      <div
+                        data-natalia-monolith-bezel
+                        aria-hidden
+                        className="invisible pointer-events-none absolute inset-0 rounded-[24px] ring-1 ring-inset ring-white/14"
+                      />
+                      <div
+                        data-natalia-card-scrim
+                        aria-hidden
+                        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#081629]/78 via-[#081629]/24 to-transparent"
+                      />
+
+                      {/* Подвижный диагональный блик стекла */}
+                      <div
+                        data-natalia-glass-sheen
+                        aria-hidden
+                        className="pointer-events-none absolute -inset-y-12 -left-[60%] w-[220%] opacity-60 will-change-transform"
+                        style={{
+                          background:
+                            "linear-gradient(112deg, rgba(255,255,255,0) 36%, rgba(255,244,220,0.16) 49%, rgba(255,255,255,0.04) 54%, rgba(255,255,255,0) 64%)",
+                        }}
+                      />
+                    </div>
+
+                    {/* Плоскость 3 (z = +52px): парящая плашка цитаты, выходящая на +20px за правый край монолита */}
+                    <div
+                      data-natalia-quote
+                      className="invisible pointer-events-none absolute -right-5 bottom-6 z-20 w-[min(92%,386px)] [@media(max-height:800px)]:bottom-4"
+                      style={{ transform: "translateZ(52px)" }}
+                    >
+                      <div data-natalia-quote-hover className="will-change-transform">
+                        <figure
+                          className="relative overflow-hidden rounded-[20px] px-5 py-4 [@media(max-height:800px)]:px-4 [@media(max-height:800px)]:py-3"
+                          style={{
+                            background:
+                              "linear-gradient(155deg, rgba(16, 36, 64, 0.9) 0%, rgba(7, 19, 36, 0.95) 100%)",
+                            border: "1px solid rgba(255, 244, 220, 0.25)",
+                            boxShadow:
+                              "0 26px 56px -18px rgba(2, 9, 20, 0.8), inset 0 1px 0 rgba(255, 244, 220, 0.28)",
+                          }}
+                        >
+                          <div
+                            data-natalia-quote-sheen
+                            aria-hidden
+                            className="pointer-events-none absolute -inset-y-8 left-0 w-2/3 will-change-transform"
+                            style={{
+                              background:
+                                "linear-gradient(108deg, rgba(255,244,220,0) 0%, rgba(255,244,220,0.22) 50%, rgba(255,244,220,0) 100%)",
+                            }}
+                          />
+                          <blockquote className="relative text-[14.5px] font-medium leading-[1.42] text-white [@media(max-height:800px)]:text-[13.5px]">
+                            {QUOTE}
+                          </blockquote>
+                          <figcaption className="relative mt-2 flex items-center gap-2 text-[12px] font-medium text-[#E6C18A]">
+                            <span aria-hidden className="inline-block h-px w-4 bg-[#E6C18A]/75" />
+                            <span>{QUOTE_AUTHOR}</span>
+                          </figcaption>
+                        </figure>
+                      </div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 
-            {/* L4: Стартовый полноэкранный титр справа (улетает вверх и в глубину в 0.12–0.28) */}
+            {/* L4: Стартовый полноэкранный титр справа (полностью уходит в 0.07–0.21) */}
             <div
               ref={heroQuoteRef}
               aria-hidden="false"
-              className="pointer-events-none absolute inset-0 z-20 flex items-center px-[var(--gutter)] pt-[var(--header-h)]"
+              className="pointer-events-none absolute inset-0 z-[20] flex items-center px-[var(--gutter)] pt-[var(--header-h)]"
               style={{ perspective: "1400px" }}
             >
               <div className="mx-auto grid w-full max-w-[1520px] grid-cols-12">
@@ -679,17 +843,17 @@ export function AboutNatalia() {
                   data-natalia-hero-quote
                   className="col-span-6 col-start-7 flex flex-col items-start text-left will-change-transform"
                 >
-                  <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C18A]/30 bg-[#081629]/45 px-3.5 py-1.5 text-[11.5px] font-semibold tracking-[0.16em] text-[#E6C18A] uppercase">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-[#E6C18A]/35 bg-[#081629]/55 px-3.5 py-1.5 text-[11.5px] font-semibold tracking-[0.16em] text-[#E6C18A] uppercase backdrop-blur-sm">
                     <span className="size-1.5 rounded-full bg-[#E6C18A]" />
                     {EYEBROW}
                   </span>
-                  <blockquote className="display mt-5 text-[clamp(2.05rem,3.3vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_10px_36px_rgba(2,9,20,0.48)]">
+                  <blockquote className="display mt-5 text-[clamp(2.05rem,3.3vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_10px_36px_rgba(2,9,20,0.52)]">
                     {QUOTE}
                   </blockquote>
                   <p className="mt-5 text-[15px] font-medium tracking-[0.01em] text-[#E6C18A]">
                     {QUOTE_AUTHOR_HERO}
                   </p>
-                  <p className="mt-7 flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.16em] text-white/80 uppercase">
+                  <p className="mt-7 flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.16em] text-white/85 uppercase">
                     <span>Листайте дальше</span>
                     <span aria-hidden className="animate-scroll-chevron inline-block">
                       ↓
@@ -699,129 +863,22 @@ export function AboutNatalia() {
               </div>
             </div>
 
-            {/* L3 + L5: Основная 2-колоночная 3D-композиция */}
-            <div className="relative z-10 flex h-full items-center px-[var(--gutter)] pt-[calc(var(--header-h)+10px)] pb-6 [@media(max-height:780px)]:pt-[calc(var(--header-h)+8px)] [@media(max-height:780px)]:pb-4">
+            {/* Сетка целевого слота монолита (col 1–5) + L5: Правая колонка рассказа, 4 карточек и CTA (col 7–12) */}
+            <div className="pointer-events-none relative z-[15] flex h-full items-center px-[var(--gutter)] pt-[calc(var(--header-h)+10px)] pb-6 [@media(max-height:800px)]:pt-[calc(var(--header-h)+6px)] [@media(max-height:800px)]:pb-4">
               <div className="mx-auto grid w-full max-w-[1520px] grid-cols-12 items-center gap-x-8 xl:gap-x-10">
-                {/* L3: 3D Double-Bezel монолит портрета (План Б: без overflow/clip/opacity на preserve-3d) */}
-                <div
-                  ref={monolithStageRef}
-                  className="col-span-5 col-start-1 flex items-center justify-start"
-                  style={{ perspective: "1400px" }}
-                >
+                {/* Невидимый геометрический якорь для точной стыковки 3D-монолита на любом разрешении */}
+                <div className="pointer-events-none col-span-5 col-start-1 flex items-center justify-start">
                   <div
-                    data-natalia-monolith-scroll
-                    className="relative h-[min(78svh,690px)] w-[clamp(340px,36vw,510px)] [@media(max-height:780px)]:h-[min(76svh,556px)]"
-                    style={{ transformStyle: "preserve-3d" }}
-                  >
-                    <div
-                      data-natalia-monolith-tilt
-                      className="relative h-full w-full"
-                      style={{ transformStyle: "preserve-3d" }}
-                    >
-                      {/* Сиблинг 1 (z = -18px): внешний корпус Double-Bezel, фаска и глубокая тень */}
-                      <div
-                        data-natalia-monolith-fade
-                        aria-hidden
-                        className="invisible absolute inset-0 rounded-[32px] border border-white/18 bg-white/[0.05]"
-                        style={{
-                          transform: "translateZ(-18px)",
-                          boxShadow:
-                            "0 40px 100px -24px rgba(2, 9, 20, 0.72), inset 0 1px 0 rgba(255, 244, 220, 0.36)",
-                        }}
-                      />
-
-                      {/* Сиблинг 2 (z = 0px): внутренняя рамка портрета (overflow-hidden только здесь!) */}
-                      <div
-                        data-natalia-monolith-fade
-                        className="invisible absolute inset-0 rounded-[32px] p-2"
-                        style={{ transform: "translateZ(0px)" }}
-                      >
-                        <div className="relative h-full w-full overflow-hidden rounded-[24px] bg-[#0c1b33] ring-1 ring-white/12">
-                          <div
-                            data-natalia-photo-scroll
-                            className="h-full w-full will-change-transform"
-                          >
-                            <div
-                              data-natalia-photo-hover
-                              className="h-full w-full will-change-transform"
-                            >
-                              {/* eslint-disable-next-line @next/next/no-img-element -- статический экспорт: однослойный кадр по Плану Б */}
-                              <img
-                                src={asset("/media/w/founder-wide-cinema.webp")}
-                                alt="Наталия, основательница туристического агентства Fashion Tours, на террасе у моря"
-                                width={1600}
-                                height={900}
-                                loading="eager"
-                                decoding="async"
-                                draggable={false}
-                                className="h-full w-full scale-[1.12] object-cover object-[30%_18%]"
-                              />
-                            </div>
-                          </div>
-
-                          {/* Нижняя тональная глубина под парящей плашкой */}
-                          <div
-                            aria-hidden
-                            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#081629]/72 via-[#081629]/24 to-transparent"
-                          />
-
-                          {/* Подвижный диагональный блик стекла (реагирует на X курсора) */}
-                          <div
-                            data-natalia-glass-sheen
-                            aria-hidden
-                            className="pointer-events-none absolute -inset-y-12 -left-[60%] w-[220%] opacity-65 will-change-transform"
-                            style={{
-                              background:
-                                "linear-gradient(112deg, rgba(255,255,255,0) 36%, rgba(255,244,220,0.16) 49%, rgba(255,255,255,0.04) 54%, rgba(255,255,255,0) 64%)",
-                            }}
-                          />
-                        </div>
-                      </div>
-
-                      {/* Сиблинг 3 (z = +52px): парящая плашка цитаты со смещением +20px за край рамки */}
-                      <div
-                        data-natalia-quote
-                        className="invisible absolute -right-5 bottom-6 z-20 w-[min(92%,390px)] [@media(max-height:780px)]:bottom-4"
-                        style={{ transform: "translateZ(52px)" }}
-                      >
-                        <div data-natalia-quote-hover className="will-change-transform">
-                          <figure
-                            className="relative overflow-hidden rounded-[20px] px-5 py-4 [@media(max-height:780px)]:px-4 [@media(max-height:780px)]:py-3"
-                            style={{
-                              background:
-                                "linear-gradient(155deg, rgba(16, 36, 64, 0.88) 0%, rgba(7, 19, 36, 0.94) 100%)",
-                              border: "1px solid rgba(255, 244, 220, 0.24)",
-                              boxShadow:
-                                "0 26px 56px -18px rgba(2, 9, 20, 0.78), inset 0 1px 0 rgba(255, 244, 220, 0.28)",
-                            }}
-                          >
-                            {/* Бегущая диагональная полоса specular sheen */}
-                            <div
-                              data-natalia-quote-sheen
-                              aria-hidden
-                              className="pointer-events-none absolute -inset-y-8 left-0 w-2/3 will-change-transform"
-                              style={{
-                                background:
-                                  "linear-gradient(108deg, rgba(255,244,220,0) 0%, rgba(255,244,220,0.22) 50%, rgba(255,244,220,0) 100%)",
-                              }}
-                            />
-                            <blockquote className="relative text-[14.5px] font-medium leading-[1.44] text-white [@media(max-height:780px)]:text-[13.5px]">
-                              {QUOTE}
-                            </blockquote>
-                            <figcaption className="relative mt-2 flex items-center gap-2 text-[12px] font-medium text-[#E6C18A]">
-                              <span aria-hidden className="inline-block h-px w-4 bg-[#E6C18A]/75" />
-                              <span>{QUOTE_AUTHOR}</span>
-                            </figcaption>
-                          </figure>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+                    ref={monolithSlotRef}
+                    aria-hidden
+                    className="h-[min(74svh,650px)] w-[clamp(330px,35vw,490px)] [@media(max-height:800px)]:h-[min(72svh,528px)]"
+                  />
                 </div>
 
                 {/* L5: Правая колонка рассказа + 4 объёмные карточки + CTA */}
                 <div
-                  className="col-span-6 col-start-7 pl-2 xl:pl-6"
+                  ref={rightColRef}
+                  className="pointer-events-none col-span-6 col-start-7 pl-2 xl:pl-6"
                   style={{ perspective: "1200px" }}
                 >
                   <div data-natalia-story-head className="invisible will-change-transform">
@@ -831,21 +888,21 @@ export function AboutNatalia() {
                     </p>
                     <h2
                       id={!reduced && isDesktop ? "natalia-title" : undefined}
-                      className="display mt-2.5 text-[clamp(2.15rem,3.4vw,3.45rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white [@media(max-height:780px)]:mt-1.5 [@media(max-height:780px)]:text-[clamp(2rem,2.9vw,2.65rem)]"
+                      className="display mt-2.5 text-[clamp(2.1rem,3.3vw,3.35rem)] font-medium leading-[1.06] tracking-[-0.03em] text-white [@media(max-height:800px)]:mt-1.5 [@media(max-height:800px)]:text-[clamp(1.85rem,2.7vw,2.55rem)]"
                     >
                       {TITLE}
                     </h2>
                     <div
                       data-natalia-gold-line
                       aria-hidden
-                      className="mt-3.5 h-px w-20 bg-gradient-to-r from-[#E6C18A] to-[#4CA9CF]/40 [@media(max-height:780px)]:mt-2.5"
+                      className="mt-3 h-px w-20 bg-gradient-to-r from-[#E6C18A] to-[#4CA9CF]/40 [@media(max-height:800px)]:mt-2"
                     />
-                    <p className="mt-4 max-w-[60ch] text-[clamp(16px,1.25vw,18.5px)] font-semibold leading-[1.46] tracking-[-0.015em] text-[#F2F6FB] [@media(max-height:780px)]:mt-2.5 [@media(max-height:780px)]:text-[15.5px] [@media(max-height:780px)]:leading-[1.4]">
+                    <p className="mt-3.5 max-w-[60ch] text-[clamp(15.5px,1.2vw,18px)] font-semibold leading-[1.45] tracking-[-0.015em] text-[#F2F6FB] [@media(max-height:800px)]:mt-2.5 [@media(max-height:800px)]:text-[15px] [@media(max-height:800px)]:leading-[1.38]">
                       {LEAD}
                     </p>
                   </div>
 
-                  <div className="mt-4 max-w-[60ch] space-y-2.5 text-[14.5px] leading-[1.58] text-[#C6D4E6] xl:text-[15.5px] [@media(max-height:780px)]:mt-2.5 [@media(max-height:780px)]:space-y-2 [@media(max-height:780px)]:text-[13.5px] [@media(max-height:780px)]:leading-[1.46]">
+                  <div className="mt-3.5 max-w-[60ch] space-y-2.5 text-[14.5px] leading-[1.56] text-[#C6D4E6] xl:text-[15px] [@media(max-height:800px)]:mt-2 [@media(max-height:800px)]:space-y-1.5 [@media(max-height:800px)]:text-[13.25px] [@media(max-height:800px)]:leading-[1.44]">
                     {STORY_PARAGRAPHS.map((paragraph) => (
                       <p key={paragraph} data-natalia-story-p className="invisible will-change-transform">
                         {paragraph}
@@ -853,9 +910,9 @@ export function AboutNatalia() {
                     ))}
                   </div>
 
-                  {/* 4 Double-Bezel карточки показателей (2×2 на 1024–1279px, 4×1 на ≥1280px) */}
+                  {/* 4 Double-Bezel карточки показателей всегда в 1 ряд на ≥1024px (без переполнения на ноутбуках) */}
                   <dl
-                    className="mt-5 grid grid-cols-2 gap-2.5 xl:grid-cols-4 xl:gap-3 [@media(max-height:780px)]:mt-3.5 [@media(max-height:780px)]:gap-2"
+                    className="mt-4.5 grid grid-cols-4 gap-2.5 xl:gap-3 [@media(max-height:800px)]:mt-3 [@media(max-height:800px)]:gap-2"
                     style={{ perspective: "1000px" }}
                   >
                     {METRICS.map((m) => (
@@ -867,18 +924,17 @@ export function AboutNatalia() {
                       >
                         <div
                           data-natalia-metric-tilt
-                          className="group relative h-full rounded-[20px] bg-white/[0.045] p-1 ring-1 ring-white/12 transition-colors duration-300 hover:ring-[#E6C18A]/35 [@media(max-height:780px)]:rounded-[16px]"
+                          className="group relative h-full rounded-[18px] bg-white/[0.045] p-1 ring-1 ring-white/12 transition-colors duration-300 hover:ring-[#E6C18A]/35 [@media(max-height:800px)]:rounded-[15px]"
                           style={{ transformStyle: "preserve-3d" }}
                         >
                           <div
-                            className="relative flex h-full flex-col overflow-hidden rounded-[16px] px-3.5 py-3 [@media(max-height:780px)]:rounded-[12px] [@media(max-height:780px)]:px-3 [@media(max-height:780px)]:py-2.5"
+                            className="relative flex h-full flex-col overflow-hidden rounded-[14px] px-3 py-2.5 xl:px-3.5 xl:py-3 [@media(max-height:800px)]:rounded-[11px] [@media(max-height:800px)]:px-2.5 [@media(max-height:800px)]:py-2"
                             style={{
                               background:
-                                "linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 24, 46, 0.76) 100%)",
+                                "linear-gradient(160deg, rgba(255, 255, 255, 0.09) 0%, rgba(10, 24, 46, 0.78) 100%)",
                               boxShadow: "inset 0 1px 0 rgba(255, 244, 220, 0.22)",
                             }}
                           >
-                            {/* Радиальный блик под курсором через --mx / --my */}
                             <div
                               aria-hidden
                               className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -887,15 +943,14 @@ export function AboutNatalia() {
                                   "radial-gradient(200px circle at var(--mx, 50%) var(--my, 50%), rgba(243, 212, 160, 0.18), transparent 72%)",
                               }}
                             />
-                            {/* Золотая hairline-риска 18px → 100% через GPU scaleX */}
                             <span
                               aria-hidden
                               className="relative block h-px w-full origin-left scale-x-[0.18] bg-[#E6C18A] transition-transform duration-500 ease-[var(--ease-expo)] group-hover:scale-x-100"
                             />
-                            <dt className="relative mt-2.5 text-[clamp(1.2rem,1.55vw,1.52rem)] font-semibold leading-tight tracking-[-0.03em] tabular-nums text-white transition-colors duration-300 group-hover:text-[#F3D8AC] [@media(max-height:780px)]:mt-2 [@media(max-height:780px)]:text-[clamp(1.08rem,1.35vw,1.28rem)]">
+                            <dt className="relative mt-2 text-[clamp(1.1rem,1.45vw,1.46rem)] font-semibold leading-tight tracking-[-0.03em] tabular-nums text-white transition-colors duration-300 group-hover:text-[#F3D8AC] [@media(max-height:800px)]:mt-1.5 [@media(max-height:800px)]:text-[clamp(1.02rem,1.28vw,1.24rem)]">
                               {m.value}
                             </dt>
-                            <dd className="relative mt-1 text-[12px] leading-snug text-[#9BB0C9] [@media(max-height:780px)]:text-[11.5px]">
+                            <dd className="relative mt-1 text-[11.5px] leading-snug text-[#9BB0C9] xl:text-[12px] [@media(max-height:800px)]:text-[11px]">
                               {m.label}
                             </dd>
                           </div>
@@ -906,7 +961,7 @@ export function AboutNatalia() {
 
                   <div
                     data-natalia-cta
-                    className="invisible mt-6 [@media(max-height:780px)]:mt-4"
+                    className="invisible mt-5 [@media(max-height:800px)]:mt-3.5"
                   >
                     <FounderCtaButton buttonRef={ctaBtnRef} />
                   </div>
@@ -943,13 +998,12 @@ export function AboutNatalia() {
       {/* === МОБИЛЬНАЯ ВЕРСИЯ (< 1024px) И REDUCED-MOTION (единая сапфировая постановка) === */}
       <div
         ref={mobileRootRef}
-        className={`relative isolate overflow-hidden bg-[#081629] px-[var(--gutter)] py-16 md:py-24 ${
+        className={`relative isolate overflow-hidden bg-[#081629] px-[var(--gutter)] pt-24 pb-16 md:py-24 ${
           reduced ? "block" : "lg:hidden"
         }`}
       >
         <SapphireBackdrop />
 
-        {/* Тонкая декоративная SVG-орбита справа сверху (единый стиль с ПК) */}
         <FounderAtelierFallbackSvg
           className={`absolute -top-20 -right-28 z-[1] h-[420px] w-[420px] md:h-[620px] md:w-[620px] ${
             reduced ? "opacity-25 lg:opacity-90" : "opacity-65"
@@ -982,7 +1036,7 @@ export function AboutNatalia() {
               </p>
             </div>
 
-            {/* 2. Double-Bezel портрет 3:4 (founder-preview) с лёгким параллаксом и дымчатой цитатой */}
+            {/* 2. Double-Bezel портрет 3:4 с лёгким параллаксом и дымчатой цитатой */}
             <div className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <div
                 data-mob-portrait-card={!reduced ? "" : undefined}
@@ -1031,13 +1085,13 @@ export function AboutNatalia() {
               </div>
             </div>
 
-            {/* 3. Три абзаца рассказа (на мобильных БЕЗ анимаций и вращений) */}
+            {/* 3. Три абзаца рассказа */}
             <div className="max-w-[60ch] space-y-4 text-[15.5px] leading-[1.64] text-[#C6D4E6] md:text-[16px] lg:col-span-6 lg:col-start-7 lg:row-start-2">
               {STORY_PARAGRAPHS.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
 
-              {/* 4. Сетка 2×2 Double-Bezel показателей (единый вход на мобильных, 4×1 на reduced ПК) */}
+              {/* 4. Сетка 2×2 Double-Bezel показателей */}
               <div
                 data-mob-metrics={!reduced ? "" : undefined}
                 style={{ perspective: "900px" }}

@@ -1,7 +1,7 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
 - **Обновлено:** 2026-12-24
-- **Кем:** Antigravity (`ft-creative-director` + `ft-web-designer`, v2.23 — объёмная 3D-сцена и WebGL Three.js армиллярная сфера в блоке «О Наталии»)
+- **Кем:** Antigravity (Carbon, v2.24 — бесшовный однокадровый 3D-переход без двоения в `AboutNatalia.tsx` + интерактивная объёмная 3D-орбита из 9 карточек в `Formats.tsx`)
 - **Активная ветка:** `claude/youthful-noether-s4q0b3` (превью `gh-pages`: `https://dkaratsapov-web.github.io/-tourism/`)
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
@@ -30,6 +30,9 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-24 (v2.24 — фикс промежуточного двоения при скролле в `AboutNatalia.tsx` + интерактивная 3D-орбита карточек в `Formats.tsx`):**
+  - В `AboutNatalia.tsx` полностью устранён артефакт наложения двух копий портрета на промежуточном скролле (`0.16–0.50`): убран дублирующий слой `L2`, и вся десктопная сцена переведена на **единый непрерывный 3D-кадр** (`monolithRig` → `monolithOrbit` → `monolithTilt`), который стартует во весь экран (`100vw × 100svh`, `border-radius: 0px`) со стартовой цитатой справа, после ухода цитаты (`0.07–0.21`) по 3D-дуге (`z: 0 → -95px → 0`, `rotateY: 0° → 9.5° → 7.5°`, `border-radius → 24px`) перелетает в левый слот (`col 1–5`) как Double-Bezel монолит с парящей на `+52px` Z плашкой цитаты и симметричным кадрированием портрета (`object-[17%_18%]`). Все 4 карточки показателей поставлены в 1 ряд на `≥1024px` (без переполнения на ноутбуках `1366×720`), при возврате скролла вверх автоматически сбрасывается hover-tilt.
+  - В `Formats.tsx` собрана интерактивная объёмная **3D-галерея (эллиптическая орбита)** из всех 9 карточек форматов отдыха: передняя карточка ближе и крупнее (`z > 0`), соседние и дальние карточки уходят в глубину и выше по 3D-дуге с воздушной перспективой; поддержаны перетаскивание мышью и тач-свайп с инерцией, горизонтальный свайп тачпадом, стрелки `←`/`→` и клавиатура, клик по любой боковой/дальней карточке для подлёта на передний план, клик по центральной карточке для открытия `LeadDialog` с выбранным форматом, быстрые чипы `01..09`, живой 3D-наклон за курсором и переключатель «3D-галерея / Все 9 плитками».
 - **2026-12-24 (v2.23 — объёмная 3D-сцена и WebGL Three.js в `AboutNatalia.tsx`, `ft-creative-director` + `ft-web-designer`):**
   - Создана полная арт-дирекция `docs/concept/about-natalia-3d-spec.md` (на базе скиллов `lume` + `motion-art-direction`).
   - Создан ленивый 3D WebGL-канвас `site/src/components/motion/FounderAtelierCanvas.tsx` (`three` + `@react-three/fiber`, ~9 draw calls, пауза вне экрана через `IntersectionObserver`, отдельный lazy-чанк): 3D-армиллярная сфера с золотым меридианом `#E6C18A`, эгейской орбитой `#4CA9CF`, 72 навигационными рисками (`InstancedMesh`), 3 дугами перелётов (`TubeGeometry` с `setDrawRange` по скроллу `0.45→0.85`), 4 маячками и 150 световыми частицами + `FounderAtelierFallbackSvg.tsx` для мобильных и `reduced-motion`.
