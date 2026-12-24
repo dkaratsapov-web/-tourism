@@ -771,48 +771,22 @@ export function Formats() {
               })}
             </div>
 
-            {/* Панель быстрого выбора любого из 9 форматов + CTA активной карточки */}
-            <div className="mt-4 flex flex-col items-center gap-4">
-              <div className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
-                {FORMAT_TILES.map((item, idx) => {
-                  const selected = idx === activeIndex;
-                  return (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => goToIndex(idx)}
-                      aria-current={selected ? "true" : undefined}
-                      className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-all duration-300 sm:text-[13px] ${
-                        selected
-                          ? "border-[var(--ink)] bg-[var(--ink)] text-white shadow-[0_10px_22px_-10px_rgba(15,30,54,0.45)]"
-                          : "border-[var(--ink)]/12 bg-[#F7F9FC] text-[var(--ink-soft)] hover:border-[var(--ink)]/30 hover:bg-white hover:text-[var(--ink)]"
-                      }`}
-                    >
-                      <span className="mr-1.5 text-[11px] tabular-nums opacity-65">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      {item.title}
-                    </button>
-                  );
-                })}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-center gap-3 text-[13px] text-[var(--ink-soft)]">
-                <span className="tabular-nums font-medium text-[var(--ink)]">
-                  {String(activeIndex + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}
-                </span>
-                <span aria-hidden className="text-[var(--ink)]/25">
-                  ·
-                </span>
-                <button
-                  type="button"
-                  onClick={() => openLeadDialog({ format: activeItem.title })}
-                  className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[var(--aegean)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
-                >
-                  <span>Подобрать: {activeItem.title}</span>
-                  <span aria-hidden>↗</span>
-                </button>
-              </div>
+            {/* Счётчик и действие для активной карточки */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[13px] text-[var(--ink-soft)]">
+              <span className="tabular-nums font-medium text-[var(--ink)]">
+                {String(activeIndex + 1).padStart(2, "0")} / {String(COUNT).padStart(2, "0")}
+              </span>
+              <span aria-hidden className="text-[var(--ink)]/25">
+                ·
+              </span>
+              <button
+                type="button"
+                onClick={() => openLeadDialog({ format: activeItem.title })}
+                className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[var(--aegean)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
+              >
+                <span>Подобрать: {activeItem.title}</span>
+                <span aria-hidden>↗</span>
+              </button>
             </div>
           </div>
         ) : (
