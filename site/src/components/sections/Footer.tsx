@@ -8,7 +8,7 @@ export function Footer() {
     >
       <div className="mx-auto max-w-[1520px] px-[var(--gutter)]">
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/15 pb-5 text-[12px] font-medium tracking-[0.12em] text-white/60 uppercase">
-          <span>Онлайн-турагентство · ~15 лет опыта</span>
+          <span>Онлайн-турагентство · 15 лет в туризме</span>
           <span>Отдых и индивидуальные маршруты по всему миру</span>
         </div>
 

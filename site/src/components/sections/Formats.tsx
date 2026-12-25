@@ -12,6 +12,7 @@ interface FormatTile {
   image: string;
   alt: string;
   posClass: string;
+  ringPosClass?: string;
 }
 
 const FORMAT_TILES: readonly FormatTile[] = [
@@ -85,7 +86,8 @@ const FORMAT_TILES: readonly FormatTile[] = [
     desc: "Бизнес-встречи, международные выставки, конференции и корпоративные выезды.",
     image: "/media/formats/09-business.webp",
     alt: "Путешественник с чемоданом у панорамного окна аэропорта.",
-    posClass: "object-[54%_52%] min-[701px]:max-[970px]:object-[50%_42%]",
+    posClass: "object-[50%_83%] min-[701px]:max-[970px]:object-[50%_40%]",
+    ringPosClass: "object-[54%_52%]",
   },
 ];
 
@@ -695,7 +697,7 @@ export function Formats() {
                         loading="eager"
                         decoding="async"
                         draggable={false}
-                        className={`h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.05] ${item.posClass}`}
+                        className={`h-full w-full object-cover transition-transform duration-700 ease-[var(--ease-expo)] group-hover:scale-[1.05] ${item.ringPosClass ?? item.posClass}`}
                       />
 
                       {/* Градиент читаемости */}

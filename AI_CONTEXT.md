@@ -1,7 +1,7 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
 - **Обновлено:** 2026-12-25
-- **Кем:** Antigravity (Carbon, v2.24.3 — аудит и унификация вёрстки всех 3 форм сайта: `LeadDialog`, `Lead`, `CustomRouteInlineForm`)
+- **Кем:** Antigravity (Carbon, v2.24.4 — финальная сверка по ZIP-архиву ТЗ 02–11: отдельные фото историй без дублей блока 10, точный `object-position` плитки 09 в сетке, унификация `15 лет в туризме` в футере)
 - **Активная ветка:** `claude/youthful-noether-s4q0b3` (превью `gh-pages`: `https://dkaratsapov-web.github.io/-tourism/`)
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
@@ -30,6 +30,10 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-25 (v2.24.4 — контрольная сверка со всеми файлами ZIP-архива ТЗ 02–11):**
+  - В `Cases.tsx` (блок 11) иллюстрации двух историй разведены с плитками блока 10 (`format-cappadocia.webp` для истории по Турции и `case-step-01.webp` для круиза в Персидском заливе), чтобы соседние блоки 10 и 11 не дублировали одни и те же кадры.
+  - В `Formats.tsx` (блок 10) разделено кадрирование плитки №9: `54% 52%` для бокового ракурса в 3D-галерее и строгое `50% 83%` / `50% 40%` (701–970px) из `Фото.md` для режима сетки «Все 9 плитками».
+  - В `Footer.tsx` убрана последняя тильда `~15 лет опыта` → `15 лет в туризме`.
 - **2026-12-25 (v2.24.3 — полный аудит и исправление вёрстки всех 3 форм сайта в `Lead.tsx`):**
   - Исправлен вылет кнопки `+` из счётчиков «Взрослых / Детей» («Количество человек»): вынесен единый пропорциональный контрол `GuestCounters` (`1.14fr / 1fr`, `overflow-hidden`, `min-w-0`, капсульные степперы `− / +` с `disabled` на границах `1..12` и `0..8`), совпадающий по высоте с соседними полями (`h-10` в модалке, `h-12` в открытых формах).
   - Выровнены базовые линии заголовков «Имя *» и «Телефон *» (`Telegram / MAX / Позвонить` через общий `PhoneFieldHeader`, `min-h-6`), добавлен `min-w-0` во все grid-колонки всех трёх форм (`LeadDialog`, `CustomRouteInlineForm`, `#lead`) и скорректированы брейкпоинты 2-колоночной сетки (`74rem` и `4.6fr / 7.4fr` в модалке, `min-[1120px]`/`min-[1140px]` в открытых формах), чтобы на `1024–1139px` и `360px` ни один контрол не сжимался ниже комфортной ширины.
