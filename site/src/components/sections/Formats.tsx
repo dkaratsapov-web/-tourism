@@ -508,7 +508,7 @@ export function Formats() {
       ref={sectionRef}
       id="formaty"
       aria-labelledby="formats-title"
-      className="overflow-x-clip bg-white px-[var(--gutter)] py-20 md:py-28"
+      className="overflow-x-clip bg-white px-[var(--gutter)] pt-18 pb-11 md:pt-24 md:pb-14"
     >
       <div className="mx-auto max-w-[1520px]">
         {/* Шапка блока + переключатель 3D-орбита / Сетка */}
@@ -850,7 +850,7 @@ export function Formats() {
         )}
 
         {/* Нижняя полоса под витриной */}
-        <div className="mt-10 flex flex-col items-start justify-between gap-5 border-t border-[var(--ink)]/12 pt-7 sm:flex-row sm:items-center md:mt-12 md:pt-8">
+        <div className="mt-8 flex flex-col items-start justify-between gap-5 border-t border-[var(--ink)]/12 pt-6 sm:flex-row sm:items-center md:mt-9 md:pt-7">
           <div className="max-w-[40rem]">
             <h3 className="text-[21px] font-semibold tracking-[-0.02em] text-[var(--ink)] sm:text-[24px]">
               Есть своя идея путешествия?
