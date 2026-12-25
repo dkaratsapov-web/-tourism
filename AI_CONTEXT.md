@@ -1,7 +1,7 @@
 # AI_CONTEXT.md — Fashion Tours (`dkaratsapov-web/-tourism`)
 
 - **Обновлено:** 2026-12-25
-- **Кем:** Antigravity (Carbon, v2.24.2 — поджата нижняя высота и отступы в `Formats.tsx`)
+- **Кем:** Antigravity (Carbon, v2.24.3 — аудит и унификация вёрстки всех 3 форм сайта: `LeadDialog`, `Lead`, `CustomRouteInlineForm`)
 - **Активная ветка:** `claude/youthful-noether-s4q0b3` (превью `gh-pages`: `https://dkaratsapov-web.github.io/-tourism/`)
 - **Публичный репозиторий:** `https://github.com/dkaratsapov-web/-tourism` (локально `/home/agywork/projects/-tourism`, симлинк `/home/agywork/.gemini/antigravity/scratch/-tourism`)
 
@@ -30,6 +30,10 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-25 (v2.24.3 — полный аудит и исправление вёрстки всех 3 форм сайта в `Lead.tsx`):**
+  - Исправлен вылет кнопки `+` из счётчиков «Взрослых / Детей» («Количество человек»): вынесен единый пропорциональный контрол `GuestCounters` (`1.14fr / 1fr`, `overflow-hidden`, `min-w-0`, капсульные степперы `− / +` с `disabled` на границах `1..12` и `0..8`), совпадающий по высоте с соседними полями (`h-10` в модалке, `h-12` в открытых формах).
+  - Выровнены базовые линии заголовков «Имя *» и «Телефон *» (`Telegram / MAX / Позвонить` через общий `PhoneFieldHeader`, `min-h-6`), добавлен `min-w-0` во все grid-колонки всех трёх форм (`LeadDialog`, `CustomRouteInlineForm`, `#lead`) и скорректированы брейкпоинты 2-колоночной сетки (`74rem` и `4.6fr / 7.4fr` в модалке, `min-[1120px]`/`min-[1140px]` в открытых формах), чтобы на `1024–1139px` и `360px` ни один контрол не сжимался ниже комфортной ширины.
+  - В `CustomRouteInlineForm` добавлены переключатель `Telegram / MAX / Позвонить`, фокус на первое ошибочное поле и единый экран подтверждения `SentConfirmation` с кнопками «Открыть Telegram», «Открыть MAX» и «Скопировать текст».
 - **2026-12-25 (v2.24.2 — сокращён нижний отступ блока «Форматы путешествий»):** в `Formats.tsx` уменьшена высота нижнего поля под строкой «Есть своя идея путешествия?» (`pb-28 → pb-14` на ПК, `pb-20 → pb-11` на мобильных + аккуратнее подтянут разделитель `mt-12 pt-8 → mt-9 pt-7`).
 - **2026-12-24 (v2.24 — фикс промежуточного двоения при скролле в `AboutNatalia.tsx` + интерактивная 3D-орбита карточек в `Formats.tsx`):**
   - В `AboutNatalia.tsx` полностью устранён артефакт наложения двух копий портрета на промежуточном скролле (`0.16–0.50`): убран дублирующий слой `L2`, и вся десктопная сцена переведена на **единый непрерывный 3D-кадр** (`monolithRig` → `monolithOrbit` → `monolithTilt`), который стартует во весь экран (`100vw × 100svh`, `border-radius: 0px`) со стартовой цитатой справа, после ухода цитаты (`0.07–0.21`) по 3D-дуге (`z: 0 → -95px → 0`, `rotateY: 0° → 9.5° → 7.5°`, `border-radius → 24px`) перелетает в левый слот (`col 1–5`) как Double-Bezel монолит с парящей на `+52px` Z плашкой цитаты и симметричным кадрированием портрета (`object-[17%_18%]`). Все 4 карточки показателей поставлены в 1 ряд на `≥1024px` (без переполнения на ноутбуках `1366×720`), при возврате скролла вверх автоматически сбрасывается hover-tilt.
