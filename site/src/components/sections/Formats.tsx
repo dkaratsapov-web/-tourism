@@ -510,7 +510,7 @@ export function Formats() {
       ref={sectionRef}
       id="formaty"
       aria-labelledby="formats-title"
-      className="overflow-x-clip bg-white px-[var(--gutter)] pt-18 pb-11 md:pt-24 md:pb-14"
+      className="relative isolate z-10 overflow-x-clip bg-white px-[var(--gutter)] pt-18 pb-11 md:pt-24 md:pb-14"
     >
       <div className="mx-auto max-w-[1520px]">
         {/* Шапка блока + переключатель 3D-орбита / Сетка */}
@@ -601,7 +601,7 @@ export function Formats() {
               onPointerUp={finishDrag}
               onPointerCancel={finishDrag}
               onWheel={handleWheel}
-              className="relative h-[445px] w-full cursor-grab touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--aegean)]/45 focus-visible:ring-offset-4 active:cursor-grabbing sm:h-[505px] lg:h-[565px]"
+              className="relative isolate h-[445px] w-full cursor-grab touch-pan-y select-none outline-none focus-visible:ring-2 focus-visible:ring-[var(--aegean)]/45 focus-visible:ring-offset-4 active:cursor-grabbing sm:h-[505px] lg:h-[565px]"
             >
               {/* Фоновые навигационные орбиты и мягкий воздушный ореол глубины */}
               <div

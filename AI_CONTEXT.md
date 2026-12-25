@@ -30,6 +30,7 @@
 - **18 скиллов:** `ft-visual-qa`, `ft-deploy-guard` + 16 скиллов моушна и веб-дизайна (`lume`, `kinetic-typography`, `motion-art-direction`, `animation-principles`, `transitions`, `motion-design`, `motion-background`, `creative-direction`, `shot-composition`, `color-motion`, `logo-animation`, `cinematic-video`, `remotion-video`, `remotion-motion`, `beat-sync`, `beat-sync-editing`).
 
 ## Последние изменения
+- **2026-12-25 (v2.24.5 — изоляция z-index 3D-карточек в `Formats.tsx` под фиксированной шапкой):** добавлен изолированный контекст наложения (`relative isolate z-10`) на секцию `#formaty` и 3D-сцену, чтобы карточки с внутренним `z-index: 20..100` и стрелки `z-[130]` никогда не перекрывали фиксированную Liquid Glass шапку (`z-50`) при прокрутке.
 - **2026-12-25 (v2.24.4 — контрольная сверка со всеми файлами ZIP-архива ТЗ 02–11):**
   - В `Cases.tsx` (блок 11) иллюстрации двух историй разведены с плитками блока 10 (`format-cappadocia.webp` для истории по Турции и `case-step-01.webp` для круиза в Персидском заливе), чтобы соседние блоки 10 и 11 не дублировали одни и те же кадры.
   - В `Formats.tsx` (блок 10) разделено кадрирование плитки №9: `54% 52%` для бокового ракурса в 3D-галерее и строгое `50% 83%` / `50% 40%` (701–970px) из `Фото.md` для режима сетки «Все 9 плитками».
