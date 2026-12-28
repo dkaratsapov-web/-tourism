@@ -29,6 +29,18 @@ const STORY_PARAGRAPHS = [
 ] as const;
 
 const QUOTE = "«Я подбираю туры так, как выбрала бы для себя и своих близких»";
+// Предразбиение цитаты на слова и символы: все слова сразу стоят на своих финальных строках (0 скачков переносов при печати).
+const QUOTE_TOKENS = (() => {
+  const tokens: Array<{ chars: Array<{ ch: string; idx: number }>; isSpace: boolean }> = [];
+  let cursor = 0;
+  for (const part of QUOTE.split(/(\s+)/)) {
+    if (!part) continue;
+    const isSpace = /^\s+$/.test(part);
+    const chars = Array.from(part).map((ch) => ({ ch, idx: cursor++ }));
+    tokens.push({ chars, isSpace });
+  }
+  return tokens;
+})();
 const QUOTE_AUTHOR = "Наталия, основательница Fashion Tours";
 const QUOTE_AUTHOR_HERO = "Наталия · основательница Fashion Tours";
 const CTA_LABEL = "Обсудить путешествие";
@@ -1369,16 +1381,36 @@ export function AboutNatalia() {
                     aria-label={QUOTE}
                     className="display relative mt-5 text-[clamp(2.05rem,3.3vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_10px_36px_rgba(2,9,20,0.52)]"
                   >
-                    <span aria-hidden className="invisible select-none">
-                      {QUOTE}
-                    </span>
-                    <span aria-hidden className="absolute inset-0">
-                      {QUOTE.slice(0, typedChars)}
-                      <span
-                        className={`ml-[2px] inline-block h-[0.86em] w-[2px] translate-y-[0.08em] rounded-full bg-[#E6C18A] align-baseline shadow-[0_0_12px_rgba(230,193,138,0.65)] transition-opacity duration-500 ${
-                          caretVisible ? "animate-type-caret opacity-100" : "opacity-0"
-                        }`}
-                      />
+                    <span aria-hidden>
+                      {QUOTE_TOKENS.map((token, tIdx) =>
+                        token.isSpace ? (
+                          <span key={`sp-${tIdx}`}>
+                            {token.chars.map(({ ch, idx }) => (
+                              <span key={idx} className={idx < typedChars ? "opacity-100" : "opacity-0"}>
+                                {ch}
+                              </span>
+                            ))}
+                          </span>
+                        ) : (
+                          <span key={`w-${tIdx}`} className="inline-block whitespace-nowrap">
+                            {token.chars.map(({ ch, idx }) => (
+                              <span key={idx}>
+                                {caretVisible && typedChars === 0 && idx === 0 && (
+                                  <span className="relative inline-block w-0 align-baseline">
+                                    <span className="animate-type-caret absolute bottom-[0.04em] left-0 h-[0.86em] w-[2px] rounded-full bg-[#E6C18A] shadow-[0_0_12px_rgba(230,193,138,0.65)]" />
+                                  </span>
+                                )}
+                                <span className={idx < typedChars ? "opacity-100" : "opacity-0"}>{ch}</span>
+                                {caretVisible && idx === typedChars - 1 && (
+                                  <span className="relative inline-block w-0 align-baseline">
+                                    <span className="animate-type-caret absolute bottom-[0.04em] left-[2px] h-[0.86em] w-[2px] rounded-full bg-[#E6C18A] shadow-[0_0_12px_rgba(230,193,138,0.65)]" />
+                                  </span>
+                                )}
+                              </span>
+                            ))}
+                          </span>
+                        ),
+                      )}
                     </span>
                   </blockquote>
                   <p className="mt-5 text-[15px] font-medium tracking-[0.01em] text-[#E6C18A]">
