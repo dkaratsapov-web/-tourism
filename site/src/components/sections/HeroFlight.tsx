@@ -216,11 +216,17 @@ export function HeroFlight() {
       tl.fromTo(q("[data-sea-caption]"), { autoAlpha: 0, y: 28 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "expo.out" }, 3.84)
         .to(q("[data-sea-caption]"), { autoAlpha: 0, y: -24, duration: 0.25, ease: "power2.in" }, 4.58);
 
-      // «Шторка» моря улетает вверх, открывая экран с интерактивной картой курортов мира
+      // «Шторка» моря улетает вверх, открывая чистую белую типографическую сцену с выезжающей анимацией текста
       tl.set(q("[data-curtain]"), { pointerEvents: "auto" }, 4.7)
         .to(q("[data-curtain]"), { yPercent: -100, duration: 0.75, ease: "power3.inOut" }, 4.74)
         .set(q("[data-curtain]"), { pointerEvents: "none" }, 5.22)
-        .fromTo(q("[data-after-curtain]"), { opacity: 0.45, y: 20 }, { opacity: 1, y: 0, duration: 0.55, ease: "power2.out" }, 4.84)
+        .fromTo(q("[data-after-curtain]"), { opacity: 0.45 }, { opacity: 1, duration: 0.45, ease: "power2.out" }, 4.82)
+        .fromTo(
+          q("[data-after-copy]"),
+          { opacity: 0, y: 36 },
+          { opacity: 1, y: 0, duration: 0.58, ease: "expo.out" },
+          4.86,
+        )
         .to({}, { duration: 0.52 });
 
       tl.to(q("[data-progress]"), { scaleX: 1, duration: tl.duration() }, 0);
@@ -234,56 +240,61 @@ export function HeroFlight() {
   if (reduced) return <StaticHero />;
 
   return (
-    <section
-      ref={root}
-      aria-labelledby="hero-title"
-      className="relative h-[420svh] bg-white md:h-[500svh]"
-    >
-      <div className="sticky top-0 h-svh overflow-hidden bg-white">
-        {/* Интерактивная карта мира с реальными курортами под «шторкой» */}
-        <div
-          data-after-curtain
-          className="absolute inset-0 z-0 isolate flex flex-col items-center justify-start overflow-hidden bg-white px-[var(--gutter)] pt-[calc(var(--header-h)+12px)] text-center md:pt-[calc(var(--header-h)+20px)]"
-        >
-          <InteractiveWorldMap />
+    <>
+      <section
+        ref={root}
+        aria-labelledby="hero-title"
+        className="relative h-[420svh] bg-white md:h-[500svh]"
+      >
+        <div className="sticky top-0 h-svh overflow-hidden bg-white">
+          {/* Чистый белый типографический экран под «шторкой» — максимум воздуха, карта вынесена самостоятельным блоком ниже */}
+          <div
+            data-after-curtain
+            className="absolute inset-0 z-0 isolate flex flex-col items-center justify-center overflow-hidden bg-white px-[var(--gutter)] pt-[var(--header-h)] pb-20 text-center md:pb-28"
+          >
+            {/* Едва заметный верхний воздушный свет — сохраняет чистоту белого фона */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-x-0 top-0 h-[42%] bg-[radial-gradient(ellipse_70%_80%_at_50%_0%,rgba(169,205,235,0.14)_0%,rgba(255,255,255,0)_74%)]"
+            />
 
-          <div className="pointer-events-none relative z-20 flex max-w-[820px] flex-col items-center">
-            <p className="label text-[var(--aegean)]">Зачем нужен личный турагент?</p>
-            <p className="display mt-2.5 max-w-[22ch] text-[clamp(1.65rem,3.3vw,3.05rem)] text-[var(--ink)]">
-              Десятки курортов, сотни отелей. Как выбрать лучшее?
-            </p>
-            <p className="mt-2.5 max-w-[40rem] text-[14px] leading-[1.52] text-[var(--ink-soft)] md:text-[15.5px]">
-              За 15 лет в туризме мы лично побывали в сотнях отелей, изучили тысячи отзывов гостей и знаем, куда наши туристы возвращаются из года в год.
-            </p>
-            <p className="mt-1.5 max-w-[40rem] text-[14px] font-semibold leading-[1.52] text-[var(--ink)] md:text-[15.5px]">
-              Опираясь на этот опыт, мы подберём 3–5 лучших вариантов именно для вас — с учётом ваших пожеланий, дат и бюджета.
-            </p>
-            <div className="pointer-events-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 md:mt-5">
-              <button
-                type="button"
-                onClick={() =>
-              openLeadDialog({
-                sourceBlock: "Первый экран",
-                sourceButton: "Обсудить поездку",
-              })
-            }
-                className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-6 text-[14.5px] font-medium text-white shadow-[0_10px_24px_-10px_rgba(15,30,54,0.35)] transition-colors hover:bg-[var(--aegean)]"
-              >
-                Подобрать поездку
-                <span aria-hidden>→</span>
-              </button>
-              <a
-                href="#napravleniya"
-                className="inline-flex h-11 items-center rounded-full border border-[var(--ink)]/16 bg-white/85 px-5 text-[14.5px] font-medium text-[var(--ink)] backdrop-blur-md transition-colors hover:border-[var(--ink)] hover:bg-white"
-              >
-                Смотреть направления ↓
-              </a>
+            <div
+              data-after-copy
+              className="relative z-20 flex max-w-[840px] flex-col items-center will-change-transform"
+            >
+              <p className="label text-[var(--aegean)]">Зачем нужен личный турагент?</p>
+              <h2 className="display mt-4 max-w-[20ch] text-[clamp(2rem,4.1vw,3.75rem)] leading-[1.06] text-[var(--ink)]">
+                Десятки курортов, сотни отелей. Как выбрать лучшее?
+              </h2>
+              <p className="mt-5 max-w-[42rem] text-[15px] leading-[1.6] text-[var(--ink-soft)] md:text-[17px]">
+                За 15 лет в туризме мы лично побывали в сотнях отелей, изучили тысячи отзывов гостей и знаем, куда наши туристы возвращаются из года в год.
+              </p>
+              <p className="mt-2.5 max-w-[42rem] text-[15px] font-semibold leading-[1.58] text-[var(--ink)] md:text-[17px]">
+                Опираясь на этот опыт, мы подберём 3–5 лучших вариантов именно для вас — с учётом ваших пожеланий, дат и бюджета.
+              </p>
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openLeadDialog({
+                      sourceBlock: "06. После шторки",
+                      sourceButton: "Подобрать поездку",
+                    })
+                  }
+                  className="inline-flex h-12 cursor-pointer items-center gap-2.5 rounded-full bg-[var(--ink)] px-7 text-[15px] font-medium text-white shadow-[0_14px_30px_-12px_rgba(15,30,54,0.35)] transition-colors hover:bg-[var(--aegean)]"
+                >
+                  Подобрать поездку
+                  <span aria-hidden>→</span>
+                </button>
+                <a
+                  href="#napravleniya"
+                  className="inline-flex h-12 items-center rounded-full border border-[var(--ink)]/16 bg-white px-6 text-[15px] font-medium text-[var(--ink)] transition-colors hover:border-[var(--ink)] hover:bg-[var(--surface)]"
+                >
+                  Смотреть направления ↓
+                </a>
+              </div>
             </div>
-            <p className="mt-2.5 hidden text-[11.5px] font-medium tracking-[0.04em] text-[var(--ink-soft)]/80 md:block">
-              Наведите или нажмите на любой курорт на карте, чтобы посмотреть перелёт, сезон и детали
-            </p>
           </div>
-        </div>
 
         {/* Основная сцена: небо и море сзади, поверх — лёгкая векторная стена салона с вертикальным иллюминатором */}
         <div data-curtain className="absolute inset-0 z-10 isolate overflow-hidden bg-[var(--ink)]">
@@ -614,6 +625,29 @@ export function HeroFlight() {
           </div>
         </div>
       </div>
-    </section>
+      </section>
+
+      {/* Самостоятельный интерактивный блок карты мира — мягко подъезжает под чистый воздух заголовка */}
+      <section
+        id="karta"
+        aria-label="Интерактивная карта курортов мира"
+        className="relative z-10 -mt-16 bg-transparent px-[var(--gutter)] pb-16 md:-mt-24 md:pb-24"
+      >
+        <div
+          data-reveal="fade"
+          className="relative mx-auto h-[580px] max-w-[1520px] overflow-hidden rounded-[32px] border border-[var(--ink)]/10 bg-[linear-gradient(180deg,#ffffff_0%,#f7fbff_48%,#edf4fc_100%)] shadow-[0_32px_84px_-38px_rgba(15,30,54,0.22)] sm:h-[630px] md:h-[690px] lg:h-[730px]"
+        >
+          <InteractiveWorldMap />
+
+          {/* Аккуратная верхняя подсказка над картой — не пересекается ни с одним курортом */}
+          <div className="pointer-events-none absolute inset-x-4 top-4 z-20 flex justify-center md:top-5">
+            <p className="inline-flex items-center gap-2 rounded-full border border-[var(--ink)]/10 bg-white/88 px-4 py-1.5 text-[11.5px] font-medium tracking-[0.02em] text-[var(--ink-soft)] shadow-[0_8px_22px_-12px_rgba(15,30,54,0.2)] backdrop-blur-md md:text-[12.5px]">
+              <span aria-hidden className="size-1.5 rounded-full bg-[var(--aegean)]" />
+              <span>Наведите или нажмите на любой курорт на карте, чтобы посмотреть перелёт, сезон и детали</span>
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
   );
 }
