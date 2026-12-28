@@ -544,23 +544,23 @@ export function AboutNatalia() {
       if (index >= QUOTE.length) {
         timerId = window.setTimeout(() => {
           if (!cancelled) setCaretVisible(false);
-        }, 1400);
+        }, 1800);
         return;
       }
 
       const ch = QUOTE[index - 1];
       const delay =
         ch === ","
-          ? 190
+          ? 340
           : ch === "«"
-            ? 110
+            ? 180
             : ch === " "
-              ? 22
-              : 30 + ((index * 7) % 14);
+              ? 48
+              : 66 + ((index * 11) % 24);
       timerId = window.setTimeout(step, delay);
     };
 
-    timerId = window.setTimeout(step, 220);
+    timerId = window.setTimeout(step, 360);
 
     return () => {
       cancelled = true;
