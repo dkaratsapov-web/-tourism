@@ -274,6 +274,9 @@ export function AboutNatalia() {
   const [nearView, setNearView] = useState(false);
   const [inView, setInView] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
+  const [typedChars, setTypedChars] = useState(0);
+  const [caretVisible, setCaretVisible] = useState(false);
+  const hasTypedHeroRef = useRef(false);
 
   const handleWebglFallback = useCallback(() => {
     setWebglFailed(true);
@@ -501,6 +504,69 @@ export function AboutNatalia() {
       viewObserver.disconnect();
     };
   }, [reduced, isDesktop]);
+
+  // Посимвольная печать стартовой цитаты при появлении панорамы в кадре (0 CLS за счёт скрытого резерва высоты).
+  useEffect(() => {
+    if (reduced || !isDesktop) return;
+
+    if (!inView) {
+      const el = sectionRef.current;
+      if (el && el.getBoundingClientRect().top > window.innerHeight * 0.5) {
+        hasTypedHeroRef.current = false;
+        setTypedChars(0);
+        setCaretVisible(false);
+      }
+      return;
+    }
+
+    if (scrollProgressRef.current >= 0.2) {
+      hasTypedHeroRef.current = true;
+      setTypedChars(QUOTE.length);
+      setCaretVisible(false);
+      return;
+    }
+
+    if (hasTypedHeroRef.current) return;
+    hasTypedHeroRef.current = true;
+
+    let cancelled = false;
+    let timerId: number | null = null;
+    let index = 0;
+
+    setTypedChars(0);
+    setCaretVisible(true);
+
+    const step = () => {
+      if (cancelled) return;
+      index += 1;
+      setTypedChars(index);
+
+      if (index >= QUOTE.length) {
+        timerId = window.setTimeout(() => {
+          if (!cancelled) setCaretVisible(false);
+        }, 1400);
+        return;
+      }
+
+      const ch = QUOTE[index - 1];
+      const delay =
+        ch === ","
+          ? 190
+          : ch === "«"
+            ? 110
+            : ch === " "
+              ? 22
+              : 30 + ((index * 7) % 14);
+      timerId = window.setTimeout(step, delay);
+    };
+
+    timerId = window.setTimeout(step, 220);
+
+    return () => {
+      cancelled = true;
+      if (timerId !== null) window.clearTimeout(timerId);
+    };
+  }, [inView, reduced, isDesktop]);
 
   // Десктопная 3D скролл-сцена (≥ 1024px) и отдельная мобильная постановка (< 1024px).
   useEffect(() => {
@@ -1294,8 +1360,21 @@ export function AboutNatalia() {
                     <span className="size-1.5 rounded-full bg-[#E6C18A]" />
                     {EYEBROW}
                   </span>
-                  <blockquote className="display mt-5 text-[clamp(2.05rem,3.3vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_10px_36px_rgba(2,9,20,0.52)]">
-                    {QUOTE}
+                  <blockquote
+                    aria-label={QUOTE}
+                    className="display relative mt-5 text-[clamp(2.05rem,3.3vw,3.35rem)] font-medium leading-[1.12] tracking-[-0.03em] text-white drop-shadow-[0_10px_36px_rgba(2,9,20,0.52)]"
+                  >
+                    <span aria-hidden className="invisible select-none">
+                      {QUOTE}
+                    </span>
+                    <span aria-hidden className="absolute inset-0">
+                      {QUOTE.slice(0, typedChars)}
+                      <span
+                        className={`ml-[2px] inline-block h-[0.86em] w-[2px] translate-y-[0.08em] rounded-full bg-[#E6C18A] align-baseline shadow-[0_0_12px_rgba(230,193,138,0.65)] transition-opacity duration-500 ${
+                          caretVisible ? "animate-type-caret opacity-100" : "opacity-0"
+                        }`}
+                      />
+                    </span>
                   </blockquote>
                   <p className="mt-5 text-[15px] font-medium tracking-[0.01em] text-[#E6C18A]">
                     {QUOTE_AUTHOR_HERO}
