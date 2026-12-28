@@ -157,7 +157,24 @@ export function HotelReviews() {
  */
 export function Letters() {
   const scrollerRef = useRef<HTMLUListElement>(null);
+  const cardBtnRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const lastOpenedIdxRef = useRef<number | null>(null);
   const [zoomedIdx, setZoomedIdx] = useState<number | null>(null);
+
+  const openLightbox = (idx: number) => {
+    lastOpenedIdxRef.current = idx;
+    setZoomedIdx(idx);
+  };
+
+  const closeLightbox = () => {
+    const returnIdx = zoomedIdx ?? lastOpenedIdxRef.current;
+    setZoomedIdx(null);
+    if (returnIdx !== null) {
+      requestAnimationFrame(() => {
+        cardBtnRefs.current[returnIdx]?.focus();
+      });
+    }
+  };
 
   const slide = (dir: -1 | 1) => {
     const el = scrollerRef.current;
@@ -168,7 +185,13 @@ export function Letters() {
   useEffect(() => {
     if (zoomedIdx === null) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setZoomedIdx(null);
+      if (e.key === "Escape") {
+        const returnIdx = zoomedIdx;
+        setZoomedIdx(null);
+        requestAnimationFrame(() => {
+          cardBtnRefs.current[returnIdx]?.focus();
+        });
+      }
       if (e.key === "ArrowRight") setZoomedIdx((i) => (i === null ? 0 : (i + 1) % LETTERS.length));
       if (e.key === "ArrowLeft") setZoomedIdx((i) => (i === null ? 0 : (i - 1 + LETTERS.length) % LETTERS.length));
     };
@@ -223,10 +246,13 @@ export function Letters() {
             <li key={item.id} className="w-[78vw] max-w-[330px] shrink-0 snap-start lg:w-auto lg:max-w-none">
               <article className="group flex h-full flex-col rounded-[28px] bg-[var(--surface)] p-2.5 ring-1 ring-[var(--ink)]/8 transition-all duration-300 ease-[var(--ease-expo)] hover:-translate-y-1 hover:shadow-[0_24px_48px_-24px_rgba(15,30,54,0.22)]">
                 <button
+                  ref={(node) => {
+                    cardBtnRefs.current[idx] = node;
+                  }}
                   type="button"
-                  onClick={() => setZoomedIdx(idx)}
+                  onClick={() => openLightbox(idx)}
                   aria-label={`Открыть скриншот отзыва: ${item.author}`}
-                  className="relative block aspect-[472/1024] w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_-18px_rgba(15,30,54,0.18)]"
+                  className="relative block aspect-[472/1024] w-full cursor-zoom-in overflow-hidden rounded-[22px] bg-white shadow-[0_10px_28px_-18px_rgba(15,30,54,0.18)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aegean)]"
                 >
                   <Picture
                     id={item.id}
@@ -264,7 +290,7 @@ export function Letters() {
           role="dialog"
           aria-modal="true"
           aria-label={`Отзыв: ${zoomed.author}`}
-          onClick={() => setZoomedIdx(null)}
+          onClick={closeLightbox}
           className="fixed inset-0 z-[80] flex items-center justify-center bg-[#0b182c]/82 p-4 backdrop-blur-md"
         >
           <div
@@ -303,7 +329,7 @@ export function Letters() {
               </button>
               <button
                 type="button"
-                onClick={() => setZoomedIdx(null)}
+                onClick={closeLightbox}
                 aria-label="Закрыть просмотр"
                 className="ml-2 grid size-10 cursor-pointer place-items-center rounded-full bg-white text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
               >

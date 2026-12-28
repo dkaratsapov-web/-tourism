@@ -138,7 +138,12 @@ export function Cases() {
         <div className="mt-10 border-t border-[var(--ink)]/12 pt-8 md:mt-12">
           <button
             type="button"
-            onClick={() => openLeadDialog()}
+            onClick={() =>
+              openLeadDialog({
+                sourceBlock: "11. Кейсы",
+                sourceButton: "Обсудить свою поездку",
+              })
+            }
             className="group inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[15px] font-medium text-white shadow-[0_14px_30px_-14px_rgba(15,30,54,0.35)] transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
           >
             <span>Обсудить свою поездку</span>

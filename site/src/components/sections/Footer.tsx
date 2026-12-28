@@ -24,7 +24,7 @@ export function Footer() {
               </a>
             </div>
           </div>
-          <div>
+          <div id="politika" className="scroll-mt-28">
             <p className="label text-[var(--sky)]">Документы</p>
             <p className="mt-3 leading-[1.6] text-white/70">
               Политика обработки персональных данных (152-ФЗ) и реквизиты агентства — готовятся.

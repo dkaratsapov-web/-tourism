@@ -191,12 +191,22 @@ export type TripDestination = (typeof DESTINATIONS)[number];
 export interface LeadDialogPayload {
   destination?: TripDestination;
   format?: string;
+  topic?: string;
+  country?: string;
+  resort?: string;
+  image?: string;
+  sourceBlock?: string;
+  sourceButton?: string;
 }
 
 export function openLeadDialog(input?: TripDestination | LeadDialogPayload) {
   const detail: LeadDialogPayload | undefined = input
     ? "code" in input
-      ? { destination: input }
+      ? {
+          destination: input,
+          topic: input.city,
+          country: input.chip,
+        }
       : input
     : undefined;
   window.dispatchEvent(new CustomEvent<LeadDialogPayload | undefined>(LEAD_DIALOG_EVENT, { detail }));

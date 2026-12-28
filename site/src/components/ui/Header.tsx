@@ -204,7 +204,16 @@ export function Header() {
               <span className="hidden xl:inline">MAX</span>
             </a>
           </div>
-          <CtaButton size="sm" magnetic={false} onOpenDialog={() => openLeadDialog()} />
+          <CtaButton
+            size="sm"
+            magnetic={false}
+            onOpenDialog={() =>
+              openLeadDialog({
+                sourceBlock: "Шапка",
+                sourceButton: "Обсудить поездку",
+              })
+            }
+          />
         </div>
 
         <button
@@ -267,7 +276,12 @@ export function Header() {
             magnetic={false}
             onOpenDialog={() => {
               setOpen(false);
-              requestAnimationFrame(() => openLeadDialog());
+              requestAnimationFrame(() =>
+                openLeadDialog({
+                  sourceBlock: "Мобильное меню",
+                  sourceButton: "Обсудить поездку",
+                }),
+              );
             }}
           />
         </div>

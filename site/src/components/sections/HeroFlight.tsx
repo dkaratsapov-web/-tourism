@@ -55,7 +55,12 @@ function StaticHero() {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <button
             type="button"
-            onClick={() => openLeadDialog()}
+            onClick={() =>
+              openLeadDialog({
+                sourceBlock: "Первый экран",
+                sourceButton: "Обсудить поездку",
+              })
+            }
             className="inline-flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-white px-7 text-[15px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
           >
             Подобрать поездку
@@ -256,7 +261,12 @@ export function HeroFlight() {
             <div className="pointer-events-auto mt-4 flex flex-wrap items-center justify-center gap-2.5 md:mt-5">
               <button
                 type="button"
-                onClick={() => openLeadDialog()}
+                onClick={() =>
+              openLeadDialog({
+                sourceBlock: "Первый экран",
+                sourceButton: "Обсудить поездку",
+              })
+            }
                 className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-6 text-[14.5px] font-medium text-white shadow-[0_10px_24px_-10px_rgba(15,30,54,0.35)] transition-colors hover:bg-[var(--aegean)]"
               >
                 Подобрать поездку
@@ -548,7 +558,12 @@ export function HeroFlight() {
               <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8">
                 <button
                   type="button"
-                  onClick={() => openLeadDialog()}
+                  onClick={() =>
+              openLeadDialog({
+                sourceBlock: "Первый экран",
+                sourceButton: "Обсудить поездку",
+              })
+            }
                   className="inline-flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-white px-7 text-[15px] font-medium text-[var(--ink)] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)] transition-colors hover:bg-[var(--sky)]"
                 >
                   Подобрать поездку

@@ -309,7 +309,14 @@ export function InteractiveWorldMap() {
     const dest = resort.destCode
       ? DESTINATIONS.find((d) => d.code === resort.destCode)
       : undefined;
-    openLeadDialog(dest);
+    openLeadDialog({
+      destination: dest,
+      country: resort.country,
+      resort: resort.resort,
+      topic: `${resort.resort} · ${resort.country}`,
+      sourceBlock: "06. Карта",
+      sourceButton: "Подобрать отель",
+    });
   };
 
   // На мобильном фокусируем область карты вокруг выбранного курорта

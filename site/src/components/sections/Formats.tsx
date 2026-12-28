@@ -474,7 +474,14 @@ export function Formats() {
     }
     const dist = Math.abs(wrapSigned(idx - currentPosRef.current, COUNT));
     if (dist < 0.36) {
-      openLeadDialog({ format: title });
+      const tile = FORMAT_TILES[idx];
+      openLeadDialog({
+        format: title,
+        topic: title,
+        image: tile?.image,
+        sourceBlock: "10. Форматы путешествий",
+        sourceButton: `Хочу так же (${title})`,
+      });
     } else {
       goToIndex(idx);
     }
@@ -783,7 +790,15 @@ export function Formats() {
               </span>
               <button
                 type="button"
-                onClick={() => openLeadDialog({ format: activeItem.title })}
+                onClick={() =>
+                  openLeadDialog({
+                    format: activeItem.title,
+                    topic: activeItem.title,
+                    image: activeItem.image,
+                    sourceBlock: "10. Форматы путешествий",
+                    sourceButton: `Подобрать: ${activeItem.title}`,
+                  })
+                }
                 className="inline-flex cursor-pointer items-center gap-1.5 font-semibold text-[var(--aegean)] underline-offset-4 transition-colors hover:text-[var(--ink)] hover:underline"
               >
                 <span>Подобрать: {activeItem.title}</span>
@@ -803,7 +818,15 @@ export function Formats() {
                 >
                   <button
                     type="button"
-                    onClick={() => openLeadDialog({ format: item.title })}
+                    onClick={() =>
+                      openLeadDialog({
+                        format: item.title,
+                        topic: item.title,
+                        image: item.image,
+                        sourceBlock: "10. Форматы путешествий",
+                        sourceButton: `Хочу так же (${item.title})`,
+                      })
+                    }
                     className={`group relative block w-full cursor-pointer overflow-hidden rounded-[22px] bg-[#0c1b33] text-left shadow-[0_18px_44px_-24px_rgba(15,30,54,0.28)] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[var(--aegean)] ${
                       isLast
                         ? "aspect-[4/3] min-[701px]:max-[970px]:aspect-[16/7] min-[971px]:aspect-[4/3.1]"
@@ -863,7 +886,12 @@ export function Formats() {
           </div>
           <button
             type="button"
-            onClick={() => openLeadDialog()}
+            onClick={() =>
+              openLeadDialog({
+                sourceBlock: "10. Форматы путешествий",
+                sourceButton: "Обсудить путешествие",
+              })
+            }
             className="group inline-flex h-12 shrink-0 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14.5px] font-medium text-white shadow-[0_14px_30px_-14px_rgba(15,30,54,0.35)] transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
           >
             <span>Обсудить путешествие</span>

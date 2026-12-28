@@ -211,7 +211,12 @@ function FounderCtaButton({
     <button
       ref={buttonRef}
       type="button"
-      onClick={() => openLeadDialog()}
+      onClick={() =>
+        openLeadDialog({
+          sourceBlock: "07. О нас",
+          sourceButton: CTA_LABEL,
+        })
+      }
       className={`group inline-flex h-[52px] cursor-pointer items-center justify-between gap-4 rounded-full bg-white pl-6 pr-2 text-[14.5px] font-medium text-[#0F1E36] shadow-[0_18px_40px_-14px_rgba(2,9,20,0.62)] transition-colors duration-300 ease-[var(--ease-expo)] hover:bg-[#F5E3C6] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E6C18A] active:scale-[0.98] [@media(max-height:800px)]:h-11 [@media(max-height:800px)]:text-[14px] ${
         fullWidthMobile ? "w-full sm:w-auto sm:justify-start" : ""
       } ${className}`}

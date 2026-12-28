@@ -7,7 +7,7 @@ import { AboutNatalia } from "@/components/sections/AboutNatalia";
 import { Destinations } from "@/components/sections/Destinations";
 import { Formats } from "@/components/sections/Formats";
 import { Cases } from "@/components/sections/Cases";
-import { HotelReviews, Letters } from "@/components/sections/Reviews";
+import { Letters } from "@/components/sections/Reviews";
 import { Process } from "@/components/sections/Process";
 import { Lead, LeadDialog } from "@/components/sections/Lead";
 import { Footer } from "@/components/sections/Footer";
@@ -35,11 +35,11 @@ export default function Home() {
           className="border-y border-[var(--ink)]/10 bg-white py-3.5 text-[15px] font-medium tracking-[-0.01em] text-[var(--ink)] md:py-4 md:text-[17px]"
         />
 
-        {/* 3–5. Направления (+ короткая форма расчёта), 9 форматов путешествий и истории */}
+        {/* 3–5. Направления (блок 08–09), 9 форматов путешествий (блок 10) и истории (блок 11) */}
         <Destinations />
         <Formats />
         <Cases />
-        <HotelReviews />
+        {/* Блок 12 (HotelReviews) скрыт до получения реальных видеоматериалов от Наталии; заготовка сохранена в Reviews.tsx */}
         <Letters />
         <Process />
         <Lead />

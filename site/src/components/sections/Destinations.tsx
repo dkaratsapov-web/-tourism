@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import { CustomRouteInlineForm } from "@/components/sections/Lead";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Photo, Picture } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
@@ -20,7 +19,13 @@ export function Destinations() {
 
   const handleRowClick = (index: number, destination: (typeof others)[number]) => {
     if (typeof window !== "undefined" && window.matchMedia("(min-width: 1024px)").matches) {
-      openLeadDialog(destination);
+      openLeadDialog({
+        destination,
+        country: destination.chip,
+        topic: destination.city,
+        sourceBlock: "08. Направления",
+        sourceButton: destination.city,
+      });
       return;
     }
     setActiveIdx((cur) => (cur === index ? -1 : index));
@@ -106,7 +111,15 @@ export function Destinations() {
 
             <button
               type="button"
-              onClick={() => openLeadDialog(turkey)}
+              onClick={() =>
+                openLeadDialog({
+                  destination: turkey,
+                  country: turkey.chip,
+                  topic: turkey.city,
+                  sourceBlock: "08. Направления",
+                  sourceButton: "Подобрать поездку в Турцию",
+                })
+              }
               className="group mt-5 inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
             >
               <span>Подобрать поездку в Турцию</span>
@@ -216,7 +229,15 @@ export function Destinations() {
                         </p>
                         <button
                           type="button"
-                          onClick={() => openLeadDialog(d)}
+                          onClick={() =>
+                            openLeadDialog({
+                              destination: d,
+                              country: d.chip,
+                              topic: d.city,
+                              sourceBlock: "08. Направления",
+                              sourceButton: "Подобрать тур",
+                            })
+                          }
                           className="mt-4 inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
                         >
                           Подобрать тур
@@ -303,7 +324,15 @@ export function Destinations() {
                   </span>
                   <button
                     type="button"
-                    onClick={() => openLeadDialog(activeDest)}
+                    onClick={() =>
+                      openLeadDialog({
+                        destination: activeDest,
+                        country: activeDest.chip,
+                        topic: activeDest.city,
+                        sourceBlock: "08. Направления",
+                        sourceButton: "Подобрать тур",
+                      })
+                    }
                     className="inline-flex h-10 shrink-0 cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 text-[13.5px] font-medium text-white transition-colors hover:bg-[var(--aegean)]"
                   >
                     Подобрать тур
@@ -315,8 +344,36 @@ export function Destinations() {
           </div>
         </div>
 
-        {/* Открытая расширенная форма подбора для другой страны или сложного маршрута */}
-        <CustomRouteInlineForm />
+        {/* Блок 09 · Индивидуальный расчёт: компактная строка с кнопкой «Обсудить маршрут» */}
+        <div className="mt-12 flex flex-col items-start justify-between gap-5 rounded-[26px] border border-[var(--ink)]/10 bg-[var(--surface)] px-6 py-6 sm:flex-row sm:items-center sm:px-8 sm:py-7 md:mt-16">
+          <div className="max-w-[44rem]">
+            <h3 className="text-[20px] font-semibold leading-[1.24] tracking-[-0.02em] text-[var(--ink)] md:text-[23px]">
+              Нужна другая страна или сложный маршрут?
+            </h3>
+            <p className="mt-1.5 text-[14.5px] leading-[1.55] text-[var(--ink-soft)] md:text-[15px]">
+              Соберём комбинированный маршрут, стыковки, виллы или поездку в любую точку мира — расскажите о задаче, а расчёт и варианты подготовим мы.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              openLeadDialog({
+                topic: "Сложный маршрут",
+                sourceBlock: "09. Индивидуальный расчёт",
+                sourceButton: "Обсудить маршрут",
+              })
+            }
+            className="group inline-flex h-12 shrink-0 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
+          >
+            <span>Обсудить маршрут</span>
+            <span
+              aria-hidden
+              className="grid size-8 place-items-center rounded-full bg-white text-[var(--ink)] transition-transform duration-300 ease-[var(--ease-expo)] group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </button>
+        </div>
       </div>
     </section>
   );
