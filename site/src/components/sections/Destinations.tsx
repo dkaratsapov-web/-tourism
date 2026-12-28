@@ -5,7 +5,7 @@ import { CustomRouteInlineForm } from "@/components/sections/Lead";
 import { CountryFlag } from "@/components/ui/CountryFlag";
 import { Photo, Picture } from "@/components/ui/Media";
 import { Lines } from "@/components/ui/Type";
-import { DESTINATIONS, openLeadDialog } from "@/lib/site";
+import { DESTINATIONS, asset, openLeadDialog } from "@/lib/site";
 
 /**
  * Секция 8 направлений:
@@ -81,10 +81,33 @@ export function Destinations() {
             <p className="mt-3.5 text-[13px] text-[var(--ink-soft)]">
               <strong className="font-medium text-[var(--ink)]">Курорты:</strong> {turkey.resorts}
             </p>
+
+            {/* Живая авторская врезка Наталии с реальным кадром утреннего кофе над бухтой Турции */}
+            <div className="mt-4 flex items-center gap-3.5 rounded-[18px] border border-[var(--ink)]/10 bg-[var(--surface)] px-3.5 py-2.5">
+              {/* eslint-disable-next-line @next/next/no-img-element -- локальный квадратный ретина-портрет 240x240 с учётом basePath */}
+              <img
+                src={asset("/media/w/founder-avatar-turkey-240.webp")}
+                alt="Наталия, основательница Fashion Tours, с утренним кофе на террасе над бухтой в Турции"
+                width={96}
+                height={96}
+                loading="lazy"
+                decoding="async"
+                className="size-12 shrink-0 rounded-[13px] object-cover ring-1 ring-[var(--ink)]/12"
+              />
+              <div className="min-w-0">
+                <p className="text-[13px] font-semibold leading-snug text-[var(--ink)]">
+                  Наталия · 3 года жизни в Турции
+                </p>
+                <p className="mt-0.5 text-[12px] leading-[1.38] text-[var(--ink-soft)]">
+                  Лично знает побережья, бухты и нюансы отельной базы
+                </p>
+              </div>
+            </div>
+
             <button
               type="button"
               onClick={() => openLeadDialog(turkey)}
-              className="group mt-6 inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
+              className="group mt-5 inline-flex h-12 cursor-pointer items-center gap-3 rounded-full bg-[var(--ink)] pl-6 pr-2 text-[14px] font-medium text-white transition-all duration-300 ease-[var(--ease-expo)] hover:bg-[var(--aegean)] active:scale-[0.98]"
             >
               <span>Подобрать поездку в Турцию</span>
               <span

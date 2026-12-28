@@ -5,7 +5,6 @@ import dynamic from "next/dynamic";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FounderAtelierFallbackSvg } from "@/components/motion/FounderAtelierFallbackSvg";
-import { Photo } from "@/components/ui/Media";
 import { asset, openLeadDialog } from "@/lib/site";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 
@@ -40,6 +39,84 @@ const METRICS = [
   { value: "3 года", label: "Жизни в Турции", fanY: 3 },
   { value: "Десятки стран", label: "Посетила лично", fanY: 8 },
 ] as const;
+
+type PhotoIdx = 0 | 1 | 2;
+
+const FOUNDER_TRIPTYCH = [
+  {
+    idx: 0 as PhotoIdx,
+    num: "01",
+    caption: "Личный контакт",
+    wingLabel: "01 · Личный контакт",
+    desktopSrc: "/media/w/founder-wide-cinema.webp",
+    desktopWidth: 1600,
+    desktopHeight: 900,
+    desktopObjectPos: "object-[14%_18%]",
+    mobileSrc: "/media/w/founder-preview-960.webp",
+    mobileSrc640: "/media/w/founder-preview-640.webp",
+    mobileWidth: 960,
+    mobileHeight: 1280,
+    mobileObjectPos: "object-[50%_18%]",
+    alt: "Наталия, основательница туристического агентства Fashion Tours, у морской набережной",
+  },
+  {
+    idx: 1 as PhotoIdx,
+    num: "02",
+    caption: "Утро в Турции",
+    wingLabel: "02 · Утро в Турции",
+    desktopSrc: "/media/w/founder-turkey-morning-960.webp",
+    desktopWidth: 900,
+    desktopHeight: 1200,
+    desktopObjectPos: "object-[58%_28%]",
+    mobileSrc: "/media/w/founder-turkey-morning-960.webp",
+    mobileSrc640: undefined,
+    mobileWidth: 900,
+    mobileHeight: 1200,
+    mobileObjectPos: "object-[58%_28%]",
+    alt: "Наталия, основательница туристического агентства Fashion Tours, с утренним кофе на террасе отеля в Турции над бухтой с пирсами",
+  },
+  {
+    idx: 2 as PhotoIdx,
+    num: "03",
+    caption: "У моря",
+    wingLabel: "03 · У Эгейского моря",
+    desktopSrc: "/media/w/founder-sea-horizon-960.webp",
+    desktopWidth: 900,
+    desktopHeight: 1200,
+    desktopObjectPos: "object-[50%_22%]",
+    mobileSrc: "/media/w/founder-sea-horizon-960.webp",
+    mobileSrc640: undefined,
+    mobileWidth: 900,
+    mobileHeight: 1200,
+    mobileObjectPos: "object-[50%_22%]",
+    alt: "Наталия, основательница туристического агентства Fashion Tours, с улыбкой смотрит на морской горизонт",
+  },
+] as const;
+
+// Замороженные ссылки начальных стилей (Object.is === true между ререндерами — React не перезаписывает императивный 60fps DOM-стиль).
+const INITIAL_PRIMARY_CARD_STYLE: React.CSSProperties = Object.freeze({
+  display: "block",
+  transform: "translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg) scale(1)",
+  zIndex: 3,
+});
+
+const INITIAL_WING_CARD_STYLE: React.CSSProperties = Object.freeze({
+  display: "none",
+  transform: "translate3d(0px, 0px, -36px) rotateY(0deg) rotateZ(0deg) scale(0.9)",
+  opacity: 0,
+  pointerEvents: "none",
+  zIndex: 1,
+});
+
+const INITIAL_PILL_STYLE: React.CSSProperties = Object.freeze({
+  transform: "translate3d(0px, -8px, 36px)",
+  opacity: 0,
+  pointerEvents: "none",
+  background: "linear-gradient(155deg, rgba(14, 32, 58, 0.88) 0%, rgba(7, 19, 36, 0.94) 100%)",
+  border: "1px solid rgba(255, 244, 220, 0.22)",
+  boxShadow:
+    "0 16px 36px -12px rgba(2, 9, 20, 0.78), inset 0 1px 0 rgba(255, 244, 220, 0.24)",
+});
 
 // Лёгкая статичная SVG-текстура против бандинга градиента (opacity 0.025).
 const NOISE_TEXTURE_URL =
@@ -151,14 +228,13 @@ function FounderCtaButton({
 }
 
 /**
- * Блок 07 · Знакомство с основательницей (бесшовная однокадровая 3D-сцена v2.24):
- * — На ПК (≥ 1024px, без reduced-motion): единый непрерывный 3D-кадр (БЕЗ дублирования слоёв фото
- *   и двоения лица на промежуточном скролле). На старте (0.00–0.10) портрет заполняет весь экран 16:9
- *   с крупной цитатой справа; затем цитата уходит (0.08–0.22), а ТОТ ЖЕ САМЫЙ кадр физически
- *   отделяется от краёв окна и по 3D-дуге (perspective: 1500px, preserve-3d, rotateY/rotateX/translateZ)
- *   стыкуется в левую колонку как Double-Bezel монолит с парящей на +52px Z плашкой цитаты, открывая
- *   сапфировый 3D-зал #081629 с WebGL армиллярной сферой (FounderAtelierCanvas), рассказом и веером 4 показателей.
- * — На мобильных (< 1024px) и при prefers-reduced-motion: чистая сапфировая постановка без sticky и WebGL.
+ * Блок 07 · Знакомство с основательницей (бесшовный морф + интерактивный 3D-триптих из 3 живых фотографий v2.25):
+ * — На ПК (≥ 1024px, без reduced-motion): на интервале 0.00–0.48 летит СТРОГО один кадр `01` (`founder-wide-cinema.webp`,
+ *   `object-[14%_18%]`) без дублирования и торчащих углов. После стыковки монолита (0.48–0.64) в `preserve-3d`
+ *   пространстве веером раскрываются 2 живые карточки (`02 · Утро в Турции` и `03 · У Эгейского моря`) и верхняя
+ *   капсула-селектор `01 · 02 · 03`. При обратном скролле (< 0.46) активный кадр автоматически возвращается в `01`
+ *   для бесшовного разворота обратно в панораму 16:9.
+ * — На мобильных (< 1024px) и при prefers-reduced-motion: интерактивная свайп/тап-галерея из всех 3 реальных фото 3:4.
  */
 export function AboutNatalia() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -168,10 +244,20 @@ export function AboutNatalia() {
   const monolithRigRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const mobileRootRef = useRef<HTMLDivElement>(null);
+  const mobileTrackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const phaseLabelRef = useRef<HTMLSpanElement>(null);
   const heroQuoteRef = useRef<HTMLDivElement>(null);
   const ctaBtnRef = useRef<HTMLButtonElement>(null);
+
+  // Рефы интерактивного 3D-триптиха (0 React-ререндеров на скролле 60 fps).
+  const triptychCardRefs = useRef<Array<HTMLDivElement | null>>([null, null, null]);
+  const triptychPillRef = useRef<HTMLDivElement>(null);
+  const quoteSheenRef = useRef<HTMLDivElement>(null);
+  const activePhotoIdxRef = useRef<PhotoIdx>(0);
+  const hoveredWingIdxRef = useRef<number | null>(null);
+  const interactiveTransitionRef = useRef(false);
+  const transitionTimerRef = useRef<number | null>(null);
 
   // Мутабельные ref для 60 fps WebGL и интерактивов — 0 React ререндеров при скролле и движении мыши.
   const scrollProgressRef = useRef(0);
@@ -183,6 +269,8 @@ export function AboutNatalia() {
   const isDesktop = useIsDesktop();
   const isLowEnd = useIsLowEndDevice();
 
+  const [activePhotoIdx, setActivePhotoIdx] = useState<PhotoIdx>(0);
+  const [mobilePhotoIdx, setMobilePhotoIdx] = useState<PhotoIdx>(0);
   const [nearView, setNearView] = useState(false);
   const [inView, setInView] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
@@ -192,6 +280,195 @@ export function AboutNatalia() {
   }, []);
 
   const shouldMountWebgl = isDesktop && !reduced && !isLowEnd && nearView && !webglFailed;
+
+  // Единый 60fps-расчёт 3D-слотов веера и скролл-раскрытия (0.48 → 0.64) без чтения layout.
+  const applyTriptychTransforms = useCallback(() => {
+    const p = scrollProgressRef.current;
+    const rawT = (p - 0.48) / (0.64 - 0.48);
+    const clamped = rawT <= 0 ? 0 : rawT >= 1 ? 1 : rawT;
+    const fanOpen = clamped === 0 ? 0 : clamped === 1 ? 1 : 1 - Math.pow(1 - clamped, 3);
+
+    const activeIdx = activePhotoIdxRef.current;
+    const hoveredWing = hoveredWingIdxRef.current;
+    const isCompact = typeof window !== "undefined" && window.innerWidth < 1280;
+    const spreadScale = isCompact ? 0.65 : 1;
+
+    const useSmoothTransition = fanOpen >= 0.99 || interactiveTransitionRef.current;
+    const transitionValue = useSmoothTransition
+      ? "transform 560ms cubic-bezier(0.16, 1, 0.3, 1), filter 450ms ease, opacity 400ms ease"
+      : fanOpen > 0
+        ? "filter 350ms ease"
+        : "none";
+
+    for (let idx = 0; idx < 3; idx += 1) {
+      const el = triptychCardRefs.current[idx];
+      if (!el) continue;
+
+      const rel = (idx - activeIdx + 3) % 3;
+      el.style.transition = transitionValue;
+
+      if (rel === 0) {
+        // Передний слот (rel = 0): Z = +108px (с точной компенсацией перспективы 1500px: 1392/1500 = 0.928),
+        // гарантирует запас > 15px спереди от повернутых крыльев (0 пересечений плоскостей) и мировой Z > 0 для кликов.
+        const frontZ = 108 * fanOpen;
+        const frontScale = 1 - 0.072 * fanOpen;
+        el.style.display = "block";
+        el.style.transform = `translate3d(0px, 0px, ${frontZ.toFixed(2)}px) rotateY(0deg) rotateZ(0deg) scale(${frontScale.toFixed(4)})`;
+        el.style.filter = "brightness(1) saturate(1)";
+        el.style.opacity = "1";
+        el.style.pointerEvents = fanOpen >= 0.2 ? "auto" : "none";
+        el.style.zIndex = "3";
+      } else if (fanOpen <= 0.001) {
+        // До p = 0.48 крылья отключены из GPU-композитинга (0 лишних текстур на 1440×900 и 0 двоения)
+        el.style.display = "none";
+        el.style.transform = "translate3d(0px, 0px, 0px) rotateY(0deg) rotateZ(0deg) scale(0.9)";
+        el.style.filter =
+          rel === 1 ? "brightness(0.74) saturate(0.92)" : "brightness(0.68) saturate(0.90)";
+        el.style.opacity = "0";
+        el.style.pointerEvents = "none";
+        el.style.zIndex = rel === 1 ? "2" : "1";
+      } else if (rel === 1) {
+        // Левое крыло (rel = 1): Z = +60px, max Z левой кромки ~91px (< 108px передней карточки — 0 пересечений плоскостей)
+        const isHovered = hoveredWing === idx && fanOpen >= 0.45;
+        const tx = (isHovered ? -28 : -22) * spreadScale * fanOpen;
+        const ty = (isHovered ? 12 : 14) * fanOpen;
+        const tz = (isHovered ? 65 : 60) * fanOpen;
+        const ry = (isHovered ? 8 : 8.5) * fanOpen;
+        const rz = (isHovered ? -6.5 : -5.5) * fanOpen;
+        const sc = 0.9 + ((isHovered ? 0.868 : 0.855) - 0.9) * fanOpen;
+        const op = Math.min(1, fanOpen * 1.35);
+
+        el.style.display = "block";
+        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        el.style.filter = isHovered
+          ? "brightness(0.88) saturate(0.98)"
+          : "brightness(0.74) saturate(0.92)";
+        el.style.opacity = op.toFixed(3);
+        el.style.pointerEvents = fanOpen >= 0.2 ? "auto" : "none";
+        el.style.zIndex = "2";
+      } else {
+        // Правое верхнее крыло (rel = 2): Z = +36px, мировой Z > 0 по всей ширине и ниже левого крыла
+        const isHovered = hoveredWing === idx && fanOpen >= 0.45;
+        const tx = (isHovered ? 34 : 27) * spreadScale * fanOpen;
+        const ty = (isHovered ? -19 : -15) * fanOpen;
+        const tz = (isHovered ? 41 : 36) * fanOpen;
+        const ry = (isHovered ? -7.5 : -8) * fanOpen;
+        const rz = (isHovered ? 6 : 5) * fanOpen;
+        const sc = 0.89 + ((isHovered ? 0.864 : 0.852) - 0.89) * fanOpen;
+        const op = Math.min(1, fanOpen * 1.25);
+
+        el.style.display = "block";
+        el.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+        el.style.filter = isHovered
+          ? "brightness(0.86) saturate(0.98)"
+          : "brightness(0.68) saturate(0.90)";
+        el.style.opacity = op.toFixed(3);
+        el.style.pointerEvents = fanOpen >= 0.2 ? "auto" : "none";
+        el.style.zIndex = "1";
+      }
+    }
+
+    const pill = triptychPillRef.current;
+    if (pill) {
+      if (fanOpen <= 0.01) {
+        pill.style.opacity = "0";
+        pill.style.pointerEvents = "none";
+        pill.style.transform = "translate3d(0px, -8px, 136px) scale(0.91)";
+      } else {
+        const pillT = Math.min(1, Math.max(0, (fanOpen - 0.06) / 0.84));
+        pill.style.opacity = pillT.toFixed(3);
+        pill.style.pointerEvents = fanOpen >= 0.2 ? "auto" : "none";
+        pill.style.transform = `translate3d(0px, ${((1 - pillT) * -8).toFixed(2)}px, 136px) scale(0.91)`;
+      }
+    }
+  }, []);
+
+  const triggerInteractiveWindow = useCallback(() => {
+    interactiveTransitionRef.current = true;
+    if (transitionTimerRef.current !== null) {
+      window.clearTimeout(transitionTimerRef.current);
+    }
+    transitionTimerRef.current = window.setTimeout(() => {
+      interactiveTransitionRef.current = false;
+      transitionTimerRef.current = null;
+    }, 600);
+  }, []);
+
+  const selectDesktopPhoto = useCallback(
+    (nextIdx: PhotoIdx) => {
+      if (scrollProgressRef.current < 0.48) return;
+      if (activePhotoIdxRef.current === nextIdx) return;
+      activePhotoIdxRef.current = nextIdx;
+      hoveredWingIdxRef.current = null;
+      triggerInteractiveWindow();
+      setActivePhotoIdx(nextIdx);
+      applyTriptychTransforms();
+
+      // Secondary follow-through: мягкий пробег шампань-блика по плашке цитаты при смене кадра
+      if (quoteSheenRef.current) {
+        gsap.fromTo(
+          quoteSheenRef.current,
+          { xPercent: -120 },
+          { xPercent: 145, duration: 0.65, ease: "power2.inOut", overwrite: true },
+        );
+      }
+    },
+    [applyTriptychTransforms, triggerInteractiveWindow],
+  );
+
+  const cycleDesktopPhoto = useCallback(() => {
+    const next = ((activePhotoIdxRef.current + 1) % 3) as PhotoIdx;
+    selectDesktopPhoto(next);
+  }, [selectDesktopPhoto]);
+
+  const handleWingHover = useCallback(
+    (idx: number | null) => {
+      if (scrollProgressRef.current < 0.48) return;
+      if (idx !== null && idx === activePhotoIdxRef.current) return;
+      hoveredWingIdxRef.current = idx;
+      triggerInteractiveWindow();
+      applyTriptychTransforms();
+    },
+    [applyTriptychTransforms, triggerInteractiveWindow],
+  );
+
+  // Синхронизация 3D-слотов после смены активного индекса
+  useEffect(() => {
+    if (!reduced && isDesktop) {
+      applyTriptychTransforms();
+    }
+  }, [activePhotoIdx, reduced, isDesktop, applyTriptychTransforms]);
+
+  // Очистка таймера интерактивного окна при размонтировании
+  useEffect(() => {
+    return () => {
+      if (transitionTimerRef.current !== null) {
+        window.clearTimeout(transitionTimerRef.current);
+      }
+    };
+  }, []);
+
+  // Мобильная / reduced-motion свайп-галерея 3:4
+  const selectMobilePhoto = useCallback(
+    (nextIdx: PhotoIdx) => {
+      setMobilePhotoIdx(nextIdx);
+      const track = mobileTrackRef.current;
+      if (track && track.clientWidth > 0) {
+        track.scrollTo({
+          left: nextIdx * track.clientWidth,
+          behavior: reduced ? "auto" : "smooth",
+        });
+      }
+    },
+    [reduced],
+  );
+
+  const handleMobileTrackScroll = useCallback(() => {
+    const track = mobileTrackRef.current;
+    if (!track || track.clientWidth <= 0) return;
+    const idx = Math.min(2, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))) as PhotoIdx;
+    setMobilePhotoIdx((prev) => (prev === idx ? prev : idx));
+  }, []);
 
   // Ленивое монтирование WebGL (rootMargin: 400px) и остановка GPU вне экрана (threshold: 0.05).
   useEffect(() => {
@@ -231,13 +508,15 @@ export function AboutNatalia() {
 
     const mm = gsap.matchMedia();
 
-    // === 1. ПК: бесшовный однокадровый 3D-таймлайн 0.00 → 1.00 ===
+    // === 1. ПК: бесшовный однокадровый морф 0.00 → 0.48 + 3D-триптих 0.48 → 1.00 ===
     mm.add("(min-width: 1024px)", () => {
       const root = desktopRootRef.current;
       const stageEl = stickyStageRef.current;
       const slotEl = monolithSlotRef.current;
       const rigEl = monolithRigRef.current;
       if (!root || !stageEl || !slotEl || !rigEl) return;
+
+      applyTriptychTransforms();
 
       // Инвариантные относительно скролла координаты целевого слота монолита внутри sticky-сцены.
       const getSlotMetrics = () => {
@@ -269,6 +548,18 @@ export function AboutNatalia() {
             onUpdate: (self) => {
               const p = self.progress;
               scrollProgressRef.current = p;
+
+              // Правило обратного скролла (p < 0.46): автоматический возврат в кадр 01
+              // для бесшовного разворота обратно в полноэкранную 16:9 морскую панораму.
+              if (p < 0.46 && activePhotoIdxRef.current !== 0) {
+                activePhotoIdxRef.current = 0;
+                hoveredWingIdxRef.current = null;
+                setActivePhotoIdx(0);
+              }
+              if (p < 0.48 && hoveredWingIdxRef.current !== null) {
+                hoveredWingIdxRef.current = null;
+              }
+              applyTriptychTransforms();
 
               const canHover = p >= 0.48;
               if (hoverEnabledRef.current && !canHover) {
@@ -321,7 +612,7 @@ export function AboutNatalia() {
             0.12,
           );
 
-        // Бит 3A (0.12 – 0.48): ЕДИНСТВЕННЫЙ кадр портрета отделяется от краёв экрана
+        // Бит 3A (0.12 – 0.48): ЕДИНСТВЕННЫЙ кадр 01 отделяется от краёв экрана
         // и стыкуется в левый слот (col 1–5) без единого дубля изображения!
         tl.fromTo(
           rigEl,
@@ -354,7 +645,6 @@ export function AboutNatalia() {
           );
 
         // Бит 3B (0.16 – 0.50): объёмный 3D-разворот монолита по дуге в пространстве
-        // (лёгкий отход по Z назад держит все 4 скруглённых угла внутри сапфировых полей на 0.20–0.35).
         tl.fromTo(
           q("[data-natalia-monolith-orbit]"),
           { rotateY: 0, rotateX: 0, z: 0 },
@@ -381,8 +671,8 @@ export function AboutNatalia() {
           )
           .fromTo(
             q("[data-natalia-quote]"),
-            { z: 16, y: 14, autoAlpha: 0 },
-            { z: 52, y: 0, autoAlpha: 1, duration: 0.13, ease: "expo.out" },
+            { z: 116, y: 14, scale: 0.9, autoAlpha: 0 },
+            { z: 148, y: 0, scale: 0.9, autoAlpha: 1, duration: 0.13, ease: "expo.out" },
             0.46,
           )
           .fromTo(
@@ -458,13 +748,16 @@ export function AboutNatalia() {
           0.74,
         );
 
-        // Бит 7 (0.84 – 1.00): комфортная зона покоя для чтения и hover-интерактива
+        // Бит 7 (0.84 – 1.00): комфортная зона покоя для чтения и 3D-интерактива триптиха
         tl.to({}, { duration: 0.16 }, 0.84);
       }, root);
 
+      const onResize = () => applyTriptychTransforms();
+      window.addEventListener("resize", onResize, { passive: true });
+
       // Отслеживание позиции курсора для параллакса WebGL-камеры и 3D-tilt карточек (fine pointer).
       const supportsHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-      const cleanups: Array<() => void> = [];
+      const cleanups: Array<() => void> = [() => window.removeEventListener("resize", onResize)];
 
       if (supportsHover) {
         const onWindowMove = (e: PointerEvent) => {
@@ -476,56 +769,85 @@ export function AboutNatalia() {
         window.addEventListener("pointermove", onWindowMove, { passive: true });
         cleanups.push(() => window.removeEventListener("pointermove", onWindowMove));
 
-        // 3D-tilt на состыкованном монолите портрета (активен при progress ≥ 0.48)
+        // 3D-tilt на состыкованном триптихе портретов (активен при progress ≥ 0.48)
         const tiltEl = rigEl.querySelector<HTMLElement>("[data-natalia-monolith-tilt]");
-        const photoHoverEl = rigEl.querySelector<HTMLElement>("[data-natalia-photo-hover]");
+        const photoHoverEls = Array.from(
+          rigEl.querySelectorAll<HTMLElement>("[data-natalia-photo-hover]"),
+        );
         const quoteHoverEl = rigEl.querySelector<HTMLElement>("[data-natalia-quote-hover]");
-        const glassSheenEl = rigEl.querySelector<HTMLElement>("[data-natalia-glass-sheen]");
+        const glassSheenEls = Array.from(
+          rigEl.querySelectorAll<HTMLElement>("[data-natalia-glass-sheen]"),
+        );
 
-        if (tiltEl && photoHoverEl && quoteHoverEl && glassSheenEl) {
+        if (tiltEl && photoHoverEls.length && quoteHoverEl && glassSheenEls.length) {
           const tiltRotY = gsap.quickTo(tiltEl, "rotateY", { duration: 0.55, ease: "power3.out" });
           const tiltRotX = gsap.quickTo(tiltEl, "rotateX", { duration: 0.55, ease: "power3.out" });
-          const photoX = gsap.quickTo(photoHoverEl, "x", { duration: 0.55, ease: "power3.out" });
-          const photoY = gsap.quickTo(photoHoverEl, "y", { duration: 0.55, ease: "power3.out" });
+          const photoXs = photoHoverEls.map((el) =>
+            gsap.quickTo(el, "x", { duration: 0.55, ease: "power3.out" }),
+          );
+          const photoYs = photoHoverEls.map((el) =>
+            gsap.quickTo(el, "y", { duration: 0.55, ease: "power3.out" }),
+          );
           const quoteX = gsap.quickTo(quoteHoverEl, "x", { duration: 0.55, ease: "power3.out" });
           const quoteY = gsap.quickTo(quoteHoverEl, "y", { duration: 0.55, ease: "power3.out" });
-          const sheenX = gsap.quickTo(glassSheenEl, "xPercent", {
-            duration: 0.55,
-            ease: "power3.out",
-          });
+          const sheenXs = glassSheenEls.map((el) =>
+            gsap.quickTo(el, "xPercent", { duration: 0.55, ease: "power3.out" }),
+          );
 
           const resetTilt = () => {
             tiltRotY(0);
             tiltRotX(0);
-            photoX(0);
-            photoY(0);
+            photoXs.forEach((fn) => fn(0));
+            photoYs.forEach((fn) => fn(0));
             quoteX(0);
             quoteY(0);
-            sheenX(0);
+            sheenXs.forEach((fn) => fn(0));
           };
           resetHoverRef.current = resetTilt;
 
+          let isTiltActive = false;
           const onMove = (e: PointerEvent) => {
-            if (!hoverEnabledRef.current) return;
+            if (!hoverEnabledRef.current) {
+              if (isTiltActive) {
+                isTiltActive = false;
+                resetTilt();
+              }
+              return;
+            }
             const r = rigEl.getBoundingClientRect();
             if (!r.width || !r.height) return;
+            const padX = 56;
+            const padY = 32;
+            const inside =
+              e.clientX >= r.left - padX &&
+              e.clientX <= r.right + padX &&
+              e.clientY >= r.top - padY &&
+              e.clientY <= r.bottom + padY;
+            if (!inside) {
+              if (isTiltActive) {
+                isTiltActive = false;
+                resetTilt();
+              }
+              return;
+            }
+            isTiltActive = true;
             const nx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
             const ny = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
             tiltRotY(nx * 5);
             tiltRotX(-ny * 3.5);
-            photoX(-nx * 9);
-            photoY(-ny * 6);
+            photoXs.forEach((fn) => fn(-nx * 9));
+            photoYs.forEach((fn) => fn(-ny * 6));
             quoteX(nx * 18);
             quoteY(ny * 7);
-            sheenX(nx * 26);
+            sheenXs.forEach((fn) => fn(nx * 22));
           };
 
-          rigEl.addEventListener("pointermove", onMove, { passive: true });
-          rigEl.addEventListener("pointerleave", resetTilt);
+          stageEl.addEventListener("pointermove", onMove, { passive: true });
+          stageEl.addEventListener("pointerleave", resetTilt);
           cleanups.push(() => {
             resetHoverRef.current = null;
-            rigEl.removeEventListener("pointermove", onMove);
-            rigEl.removeEventListener("pointerleave", resetTilt);
+            stageEl.removeEventListener("pointermove", onMove);
+            stageEl.removeEventListener("pointerleave", resetTilt);
           });
         }
 
@@ -613,15 +935,15 @@ export function AboutNatalia() {
           },
         );
 
-        // Лёгкий внутренний параллакс портрета 3:4
+        // Деликатный внутренний параллакс фотографий 3:4 внутри каждого слайда
         const imgWrap = q("[data-mob-portrait-parallax]");
         if (imgWrap.length) {
           gsap.fromTo(
             imgWrap,
-            { y: -18, scale: 1.06 },
+            { y: -12, scale: 1.05 },
             {
-              y: 18,
-              scale: 1.06,
+              y: 12,
+              scale: 1.05,
               ease: "none",
               scrollTrigger: {
                 trigger: q("[data-mob-portrait-card]"),
@@ -655,7 +977,10 @@ export function AboutNatalia() {
     });
 
     return () => mm.revert();
-  }, [reduced]);
+  }, [reduced, applyTriptychTransforms]);
+
+  const activePhoto = FOUNDER_TRIPTYCH[activePhotoIdx];
+  const activeMobilePhoto = FOUNDER_TRIPTYCH[mobilePhotoIdx];
 
   return (
     <section
@@ -690,7 +1015,7 @@ export function AboutNatalia() {
               )}
             </div>
 
-            {/* L3: ЕДИНЫЙ 3D-КАДР ПОРТРЕТА (стартует 100vw×100svh и перелетает в левый 3D-монолит — 0 дублей фото!) */}
+            {/* L3: БЕСШОВНЫЙ МОРФ 16:9 → 3:4 + ИНТЕРАКТИВНЫЙ 3D-ТРИПТИХ ИЗ 3 ЖИВЫХ ФОТО */}
             <div
               className="pointer-events-none absolute inset-0 z-[12]"
               style={{ perspective: "1500px" }}
@@ -698,99 +1023,220 @@ export function AboutNatalia() {
               <div
                 ref={monolithRigRef}
                 data-natalia-monolith-rig
-                className="pointer-events-auto absolute top-0 left-0 h-full w-full will-change-transform"
+                className="pointer-events-none absolute top-0 left-0 h-full w-full"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <div
                   data-natalia-monolith-orbit
-                  className="relative h-full w-full will-change-transform"
+                  className="pointer-events-none relative h-full w-full"
                   style={{ transformStyle: "preserve-3d" }}
                 >
+                  {/* preserve-3d узел БЕЗ overflow-hidden и БЕЗ will-change-transform (сохраняет честный 3D hit-testing в Blink) */}
                   <div
                     data-natalia-monolith-tilt
-                    className="relative h-full w-full will-change-transform"
+                    className="pointer-events-none relative h-full w-full"
                     style={{ transformStyle: "preserve-3d" }}
                   >
-                    {/* Плоскость 1 (z = -18px): внешний стеклянный корпус Double-Bezel и глубокая сапфировая тень */}
+                    {/* Плоскость корпуса (z = +96px): внешний стеклянный контур Double-Bezel переднего слота */}
                     <div
                       data-natalia-monolith-bezel
                       aria-hidden
-                      className="invisible pointer-events-none absolute -inset-2 rounded-[32px] border border-white/18 bg-white/[0.05]"
+                      className="invisible pointer-events-none absolute -inset-1.5 rounded-[32px] border border-white/18 bg-white/[0.05]"
                       style={{
-                        transform: "translateZ(-18px)",
+                        transform: "translateZ(96px) scale(0.936)",
                         boxShadow:
                           "0 40px 100px -24px rgba(2, 9, 20, 0.76), inset 0 1px 0 rgba(255, 244, 220, 0.36)",
                       }}
                     />
 
-                    {/* Плоскость 2 (z = 0px): рама единственного портрета (border-radius: 0px → 24px) */}
-                    <div
-                      data-natalia-monolith-frame
-                      className="relative h-full w-full overflow-hidden rounded-none bg-[#0c1b33]"
-                      style={{ transform: "translateZ(0px)" }}
-                    >
-                      <div data-natalia-photo-scroll className="h-full w-full will-change-transform">
-                        <div data-natalia-photo-hover className="h-full w-full will-change-transform">
-                          {/* eslint-disable-next-line @next/next/no-img-element -- единый кадр для 16:9 старта и 3:4 монолита */}
-                          <img
-                            src={asset("/media/w/founder-wide-cinema.webp")}
-                            alt="Наталия, основательница туристического агентства Fashion Tours, на террасе у моря"
-                            width={1600}
-                            height={900}
-                            loading="eager"
-                            decoding="async"
-                            draggable={false}
-                            className="h-full w-full object-cover object-[17%_18%]"
-                          />
+                    {/* 3 пространственные карточки триптиха: rel=0 (z=0), rel=1 (левое крыло z=-44), rel=2 (правое крыло z=-72) */}
+                    {FOUNDER_TRIPTYCH.map((photo) => {
+                      const rel = (photo.idx - activePhotoIdx + 3) % 3;
+                      const isFront = rel === 0;
+                      const isPrimaryCard = photo.idx === 0;
+
+                      return (
+                        <div
+                          key={photo.num}
+                          ref={(node) => {
+                            triptychCardRefs.current[photo.idx] = node;
+                          }}
+                          data-triptych-card={photo.idx}
+                          role={!isFront ? "button" : undefined}
+                          tabIndex={!isFront ? 0 : -1}
+                          aria-label={!isFront ? `Показать фото ${photo.wingLabel}` : undefined}
+                          onClick={!isFront ? () => selectDesktopPhoto(photo.idx) : undefined}
+                          onKeyDown={
+                            !isFront
+                              ? (e) => {
+                                  if (e.key === "Enter" || e.key === " ") {
+                                    e.preventDefault();
+                                    selectDesktopPhoto(photo.idx);
+                                  }
+                                }
+                              : undefined
+                          }
+                          onPointerEnter={!isFront ? () => handleWingHover(photo.idx) : undefined}
+                          onPointerLeave={!isFront ? () => handleWingHover(null) : undefined}
+                          className={`group/wing absolute inset-0 h-full w-full will-change-transform ${
+                            !isFront
+                              ? "cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#E6C18A]"
+                              : ""
+                          }`}
+                          style={isPrimaryCard ? INITIAL_PRIMARY_CARD_STYLE : INITIAL_WING_CARD_STYLE}
+                        >
+                          {/* Внутренняя фото-рамка с overflow-hidden */}
+                          <div
+                            data-natalia-monolith-frame={isPrimaryCard ? "" : undefined}
+                            className={`relative h-full w-full overflow-hidden bg-[#0c1b33] ${
+                              isPrimaryCard
+                                ? "rounded-none"
+                                : "rounded-[24px] shadow-[0_32px_72px_-20px_rgba(2,9,20,0.82)]"
+                            }`}
+                          >
+                            <div
+                              data-natalia-photo-scroll={isPrimaryCard ? "" : undefined}
+                              className={`h-full w-full ${
+                                isPrimaryCard ? "" : "scale-[1.05]"
+                              }`}
+                            >
+                              <div
+                                data-natalia-photo-hover
+                                className="h-full w-full"
+                              >
+                                {/* eslint-disable-next-line @next/next/no-img-element -- бесшовный морф 16:9→3:4 и 3D-триптих с учётом basePath */}
+                                <img
+                                  src={asset(photo.desktopSrc)}
+                                  alt={photo.alt}
+                                  width={photo.desktopWidth}
+                                  height={photo.desktopHeight}
+                                  loading={isPrimaryCard ? "eager" : "lazy"}
+                                  decoding={isPrimaryCard ? "sync" : "async"}
+                                  fetchPriority={isPrimaryCard ? "high" : "auto"}
+                                  draggable={false}
+                                  className={`h-full w-full object-cover ${photo.desktopObjectPos}`}
+                                />
+                              </div>
+                            </div>
+
+                            {/* Стартовые полноэкранные вуаль и виньетка только на главном кадре 01 (растворяются к p = 0.32) */}
+                            {isPrimaryCard && (
+                              <>
+                                <div
+                                  data-natalia-hero-scrim
+                                  aria-hidden
+                                  className="pointer-events-none absolute inset-0"
+                                  style={{
+                                    background:
+                                      "linear-gradient(90deg, rgba(8,22,41,0) 0%, rgba(8,22,41,0.05) 34%, rgba(8,22,41,0.68) 62%, rgba(8,22,41,0.88) 100%)",
+                                  }}
+                                />
+                                <div
+                                  data-natalia-hero-vignette
+                                  aria-hidden
+                                  className="pointer-events-none absolute inset-0"
+                                  style={{
+                                    background:
+                                      "radial-gradient(120% 92% at 28% 42%, rgba(8,22,41,0) 48%, rgba(8,22,41,0.52) 100%)",
+                                  }}
+                                />
+                              </>
+                            )}
+
+                            {/* Тонкий внутренний кант и нижний сапфировый градиент карточки */}
+                            <div
+                              data-natalia-monolith-bezel={isPrimaryCard ? "" : undefined}
+                              aria-hidden
+                              className={`pointer-events-none absolute inset-0 rounded-[24px] ring-1 ring-inset ${
+                                isPrimaryCard ? "invisible ring-white/14" : "ring-white/18"
+                              }`}
+                            />
+                            <div
+                              data-natalia-card-scrim={isPrimaryCard ? "" : undefined}
+                              aria-hidden
+                              className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#081629]/80 via-[#081629]/24 to-transparent"
+                            />
+
+                            {/* Номерной маркер на выступающем углу неактивного крыла веера */}
+                            {!isFront && (
+                              <span
+                                aria-hidden
+                                className={`pointer-events-none absolute top-3.5 inline-flex items-center rounded-full border border-white/22 bg-[#081629]/78 px-2 py-0.5 text-[10.5px] font-semibold tracking-[0.08em] tabular-nums text-white/80 transition-colors duration-200 group-hover/wing:border-[#E6C18A]/55 group-hover/wing:text-[#E6C18A] ${
+                                  rel === 1 ? "left-3.5" : "right-3.5"
+                                }`}
+                              >
+                                {photo.num}
+                              </span>
+                            )}
+
+                            {/* Подвижный диагональный блик стекла (компактный размер без переполнения GPU-тайлов на 1440×900) */}
+                            <div
+                              data-natalia-glass-sheen
+                              aria-hidden
+                              className="pointer-events-none absolute inset-y-0 -left-[25%] w-[150%] opacity-60"
+                              style={{
+                                background:
+                                  "linear-gradient(112deg, rgba(255,255,255,0) 36%, rgba(255,244,220,0.16) 49%, rgba(255,255,255,0.04) 54%, rgba(255,255,255,0) 64%)",
+                              }}
+                            />
+                          </div>
                         </div>
+                      );
+                    })}
+
+                    {/* Парящая капсула-селектор 01 · 02 · 03 (top-3.5 left-3.5, translateZ(36px)) */}
+                    <div
+                      ref={triptychPillRef}
+                      role="group"
+                      aria-label="Фотографии Наталии"
+                      className="absolute top-3.5 left-3.5 z-20 inline-flex items-center gap-1 rounded-full px-1.5 py-1"
+                      style={INITIAL_PILL_STYLE}
+                    >
+                      <div className="inline-flex items-center gap-0.5">
+                        {FOUNDER_TRIPTYCH.map((photo) => {
+                          const isCurrent = activePhotoIdx === photo.idx;
+                          return (
+                            <button
+                              key={photo.num}
+                              type="button"
+                              aria-pressed={isCurrent}
+                              aria-label={`Кадр ${photo.wingLabel}`}
+                              onClick={() => selectDesktopPhoto(photo.idx)}
+                              className={`inline-flex h-6 cursor-pointer items-center gap-1 rounded-full px-2 text-[11px] font-semibold tracking-[0.06em] tabular-nums transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C18A] ${
+                                isCurrent
+                                  ? "bg-[#E6C18A]/18 text-[#E6C18A] ring-1 ring-[#E6C18A]/45"
+                                  : "text-white/60 hover:bg-white/10 hover:text-white"
+                              }`}
+                            >
+                              {isCurrent && (
+                                <span
+                                  aria-hidden
+                                  className="size-1 shrink-0 rounded-full bg-[#E6C18A]"
+                                />
+                              )}
+                              <span>{photo.num}</span>
+                            </button>
+                          );
+                        })}
                       </div>
 
-                      {/* Стартовый правый сапфировый вуаль под крупную цитату (растворяется в 0.09–0.26) */}
-                      <div
-                        data-natalia-hero-scrim
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            "linear-gradient(90deg, rgba(8,22,41,0) 0%, rgba(8,22,41,0.05) 34%, rgba(8,22,41,0.68) 62%, rgba(8,22,41,0.88) 100%)",
-                        }}
-                      />
-                      {/* Стартовая мягкая краевая виньетка (растворяется в 0.12–0.32) */}
-                      <div
-                        data-natalia-hero-vignette
-                        aria-hidden
-                        className="pointer-events-none absolute inset-0"
-                        style={{
-                          background:
-                            "radial-gradient(120% 92% at 28% 42%, rgba(8,22,41,0) 48%, rgba(8,22,41,0.52) 100%)",
-                        }}
-                      />
+                      <span aria-hidden className="mx-0.5 h-3.5 w-px bg-white/16" />
 
-                      {/* Тонкий внутренний кант и нижняя глубина карточки монолита */}
-                      <div
-                        data-natalia-monolith-bezel
-                        aria-hidden
-                        className="invisible pointer-events-none absolute inset-0 rounded-[24px] ring-1 ring-inset ring-white/14"
-                      />
-                      <div
-                        data-natalia-card-scrim
-                        aria-hidden
-                        className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#081629]/78 via-[#081629]/24 to-transparent"
-                      />
+                      <span className="px-1 text-[11.5px] font-medium tracking-[0.01em] whitespace-nowrap text-white/90">
+                        {activePhoto.caption}
+                      </span>
 
-                      {/* Подвижный диагональный блик стекла */}
-                      <div
-                        data-natalia-glass-sheen
-                        aria-hidden
-                        className="pointer-events-none absolute -inset-y-12 -left-[60%] w-[220%] opacity-60 will-change-transform"
-                        style={{
-                          background:
-                            "linear-gradient(112deg, rgba(255,255,255,0) 36%, rgba(255,244,220,0.16) 49%, rgba(255,255,255,0.04) 54%, rgba(255,255,255,0) 64%)",
-                        }}
-                      />
+                      <button
+                        type="button"
+                        aria-label="Следующая фотография Наталии"
+                        onClick={cycleDesktopPhoto}
+                        className="ml-0.5 grid size-6 shrink-0 cursor-pointer place-items-center rounded-full bg-white/10 text-[12px] leading-none text-[#E6C18A] transition-all duration-200 hover:bg-[#E6C18A] hover:text-[#081629] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C18A] active:scale-95"
+                      >
+                        →
+                      </button>
                     </div>
 
-                    {/* Плоскость 3 (z = +52px): парящая плашка цитаты, выходящая на +20px за правый край монолита */}
+                    {/* Плоскость цитаты (z = +52px): неизменная цитата ТЗ внизу справа */}
                     <div
                       data-natalia-quote
                       className="invisible pointer-events-none absolute -right-5 bottom-6 z-20 w-[min(92%,386px)] [@media(max-height:800px)]:bottom-4"
@@ -808,6 +1254,7 @@ export function AboutNatalia() {
                           }}
                         >
                           <div
+                            ref={quoteSheenRef}
                             data-natalia-quote-sheen
                             aria-hidden
                             className="pointer-events-none absolute -inset-y-8 left-0 w-2/3 will-change-transform"
@@ -866,12 +1313,12 @@ export function AboutNatalia() {
             {/* Сетка целевого слота монолита (col 1–5) + L5: Правая колонка рассказа, 4 карточек и CTA (col 7–12) */}
             <div className="pointer-events-none relative z-[15] flex h-full items-center px-[var(--gutter)] pt-[calc(var(--header-h)+10px)] pb-6 [@media(max-height:800px)]:pt-[calc(var(--header-h)+6px)] [@media(max-height:800px)]:pb-4">
               <div className="mx-auto grid w-full max-w-[1520px] grid-cols-12 items-center gap-x-8 xl:gap-x-10">
-                {/* Невидимый геометрический якорь для точной стыковки 3D-монолита на любом разрешении */}
+                {/* Невидимый геометрический якорь для точной стыковки 3D-монолита с запасом слева под левое крыло веера */}
                 <div className="pointer-events-none col-span-5 col-start-1 flex items-center justify-start">
                   <div
                     ref={monolithSlotRef}
                     aria-hidden
-                    className="h-[min(74svh,650px)] w-[clamp(330px,35vw,490px)] [@media(max-height:800px)]:h-[min(72svh,528px)]"
+                    className="h-[min(74svh,650px)] w-[clamp(320px,33vw,468px)] lg:ml-7 xl:ml-9 [@media(max-height:800px)]:h-[min(72svh,528px)]"
                   />
                 </div>
 
@@ -910,7 +1357,7 @@ export function AboutNatalia() {
                     ))}
                   </div>
 
-                  {/* 4 Double-Bezel карточки показателей всегда в 1 ряд на ≥1024px (без переполнения на ноутбуках) */}
+                  {/* 4 Double-Bezel карточки показателей всегда в 1 ряд на ≥1024px */}
                   <dl
                     className="mt-4.5 grid grid-cols-4 gap-2.5 xl:gap-3 [@media(max-height:800px)]:mt-3 [@media(max-height:800px)]:gap-2"
                     style={{ perspective: "1000px" }}
@@ -995,7 +1442,7 @@ export function AboutNatalia() {
         </div>
       )}
 
-      {/* === МОБИЛЬНАЯ ВЕРСИЯ (< 1024px) И REDUCED-MOTION (единая сапфировая постановка) === */}
+      {/* === МОБИЛЬНАЯ ВЕРСИЯ (< 1024px) И REDUCED-MOTION (свайп/тап-галерея из 3 реальных фото 3:4) === */}
       <div
         ref={mobileRootRef}
         className={`relative isolate overflow-hidden bg-[#081629] px-[var(--gutter)] pt-24 pb-16 md:py-24 ${
@@ -1036,7 +1483,7 @@ export function AboutNatalia() {
               </p>
             </div>
 
-            {/* 2. Double-Bezel портрет 3:4 с лёгким параллаксом и дымчатой цитатой */}
+            {/* 2. Double-Bezel галерея 3:4 из 3 реальных фото с переключателем 01 · 02 · 03 и неизменной цитатой */}
             <div className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <div
                 data-mob-portrait-card={!reduced ? "" : undefined}
@@ -1046,26 +1493,111 @@ export function AboutNatalia() {
                     "0 36px 84px -24px rgba(2, 9, 20, 0.72), inset 0 1px 0 rgba(255, 244, 220, 0.34)",
                 }}
               >
-                <div className="relative overflow-hidden rounded-[24px] bg-[#0c1b33]">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px] bg-[#0c1b33]">
+                  {/* Горизонтальная свайп-лента из 3 реальных кадров 3:4 */}
                   <div
-                    data-mob-portrait-parallax={!reduced ? "" : undefined}
-                    className="h-full w-full will-change-transform"
+                    ref={mobileTrackRef}
+                    onScroll={handleMobileTrackScroll}
+                    className={`flex h-full w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
+                      reduced ? "" : "scroll-smooth"
+                    }`}
                   >
-                    <Photo
-                      id="founder-preview"
-                      alt="Наталия, основательница туристического агентства Fashion Tours"
-                      sizes="(min-width: 1024px) 40vw, 94vw"
-                      pos="50% 18%"
-                      reveal="none"
-                      className="aspect-[3/4] w-full bg-[#0c1b33]"
-                    />
+                    {FOUNDER_TRIPTYCH.map((photo) => (
+                      <div
+                        key={photo.num}
+                        className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden bg-[#0c1b33]"
+                      >
+                        <div
+                          data-mob-portrait-parallax={!reduced ? "" : undefined}
+                          className="h-full w-full will-change-transform"
+                        >
+                          {/* eslint-disable-next-line @next/next/no-img-element -- реальные портреты 3:4 в свайп-галерее с поддержкой basePath */}
+                          <img
+                            src={asset(photo.mobileSrc)}
+                            srcSet={
+                              photo.mobileSrc640
+                                ? `${asset(photo.mobileSrc640)} 640w, ${asset(photo.mobileSrc)} 960w`
+                                : undefined
+                            }
+                            sizes={photo.mobileSrc640 ? "(min-width: 1024px) 40vw, 94vw" : undefined}
+                            alt={photo.alt}
+                            width={photo.mobileWidth}
+                            height={photo.mobileHeight}
+                            loading={photo.idx === 0 ? "eager" : "lazy"}
+                            decoding="async"
+                            draggable={false}
+                            className={`h-full w-full object-cover ${photo.mobileObjectPos}`}
+                          />
+                        </div>
+                      </div>
+                    ))}
                   </div>
+
+                  {/* Верхний переключатель 01 · 02 · 03 (тач-цели ≥ 44×44px) + подпись сюжета */}
+                  <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2">
+                    <div
+                      role="group"
+                      aria-label="Фотографии Наталии"
+                      className="pointer-events-auto inline-flex items-center rounded-full p-0.5"
+                      style={{
+                        background:
+                          "linear-gradient(155deg, rgba(14, 32, 58, 0.86) 0%, rgba(7, 19, 36, 0.92) 100%)",
+                        border: "1px solid rgba(255, 244, 220, 0.22)",
+                        boxShadow: "0 12px 28px -10px rgba(2, 9, 20, 0.72)",
+                      }}
+                    >
+                      {FOUNDER_TRIPTYCH.map((photo) => {
+                        const isCurrent = mobilePhotoIdx === photo.idx;
+                        return (
+                          <button
+                            key={photo.num}
+                            type="button"
+                            aria-pressed={isCurrent}
+                            aria-label={`Кадр ${photo.wingLabel}`}
+                            onClick={() => selectMobilePhoto(photo.idx)}
+                            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-[12px] font-semibold tracking-[0.06em] tabular-nums transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C18A] ${
+                              isCurrent
+                                ? "bg-[#E6C18A]/20 text-[#E6C18A] ring-1 ring-[#E6C18A]/45"
+                                : "text-white/65 hover:text-white"
+                            }`}
+                          >
+                            {isCurrent && (
+                              <span aria-hidden className="size-1 rounded-full bg-[#E6C18A]" />
+                            )}
+                            <span>{photo.num}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    <button
+                      type="button"
+                      aria-label={`Следующий кадр (сейчас: ${activeMobilePhoto.caption})`}
+                      onClick={() =>
+                        selectMobilePhoto(((mobilePhotoIdx + 1) % 3) as PhotoIdx)
+                      }
+                      className="pointer-events-auto inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium text-white/90 transition-colors hover:text-[#E6C18A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C18A] active:scale-[0.98]"
+                      style={{
+                        background:
+                          "linear-gradient(155deg, rgba(14, 32, 58, 0.86) 0%, rgba(7, 19, 36, 0.92) 100%)",
+                        border: "1px solid rgba(255, 244, 220, 0.2)",
+                        boxShadow: "0 12px 28px -10px rgba(2, 9, 20, 0.72)",
+                      }}
+                    >
+                      <span className="truncate">{activeMobilePhoto.caption}</span>
+                      <span aria-hidden className="text-[#E6C18A]">
+                        →
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Нижний сапфировый градиент и неизменная цитата ТЗ */}
                   <div
                     aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#081629]/82 via-[#081629]/28 to-transparent"
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-44 bg-gradient-to-t from-[#081629]/82 via-[#081629]/28 to-transparent"
                   />
                   <figure
-                    className="absolute inset-x-3 bottom-3 z-10 overflow-hidden rounded-[18px] px-4 py-3.5"
+                    className="pointer-events-none absolute inset-x-3 bottom-3 z-20 overflow-hidden rounded-[18px] px-4 py-3.5"
                     style={{
                       background:
                         "linear-gradient(155deg, rgba(16, 36, 64, 0.88) 0%, rgba(7, 19, 36, 0.94) 100%)",

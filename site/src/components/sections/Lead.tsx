@@ -239,7 +239,22 @@ function PhoneFieldHeader({
   );
 }
 
-function NataliaQuoteCard({ dark = false }: { dark?: boolean }) {
+function NataliaQuoteCard({
+  dark = false,
+  avatar = dark ? "direct" : "smile",
+}: {
+  dark?: boolean;
+  avatar?: "direct" | "smile";
+}) {
+  const avatarSrc =
+    avatar === "direct"
+      ? asset("/media/w/founder-avatar-240.webp")
+      : asset("/media/w/founder-avatar-smile-240.webp");
+  const avatarAlt =
+    avatar === "direct"
+      ? "Наталия, основательница туристического агентства Fashion Tours"
+      : "Наталия, основательница туристического агентства Fashion Tours, у моря";
+
   return (
     <figure
       className={
@@ -251,17 +266,18 @@ function NataliaQuoteCard({ dark = false }: { dark?: boolean }) {
       <div className="flex items-center gap-3.5">
         <div
           className={`relative size-12 shrink-0 overflow-hidden rounded-full ring-2 ${
-            dark ? "ring-[#e6c18a]/50" : "ring-[var(--sky)]/60"
+            dark ? "ring-[#e6c18a]/55" : "ring-[var(--sky)]/65"
           }`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src={asset("/media/w/founder-preview-640.webp")}
-            alt="Наталия, основательница Fashion Tours"
-            width={96}
-            height={96}
+            src={avatarSrc}
+            alt={avatarAlt}
+            width={120}
+            height={120}
             loading="lazy"
-            className="h-full w-full object-cover object-top"
+            decoding="async"
+            className="h-full w-full object-cover object-center"
           />
         </div>
         <div className="min-w-0">
@@ -1019,7 +1035,7 @@ export function Lead({ popup }: { popup?: LeadDialogPayload }) {
           </div>
 
           <div className="relative z-10 mt-4 space-y-3">
-            <NataliaQuoteCard dark />
+            <NataliaQuoteCard dark avatar="direct" />
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-white/60">
               <li>• Полная цена без доплат</li>
               <li>• Telegram / MAX без спама</li>
@@ -1052,7 +1068,7 @@ export function Lead({ popup }: { popup?: LeadDialogPayload }) {
             </p>
 
             <div className="mt-7">
-              <NataliaQuoteCard />
+              <NataliaQuoteCard avatar="smile" />
             </div>
 
             <dl className="mt-7 divide-y divide-[var(--ink)]/10 border-y border-[var(--ink)]/10">

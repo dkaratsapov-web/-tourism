@@ -86,8 +86,20 @@ export const MEDIA = {
     853
   ],
   "founder-preview-960": [
-    864,
-    1152
+    960,
+    1280
+  ],
+  "founder-avatar-240": [
+    240,
+    240
+  ],
+  "founder-sea-horizon-960": [
+    900,
+    1200
+  ],
+  "founder-turkey-morning-960": [
+    900,
+    1200
   ],
   "case-dubai-cruise-960": [
     960,
