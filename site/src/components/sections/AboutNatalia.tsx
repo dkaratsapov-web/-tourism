@@ -261,7 +261,6 @@ export function AboutNatalia() {
   const monolithRigRef = useRef<HTMLDivElement>(null);
   const rightColRef = useRef<HTMLDivElement>(null);
   const mobileRootRef = useRef<HTMLDivElement>(null);
-  const mobileTrackRef = useRef<HTMLDivElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const phaseLabelRef = useRef<HTMLSpanElement>(null);
   const heroQuoteRef = useRef<HTMLDivElement>(null);
@@ -287,7 +286,6 @@ export function AboutNatalia() {
   const isLowEnd = useIsLowEndDevice();
 
   const [activePhotoIdx, setActivePhotoIdx] = useState<PhotoIdx>(0);
-  const [mobilePhotoIdx, setMobilePhotoIdx] = useState<PhotoIdx>(0);
   const [nearView, setNearView] = useState(false);
   const [inView, setInView] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
@@ -466,28 +464,6 @@ export function AboutNatalia() {
         window.clearTimeout(transitionTimerRef.current);
       }
     };
-  }, []);
-
-  // Мобильная / reduced-motion свайп-галерея 3:4
-  const selectMobilePhoto = useCallback(
-    (nextIdx: PhotoIdx) => {
-      setMobilePhotoIdx(nextIdx);
-      const track = mobileTrackRef.current;
-      if (track && track.clientWidth > 0) {
-        track.scrollTo({
-          left: nextIdx * track.clientWidth,
-          behavior: reduced ? "auto" : "smooth",
-        });
-      }
-    },
-    [reduced],
-  );
-
-  const handleMobileTrackScroll = useCallback(() => {
-    const track = mobileTrackRef.current;
-    if (!track || track.clientWidth <= 0) return;
-    const idx = Math.min(2, Math.max(0, Math.round(track.scrollLeft / track.clientWidth))) as PhotoIdx;
-    setMobilePhotoIdx((prev) => (prev === idx ? prev : idx));
   }, []);
 
   // Ленивое монтирование WebGL (rootMargin: 400px) и остановка GPU вне экрана (threshold: 0.05).
@@ -1063,7 +1039,7 @@ export function AboutNatalia() {
   }, [reduced, applyTriptychTransforms]);
 
   const activePhoto = FOUNDER_TRIPTYCH[activePhotoIdx];
-  const activeMobilePhoto = FOUNDER_TRIPTYCH[mobilePhotoIdx];
+  const primaryPhoto = FOUNDER_TRIPTYCH[0];
 
   return (
     <section
@@ -1599,7 +1575,7 @@ export function AboutNatalia() {
               </p>
             </div>
 
-            {/* 2. Double-Bezel галерея 3:4 из 3 реальных фото с переключателем 01 · 02 · 03 и неизменной цитатой */}
+            {/* 2. Чистый Double-Bezel портрет 3:4 Наталии с неизменной цитатой (без верхних плашек и слайдера) */}
             <div className="lg:col-span-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <div
                 data-mob-portrait-card={!reduced ? "" : undefined}
@@ -1610,101 +1586,27 @@ export function AboutNatalia() {
                 }}
               >
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[24px] bg-[#0c1b33]">
-                  {/* Горизонтальная свайп-лента из 3 реальных кадров 3:4 */}
                   <div
-                    ref={mobileTrackRef}
-                    onScroll={handleMobileTrackScroll}
-                    className={`flex h-full w-full snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden ${
-                      reduced ? "" : "scroll-smooth"
-                    }`}
+                    data-mob-portrait-parallax={!reduced ? "" : undefined}
+                    className="h-full w-full will-change-transform"
                   >
-                    {FOUNDER_TRIPTYCH.map((photo) => (
-                      <div
-                        key={photo.num}
-                        className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden bg-[#0c1b33]"
-                      >
-                        <div
-                          data-mob-portrait-parallax={!reduced ? "" : undefined}
-                          className="h-full w-full will-change-transform"
-                        >
-                          {/* eslint-disable-next-line @next/next/no-img-element -- реальные портреты 3:4 в свайп-галерее с поддержкой basePath */}
-                          <img
-                            src={asset(photo.mobileSrc)}
-                            srcSet={
-                              photo.mobileSrc640
-                                ? `${asset(photo.mobileSrc640)} 640w, ${asset(photo.mobileSrc)} 960w`
-                                : undefined
-                            }
-                            sizes={photo.mobileSrc640 ? "(min-width: 1024px) 40vw, 94vw" : undefined}
-                            alt={photo.alt}
-                            width={photo.mobileWidth}
-                            height={photo.mobileHeight}
-                            loading={photo.idx === 0 ? "eager" : "lazy"}
-                            decoding="async"
-                            draggable={false}
-                            className={`h-full w-full object-cover ${photo.mobileObjectPos}`}
-                          />
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  {/* Верхний переключатель 01 · 02 · 03 (тач-цели ≥ 44×44px) + подпись сюжета */}
-                  <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex items-center justify-between gap-2">
-                    <div
-                      role="group"
-                      aria-label="Фотографии Наталии"
-                      className="pointer-events-auto inline-flex items-center rounded-full p-0.5"
-                      style={{
-                        background:
-                          "linear-gradient(155deg, rgba(14, 32, 58, 0.86) 0%, rgba(7, 19, 36, 0.92) 100%)",
-                        border: "1px solid rgba(255, 244, 220, 0.22)",
-                        boxShadow: "0 12px 28px -10px rgba(2, 9, 20, 0.72)",
-                      }}
-                    >
-                      {FOUNDER_TRIPTYCH.map((photo) => {
-                        const isCurrent = mobilePhotoIdx === photo.idx;
-                        return (
-                          <button
-                            key={photo.num}
-                            type="button"
-                            aria-pressed={isCurrent}
-                            aria-label={`Кадр ${photo.wingLabel}`}
-                            onClick={() => selectMobilePhoto(photo.idx)}
-                            className={`inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1 rounded-full px-2.5 text-[12px] font-semibold tracking-[0.06em] tabular-nums transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C18A] ${
-                              isCurrent
-                                ? "bg-[#E6C18A]/20 text-[#E6C18A] ring-1 ring-[#E6C18A]/45"
-                                : "text-white/65 hover:text-white"
-                            }`}
-                          >
-                            {isCurrent && (
-                              <span aria-hidden className="size-1 rounded-full bg-[#E6C18A]" />
-                            )}
-                            <span>{photo.num}</span>
-                          </button>
-                        );
-                      })}
-                    </div>
-
-                    <button
-                      type="button"
-                      aria-label={`Следующий кадр (сейчас: ${activeMobilePhoto.caption})`}
-                      onClick={() =>
-                        selectMobilePhoto(((mobilePhotoIdx + 1) % 3) as PhotoIdx)
+                    {/* eslint-disable-next-line @next/next/no-img-element -- чистый реальный портрет 3:4 с поддержкой basePath */}
+                    <img
+                      src={asset(primaryPhoto.mobileSrc)}
+                      srcSet={
+                        primaryPhoto.mobileSrc640
+                          ? `${asset(primaryPhoto.mobileSrc640)} 640w, ${asset(primaryPhoto.mobileSrc)} 960w`
+                          : undefined
                       }
-                      className="pointer-events-auto inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-full px-3.5 text-[12px] font-medium text-white/90 transition-colors hover:text-[#E6C18A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E6C18A] active:scale-[0.98]"
-                      style={{
-                        background:
-                          "linear-gradient(155deg, rgba(14, 32, 58, 0.86) 0%, rgba(7, 19, 36, 0.92) 100%)",
-                        border: "1px solid rgba(255, 244, 220, 0.2)",
-                        boxShadow: "0 12px 28px -10px rgba(2, 9, 20, 0.72)",
-                      }}
-                    >
-                      <span className="truncate">{activeMobilePhoto.caption}</span>
-                      <span aria-hidden className="text-[#E6C18A]">
-                        →
-                      </span>
-                    </button>
+                      sizes="(min-width: 1024px) 40vw, 94vw"
+                      alt={primaryPhoto.alt}
+                      width={primaryPhoto.mobileWidth}
+                      height={primaryPhoto.mobileHeight}
+                      loading="eager"
+                      decoding="async"
+                      draggable={false}
+                      className={`h-full w-full object-cover ${primaryPhoto.mobileObjectPos}`}
+                    />
                   </div>
 
                   {/* Нижний сапфировый градиент и неизменная цитата ТЗ */}
