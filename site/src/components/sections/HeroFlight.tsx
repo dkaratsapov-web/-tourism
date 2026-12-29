@@ -52,13 +52,13 @@ function StaticHero() {
         <p className="mt-5 max-w-[38rem] text-[17px] leading-[1.55] text-white/90 md:text-[19px]">
           Подберём 3–5 вариантов отдыха с учётом ваших пожеланий и бюджета — в Турции, ОАЭ, Египте, на Мальдивах, в странах Азии или в любой другой точке мира.
         </p>
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <button
             type="button"
             onClick={() =>
               openLeadDialog({
                 sourceBlock: "Первый экран",
-                sourceButton: "Обсудить поездку",
+                sourceButton: "Подобрать поездку",
               })
             }
             className="inline-flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-white px-7 text-[15px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--sky)]"
@@ -66,12 +66,14 @@ function StaticHero() {
             Подобрать поездку
             <span aria-hidden>→</span>
           </button>
-          <a href={TELEGRAM_URL} target="_blank" rel="noopener" className="inline-flex h-13 items-center rounded-full border border-white/35 bg-white/10 px-5 text-[14px] font-medium text-white backdrop-blur-sm hover:bg-white/20">
-            Telegram
-          </a>
-          <a href={MAX_URL} target="_blank" rel="noopener" className="inline-flex h-13 items-center rounded-full border border-white/35 bg-white/10 px-5 text-[14px] font-medium text-white backdrop-blur-sm hover:bg-white/20">
-            MAX
-          </a>
+          <div className="flex items-center justify-center gap-2.5">
+            <a href={TELEGRAM_URL} target="_blank" rel="noopener" className="inline-flex h-12 items-center rounded-full border border-white/35 bg-white/10 px-5 text-[14px] font-medium text-white backdrop-blur-sm hover:bg-white/20 sm:h-13">
+              Telegram
+            </a>
+            <a href={MAX_URL} target="_blank" rel="noopener" className="inline-flex h-12 items-center rounded-full border border-white/35 bg-white/10 px-5 text-[14px] font-medium text-white backdrop-blur-sm hover:bg-white/20 sm:h-13">
+              MAX
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -566,36 +568,38 @@ export function HeroFlight() {
               <p className="mt-5 max-w-[38rem] text-[16px] leading-[1.55] text-white/92 md:text-[19px]">
                 Подберём 3–5 вариантов отдыха с учётом ваших пожеланий и бюджета — в Турции, ОАЭ, Египте, на Мальдивах, в странах Азии или в любой другой точке мира.
               </p>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3 md:mt-8">
+              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row md:mt-8">
                 <button
                   type="button"
                   onClick={() =>
-              openLeadDialog({
-                sourceBlock: "Первый экран",
-                sourceButton: "Обсудить поездку",
-              })
-            }
+                    openLeadDialog({
+                      sourceBlock: "Первый экран",
+                      sourceButton: "Подобрать поездку",
+                    })
+                  }
                   className="inline-flex h-13 cursor-pointer items-center gap-2.5 rounded-full bg-white px-7 text-[15px] font-medium text-[var(--ink)] shadow-[0_12px_32px_-12px_rgba(0,0,0,0.45)] transition-colors hover:bg-[var(--sky)]"
                 >
                   Подобрать поездку
                   <span aria-hidden>→</span>
                 </button>
-                <a
-                  href={TELEGRAM_URL}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex h-13 items-center rounded-full border border-white/35 bg-white/12 px-5 text-[14px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/22"
-                >
-                  Telegram
-                </a>
-                <a
-                  href={MAX_URL}
-                  target="_blank"
-                  rel="noopener"
-                  className="inline-flex h-13 items-center rounded-full border border-white/35 bg-white/12 px-5 text-[14px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/22"
-                >
-                  MAX
-                </a>
+                <div className="flex items-center justify-center gap-2.5">
+                  <a
+                    href={TELEGRAM_URL}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex h-12 items-center rounded-full border border-white/35 bg-white/12 px-5 text-[14px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/22 sm:h-13"
+                  >
+                    Telegram
+                  </a>
+                  <a
+                    href={MAX_URL}
+                    target="_blank"
+                    rel="noopener"
+                    className="inline-flex h-12 items-center rounded-full border border-white/35 bg-white/12 px-5 text-[14px] font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/22 sm:h-13"
+                  >
+                    MAX
+                  </a>
+                </div>
               </div>
             </div>
           </div>
