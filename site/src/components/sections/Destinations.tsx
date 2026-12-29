@@ -87,8 +87,8 @@ export function Destinations() {
               <strong className="font-medium text-[var(--ink)]">Курорты:</strong> {turkey.resorts}
             </p>
 
-            {/* Живая авторская врезка Наталии с реальным кадром утреннего кофе над бухтой Турции */}
-            <div className="mt-4 flex items-center gap-3.5 rounded-[18px] border border-[var(--ink)]/10 bg-[var(--surface)] px-3.5 py-2.5">
+            {/* Живая авторская цитата Наталии с реальным кадром утреннего кофе над бухтой Турции */}
+            <figure className="mt-4 flex items-start gap-3.5 rounded-[18px] border border-[var(--ink)]/10 bg-[var(--surface)] px-3.5 py-3">
               {/* eslint-disable-next-line @next/next/no-img-element -- локальный квадратный ретина-портрет 240x240 с учётом basePath */}
               <img
                 src={asset("/media/w/founder-avatar-turkey-240.webp")}
@@ -97,17 +97,17 @@ export function Destinations() {
                 height={96}
                 loading="lazy"
                 decoding="async"
-                className="size-12 shrink-0 rounded-[13px] object-cover ring-1 ring-[var(--ink)]/12"
+                className="mt-0.5 size-12 shrink-0 rounded-[13px] object-cover ring-1 ring-[var(--ink)]/12"
               />
               <div className="min-w-0">
-                <p className="text-[13px] font-semibold leading-snug text-[var(--ink)]">
-                  Наталия · 3 года жизни в Турции
-                </p>
-                <p className="mt-0.5 text-[12px] leading-[1.38] text-[var(--ink-soft)]">
-                  Лично знает побережья, бухты и нюансы отельной базы
-                </p>
+                <blockquote className="text-[12.5px] leading-[1.45] text-[var(--ink)]">
+                  «Я 3 года жила в Турции, лично изучила её побережья, пляжи и нюансы отельной базы — подскажу, где вам будет по-настоящему комфортно»
+                </blockquote>
+                <figcaption className="mt-1 text-[11.5px] font-medium text-[var(--aegean)]">
+                  Наталия · основательница Fashion Tours
+                </figcaption>
               </div>
-            </div>
+            </figure>
 
             <button
               type="button"
