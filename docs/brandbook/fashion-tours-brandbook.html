@@ -3,23 +3,28 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fashion Tours — Брендбук v2.26</title>
+  <title>Fashion Tours — Brand Identity &amp; Editorial Guidelines v2.26</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --paper: #ffffff;
-      --surface: #f5f7fa;
-      --tuff: #e8edf3;
+      --paper: #FFFFFF;
+      --surface: #F5F7FA;
+      --tuff: #E8EDF3;
+      --ink: #0F1E36;
+      --ink-soft: #52627A;
+      --ink-muted: #7B8BA3;
       --sapphire: #081629;
-      --passport: #0c1f38;
-      --ink: #0f1e36;
-      --ink-soft: #52627a;
-      --aegean: #1d6f96;
-      --sky: #a9cdeb;
-      --champagne: #e6c18a;
-      --brick: #c0483e;
+      --passport: #0C1F38;
+      --aegean: #1D6F96;
+      --sky: #A9CDEB;
+      --champagne: #E6C18A;
+      --brick: #C0483E;
+      --hairline: rgba(15, 30, 54, 0.14);
+      --hairline-strong: rgba(15, 30, 54, 0.28);
+      --hairline-dark: rgba(255, 255, 255, 0.16);
+      --font: 'Onest', -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     @page {
@@ -27,1594 +32,1455 @@
       margin: 0;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     html, body {
-      font-family: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: #dce3ec;
+      font-family: var(--font);
       color: var(--ink);
-      line-height: 1.48;
+      background: #E7E5DF;
+      -webkit-font-smoothing: antialiased;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      font-feature-settings: "kern" 1, "liga" 1;
     }
 
-    @media print {
-      html, body {
-        background: #ffffff;
-      }
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
 
+    /* ===== SPREAD CANVAS (A4 LANDSCAPE 297x210mm) ===== */
     .spread {
       position: relative;
       width: 297mm;
       height: 210mm;
-      margin: 10mm auto;
-      overflow: hidden;
       background: var(--paper);
-      box-shadow: 0 24px 64px -24px rgba(8, 22, 41, 0.34);
+      overflow: hidden;
+      margin: 10mm auto;
+      box-shadow: 0 32px 80px -28px rgba(8, 22, 41, 0.32);
       page-break-after: always;
       break-after: page;
-      display: flex;
-      flex-direction: column;
-      padding: 13mm 17mm 13mm;
     }
+    .spread:last-child { page-break-after: auto; break-after: auto; }
 
     @media print {
-      .spread {
-        margin: 0;
-        box-shadow: none;
-      }
+      html, body { background: #FFFFFF; }
+      .spread { margin: 0; box-shadow: none; }
     }
 
-    .spread--surface { background: var(--surface); }
     .spread--dark {
       background: var(--sapphire);
-      color: #ffffff;
+      color: #FFFFFF;
+    }
+    .spread--surface {
+      background: var(--surface);
     }
 
-    /* Running header & footer */
-    .folio-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 7.5pt;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      padding-bottom: 4.5mm;
-      border-bottom: 1px solid rgba(15, 30, 54, 0.1);
-      flex-shrink: 0;
-    }
-    .spread--dark .folio-top {
-      color: rgba(169, 205, 235, 0.78);
-      border-bottom-color: rgba(255, 255, 255, 0.12);
-    }
-
-    .folio-bottom {
-      margin-top: auto;
-      padding-top: 3.5mm;
-      border-top: 1px solid rgba(15, 30, 54, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 7.5pt;
-      font-weight: 500;
-      color: var(--ink-soft);
-      font-variant-numeric: tabular-nums;
-      flex-shrink: 0;
-    }
-    .spread--dark .folio-bottom {
-      color: rgba(169, 205, 235, 0.68);
-      border-top-color: rgba(255, 255, 255, 0.1);
-    }
-
-    .spread-body {
-      flex: 1;
-      min-height: 0;
-      padding-top: 5.5mm;
-      padding-bottom: 3.5mm;
+    /* ===== SWISS EDITORIAL HEADER / FOOTER RAILS ===== */
+    .pad {
+      padding: 12mm 16mm 11mm;
+      height: 100%;
       display: flex;
       flex-direction: column;
     }
 
-    /* Typography helpers */
-    .eyebrow {
-      font-size: 7.5pt;
-      font-weight: 600;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      color: var(--aegean);
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-    .spread--dark .eyebrow { color: var(--champagne); }
-    .eyebrow::before {
-      content: "";
-      width: 5px;
-      height: 5px;
-      border-radius: 999px;
-      background: currentColor;
-      display: inline-block;
-    }
-
-    h1, h2, h3 {
+    .rail-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 3mm;
+      border-bottom: 0.5pt solid var(--hairline);
+      font-size: 7pt;
       font-weight: 500;
-      letter-spacing: -0.028em;
-      line-height: 1.08;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      flex-shrink: 0;
     }
-    .spread-title {
-      font-size: 22pt;
-      margin-top: 2mm;
-      color: var(--ink);
-    }
-    .spread--dark .spread-title { color: #ffffff; }
-    .spread-sub {
-      font-size: 9.5pt;
-      line-height: 1.5;
-      color: var(--ink-soft);
-      margin-top: 2mm;
-      max-width: 175mm;
-    }
-    .spread--dark .spread-sub { color: rgba(226, 236, 248, 0.8); }
-
-    .tabular { font-variant-numeric: tabular-nums; }
-
-    /* Grid utilities */
-    .grid-12 {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 5mm;
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5mm; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4.5mm; }
-    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; }
-    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3.5mm; }
-    .col-4 { grid-column: span 4; }
-    .col-5 { grid-column: span 5; }
-    .col-6 { grid-column: span 6; }
-    .col-7 { grid-column: span 7; }
-    .col-8 { grid-column: span 8; }
-
-    /* Cards */
-    .card {
-      background: #ffffff;
-      border: 1px solid rgba(15, 30, 54, 0.09);
-      border-radius: 14px;
-      padding: 4.5mm 5mm;
-    }
-    .card--soft {
-      background: var(--surface);
-      border: 1px solid rgba(15, 30, 54, 0.08);
-      border-radius: 14px;
-      padding: 4.5mm 5mm;
-    }
-    .card--dark {
-      background: rgba(255, 255, 255, 0.045);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      border-radius: 14px;
-      padding: 4.5mm 5mm;
+    .spread--dark .rail-top {
+      border-bottom-color: var(--hairline-dark);
+      color: rgba(255, 255, 255, 0.48);
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      border-radius: 999px;
-      padding: 2px 8px;
+    .rail-bottom {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 0.5pt solid var(--hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 7pt;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+    .spread--dark .rail-bottom {
+      border-top-color: var(--hairline-dark);
+      color: rgba(255, 255, 255, 0.45);
+    }
+
+    /* ===== EDITORIAL TYPOGRAPHY ===== */
+    .kicker {
       font-size: 7.2pt;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
+      color: var(--aegean);
+      display: block;
     }
-    .pill--ok { background: rgba(29, 111, 150, 0.12); color: var(--aegean); }
-    .pill--aaa { background: #0f1e36; color: #ffffff; }
-    .pill--no { background: rgba(192, 72, 62, 0.16); color: #e8776e; }
-    .pill--brick { background: rgba(192, 72, 62, 0.12); color: var(--brick); }
-    .pill--gold { background: rgba(230, 193, 138, 0.18); color: var(--champagne); border: 1px solid rgba(230, 193, 138, 0.35); }
+    .spread--dark .kicker { color: var(--champagne); }
 
-    /* Tables */
-    table.clean {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 8.2pt;
-    }
-    table.clean th {
-      text-align: left;
-      font-size: 7pt;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ink-soft);
-      padding: 2.2mm 2.8mm;
-      border-bottom: 1px solid rgba(15, 30, 54, 0.14);
-    }
-    table.clean td {
-      padding: 2.2mm 2.8mm;
-      border-bottom: 1px solid rgba(15, 30, 54, 0.07);
-      vertical-align: top;
-      line-height: 1.38;
-    }
-    table.clean tr:last-child td { border-bottom: none; }
-
-    /* PAGE 01 COVER */
-    .cover {
-      padding: 12mm;
-      justify-content: space-between;
-      background:
-        radial-gradient(62% 72% at 86% 18%, rgba(29, 111, 150, 0.38) 0%, rgba(8, 22, 41, 0) 70%),
-        radial-gradient(50% 60% at 14% 88%, rgba(230, 193, 138, 0.16) 0%, rgba(8, 22, 41, 0) 68%),
-        #081629;
-    }
-    .cover-frame {
-      flex: 1;
-      border: 1px solid rgba(230, 193, 138, 0.32);
-      border-radius: 18px;
-      padding: 12mm 14mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-    .cover-arc {
-      position: absolute;
-      right: -12mm;
-      top: -10mm;
-      width: 175mm;
-      height: 175mm;
-      opacity: 0.55;
-      pointer-events: none;
-    }
-    .logo-capsule {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(255, 255, 255, 0.94);
-      border-radius: 999px;
-      padding: 3.5mm 7mm;
-      box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.45);
-    }
-    .logo-capsule img { height: 12.5mm; width: auto; display: block; }
-
-    /* Swatch cards */
-    .swatch {
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(15, 30, 54, 0.1);
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-    }
-    .swatch-top {
-      height: 22mm;
-      padding: 2.5mm 3mm;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      font-size: 7pt;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .swatch-meta {
-      padding: 2.8mm 3mm;
-      font-size: 7.4pt;
-      line-height: 1.4;
-    }
-    .swatch-name {
-      font-weight: 600;
-      font-size: 8.5pt;
+    .h-editorial {
+      font-size: 25pt;
+      font-weight: 400;
+      line-height: 1.07;
+      letter-spacing: -0.032em;
       color: var(--ink);
-      margin-bottom: 1mm;
     }
-    .swatch-code {
-      color: var(--ink-soft);
+    .spread--dark .h-editorial { color: #FFFFFF; }
+
+    .h-large {
+      font-size: 32pt;
+      font-weight: 300;
+      line-height: 1.04;
+      letter-spacing: -0.036em;
+    }
+
+    .chap-num {
+      font-size: 40pt;
+      font-weight: 200;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      color: rgba(15, 30, 54, 0.16);
       font-variant-numeric: tabular-nums;
+    }
+    .spread--dark .chap-num { color: rgba(230, 193, 138, 0.34); }
+
+    .lead-copy {
+      font-size: 9.5pt;
+      line-height: 1.54;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+    .spread--dark .lead-copy { color: rgba(226, 236, 248, 0.78); }
+
+    .body-copy {
+      font-size: 8.3pt;
+      line-height: 1.52;
+      color: var(--ink-soft);
+    }
+    .spread--dark .body-copy { color: rgba(226, 236, 248, 0.74); }
+
+    .micro {
       font-size: 7pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+    .spread--dark .micro { color: rgba(255, 255, 255, 0.46); }
+
+    /* Hairline ruled rule-block (zero SaaS cards) */
+    .rule-item {
+      border-top: 0.5pt solid var(--hairline-strong);
+      padding-top: 3mm;
+    }
+    .spread--dark .rule-item {
+      border-top-color: var(--hairline-dark);
     }
 
-    /* Passport & mockups */
-    .passport-mockup {
-      width: 44mm;
-      height: 62mm;
-      border-radius: 5mm;
-      background: linear-gradient(155deg, #183659 0%, #0c1f38 58%, #081527 100%);
-      border: 1px solid rgba(230, 193, 138, 0.42);
-      box-shadow: 0 18px 36px -14px rgba(8, 22, 41, 0.55);
-      padding: 4.5mm 4mm;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.9em;
+    }
+
+    /* ===== FULL-BLEED SPLIT HELPERS ===== */
+    .split-spread {
+      display: grid;
+      height: 100%;
+      width: 100%;
+    }
+    .bleed-photo {
       position: relative;
-      text-align: center;
-    }
-    .passport-mockup::after {
-      content: "";
-      position: absolute;
-      inset: 2.2mm;
-      border: 0.6pt solid rgba(230, 193, 138, 0.28);
-      border-radius: 3mm;
-      pointer-events: none;
-    }
-
-    .bcard {
-      width: 76mm;
-      height: 42mm;
-      border-radius: 3.5mm;
-      padding: 5mm 5.5mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 16px 32px -16px rgba(8, 22, 41, 0.32);
-    }
-    .bcard--front {
-      background: linear-gradient(150deg, #122a47 0%, #081629 100%);
-      border: 1px solid rgba(230, 193, 138, 0.3);
-      color: #ffffff;
-    }
-    .bcard--back {
-      background: #ffffff;
-      border: 1px solid rgba(15, 30, 54, 0.12);
-      color: var(--ink);
-    }
-
-    .luggage-tag {
-      width: 34mm;
-      height: 58mm;
-      border-radius: 4.5mm;
-      background: linear-gradient(165deg, #163354 0%, #0a1b31 100%);
-      border: 1px solid rgba(230, 193, 138, 0.35);
-      padding: 4mm 3.5mm;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      box-shadow: 0 16px 32px -14px rgba(8, 22, 41, 0.45);
-      color: var(--champagne);
-      text-align: center;
-    }
-    .luggage-hole {
-      width: 5.5mm;
-      height: 5.5mm;
-      border-radius: 999px;
-      background: #ffffff;
-      border: 1.5px solid var(--champagne);
-      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3);
-    }
-
-    .photo-tile {
-      border-radius: 12px;
+      width: 100%;
+      height: 100%;
       overflow: hidden;
-      position: relative;
-      background: var(--ink);
     }
-    .photo-tile img {
+    .bleed-photo img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
+
+    /* ===== TABLES ===== */
+    table.swiss-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    table.swiss-table th {
+      text-align: left;
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      padding: 0 3mm 2.4mm 0;
+      border-bottom: 0.75pt solid var(--ink);
+    }
+    table.swiss-table td {
+      padding: 2.8mm 3mm 2.8mm 0;
+      border-bottom: 0.5pt solid var(--hairline);
+      font-size: 8pt;
+      line-height: 1.42;
+      vertical-align: top;
+      color: var(--ink-soft);
+    }
+    table.swiss-table tr:last-child td { border-bottom: none; }
+
+    /* ===== LOGO DRAFTING GRID ===== */
+    .draft-sheet {
+      position: relative;
+      background-color: #FAFBFD;
+      background-image:
+        linear-gradient(to right, rgba(29, 111, 150, 0.06) 0.5pt, transparent 0.5pt),
+        linear-gradient(to bottom, rgba(29, 111, 150, 0.06) 0.5pt, transparent 0.5pt);
+      background-size: 7mm 7mm;
+      border: 0.5pt solid var(--hairline-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ===== DIAGONAL STRIKE FOR DON'TS ===== */
+    .dont-strike {
+      position: relative;
+      overflow: hidden;
+    }
+    .dont-strike::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top right,
+        transparent calc(50% - 0.6pt),
+        rgba(192, 72, 62, 0.85) calc(50% - 0.6pt),
+        rgba(192, 72, 62, 0.85) calc(50% + 0.6pt),
+        transparent calc(50% + 0.6pt)
+      );
+      pointer-events: none;
+    }
+
+    /* ===== FULL-HEIGHT PANTONE COLOR PLATES ===== */
+    .pantone-plate {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 4.5mm 4mm 4mm;
+      position: relative;
+    }
+
+    /* ===== LOGO WHITE CAPSULE ===== */
+    .capsule-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 999px;
+      padding: 2.2mm 5.5mm;
+    }
   </style>
 </head>
 <body>
 
-<!-- ==================== PAGE 01: COVER ==================== -->
-<section class="spread spread--dark cover">
-  <div class="cover-frame">
-    <!-- Decorative navigation globe & flight arc -->
-    <svg class="cover-arc" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-      <circle cx="230" cy="190" r="165" stroke="#E6C18A" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="3 6" />
-      <circle cx="230" cy="190" r="122" stroke="#A9CDEB" stroke-opacity="0.18" stroke-width="1" />
-      <ellipse cx="230" cy="190" rx="68" ry="165" stroke="#A9CDEB" stroke-opacity="0.12" stroke-width="1" />
-      <path d="M 65 255 Q 195 95 345 130" stroke="#E6C18A" stroke-width="1.4" stroke-dasharray="5 5" opacity="0.72" />
-      <circle cx="345" cy="130" r="4" fill="#E6C18A" />
-      <circle cx="65" cy="255" r="3" fill="#A9CDEB" />
-    </svg>
-
-    <div style="display:flex; align-items:center; justify-content:space-between; position:relative; z-index:2;">
-      <div class="logo-capsule">
-        <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Fashion Tours" />
-      </div>
-      <div style="text-align:right; font-size:8pt; letter-spacing:0.15em; text-transform:uppercase; color:rgba(169,205,235,0.8);">
-        <div>Визуальная идентичность и гайдлайн</div>
-        <div style="color:var(--champagne); margin-top:1.2mm;">Версия 2.26 · 2026</div>
-      </div>
-    </div>
-
-    <div style="position:relative; z-index:2; max-width:185mm;">
-      <span class="eyebrow">Онлайн-турагентство · Отдых по всему миру</span>
-      <h1 style="font-size:48pt; font-weight:500; letter-spacing:-0.035em; line-height:0.98; margin-top:4mm; color:#ffffff;">
-        Брендбук<br /><span style="color:var(--champagne);">Fashion Tours</span>
-      </h1>
-      <p style="margin-top:6mm; font-size:12pt; line-height:1.55; color:rgba(226,236,248,0.86); max-width:148mm;">
-        Единый стандарт визуального стиля, голоса бренда, работы с фотографиями, цифровых интерфейсов, соцсетей и печатных носителей агентства Наталии.
-      </p>
-    </div>
-
-    <div style="display:flex; align-items:flex-end; justify-content:space-between; position:relative; z-index:2; border-top:1px solid rgba(255,255,255,0.12); padding-top:5mm;">
-      <div style="display:flex; gap:10mm; font-size:8.5pt; color:rgba(226,236,248,0.82);">
-        <div><strong style="color:#ffffff; display:block; font-size:12pt;" class="tabular">15 лет</strong>в туризме</div>
-        <div><strong style="color:#ffffff; display:block; font-size:12pt;" class="tabular">2 года</strong>в авиации</div>
-        <div><strong style="color:#ffffff; display:block; font-size:12pt;" class="tabular">3 года</strong>жизни в Турции</div>
-        <div><strong style="color:#ffffff; display:block; font-size:12pt;">Десятки стран</strong>личный опыт</div>
-      </div>
-      <div style="text-align:right; font-size:8pt; color:rgba(169,205,235,0.72); letter-spacing:0.12em; text-transform:uppercase;">
-        Telegram · MAX · Телефон
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== PAGE 02: TOC & BRAND PLATFORM ==================== -->
-<section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>01 · Оглавление и платформа бренда</span>
-  </div>
-  <div class="spread-body">
-    <div class="grid-12" style="flex:1; align-items:stretch;">
-      <!-- Left: TOC -->
-      <div class="col-5" style="display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid rgba(15,30,54,0.09); padding-right:6mm;">
-        <div>
-          <span class="eyebrow">Содержание</span>
-          <h2 class="spread-title" style="font-size:19pt;">14 разделов стандарта</h2>
-          <ol style="list-style:none; margin-top:4.5mm; display:grid; gap:2.1mm; font-size:8.3pt;">
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">01</span><span>Обложка и паспорт издания</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">02</span><span>Оглавление, миссия и 4 опоры бренда</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">03</span><span>Голос бренда (Tone of Voice) и запреты</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">04</span><span>Логотип: анатомия, охранное поле и размеры</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">05</span><span>Логотип: подложки и 6 жёстких «Нельзя»</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">06</span><span>Цветовая система и пропорции 65 / 25 / 8 / 2</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">07</span><span>Доступность и контрастные пары WCAG 2.2</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">08</span><span>Типографика: гарнитура Onest и шкала</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">09</span><span>Фотостиль курортов и цветокоррекция</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">10</span><span>Работа с реальными портретами Наталии</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">11</span><span>UI-паттерны: Liquid Glass, Double-Bezel, Паспорт</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">12</span><span>Печатные носители: визитка, паспорт, бирка</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">13</span><span>Бланк подборки 3–5 отелей (КП)</span></li>
-            <li style="display:flex; gap:3mm;"><span class="tabular" style="color:var(--aegean); font-weight:600; width:6mm;">14</span><span>Соцсети, безопасные зоны и чек-лист</span></li>
-          </ol>
-        </div>
-        <div class="card--soft" style="padding:3.5mm 4mm;">
-          <div style="font-size:7pt; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--aegean);">Главное правило бренда</div>
-          <p style="font-size:8.4pt; color:var(--ink); margin-top:1.2mm; line-height:1.45;">
-            Эстетика никогда не мешает ясности и действию. Клиент приходит за спокойным выбором отпуска, а не за визуальным шумом.
-          </p>
-        </div>
-      </div>
-
-      <!-- Right: Mission & 4 Pillars -->
-      <div class="col-7" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <span class="eyebrow">Суть и позиционирование</span>
-          <h2 class="spread-title" style="font-size:20pt;">Подбираем туры так, как выбрали бы для себя и своих близких</h2>
-          <p style="font-size:9pt; color:var(--ink-soft); margin-top:2.5mm; line-height:1.55;">
-            <strong style="color:var(--ink);">Fashion Tours</strong> — онлайн-турагентство Наталии и её команды. Мы организуем отдых по всему миру (Турция, ОАЭ, Египет, Мальдивы, Таиланд, Вьетнам, Тунис, Китай, круизы и сложные маршруты). Особая флагманская экспертиза — <strong style="color:var(--ink);">Турция</strong>, где Наталия прожила три года.
-          </p>
-          <p style="font-size:9pt; color:var(--ink-soft); margin-top:2mm; line-height:1.55;">
-            <strong style="color:var(--ink);">Миссия:</strong> сделать так, чтобы подготовка к отпуску не превращалась во вторую работу. Мы проверяем отели, стыковки и условия тарифа, чтобы клиенты улетали спокойно.
-          </p>
-        </div>
-
-        <div class="grid-2" style="gap:3.5mm; margin-top:3mm;">
-          <div class="card--soft" style="padding:3.8mm 4.2mm;">
-            <div style="font-size:7.2pt; font-weight:600; color:var(--aegean); letter-spacing:0.1em; text-transform:uppercase;">01 · Личная экспертиза</div>
-            <p style="font-size:8.2pt; color:var(--ink-soft); margin-top:1.5mm; line-height:1.45;">
-              Опираемся на 15 лет в туризме и реальное знание корпусов, пляжей и сезонности, а не на описания туроператоров.
-            </p>
-          </div>
-          <div class="card--soft" style="padding:3.8mm 4.2mm;">
-            <div style="font-size:7.2pt; font-weight:600; color:var(--aegean); letter-spacing:0.1em; text-transform:uppercase;">02 · Честность без доплат</div>
-            <p style="font-size:8.2pt; color:var(--ink-soft); margin-top:1.5mm; line-height:1.45;">
-              Сразу называем итоговую цену с перелётом и трансфером и предупреждаем о налогах на месте (ОАЭ, Green Tax и др.).
-            </p>
-          </div>
-          <div class="card--soft" style="padding:3.8mm 4.2mm;">
-            <div style="font-size:7.2pt; font-weight:600; color:var(--aegean); letter-spacing:0.1em; text-transform:uppercase;">03 · Внимание к деталям</div>
-            <p style="font-size:8.2pt; color:var(--ink-soft); margin-top:1.5mm; line-height:1.45;">
-              Привычка из 2 лет работы в авиации: проверяем дорогу из аэропорта, заход в море, тишину корпусов и инфраструктуру.
-            </p>
-          </div>
-          <div class="card--soft" style="padding:3.8mm 4.2mm;">
-            <div style="font-size:7.2pt; font-weight:600; color:var(--aegean); letter-spacing:0.1em; text-transform:uppercase;">04 · Сопровождение</div>
-            <p style="font-size:8.2pt; color:var(--ink-soft); margin-top:1.5mm; line-height:1.45;">
-              От первой заявки до возвращения домой: ваучеры, памятка и живая связь в Telegram или MAX при любых вопросах в пути.
-            </p>
-          </div>
-        </div>
-
-        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:3mm; margin-top:3mm;">
-          <div style="background:var(--sapphire); color:#fff; border-radius:12px; padding:3mm 3.5mm;">
-            <div class="tabular" style="font-size:13pt; font-weight:600; color:var(--champagne);">15 лет</div>
-            <div style="font-size:7.5pt; color:rgba(255,255,255,0.75);">в туризме</div>
-          </div>
-          <div style="background:var(--sapphire); color:#fff; border-radius:12px; padding:3mm 3.5mm;">
-            <div class="tabular" style="font-size:13pt; font-weight:600; color:var(--champagne);">2 года</div>
-            <div style="font-size:7.5pt; color:rgba(255,255,255,0.75);">в авиации</div>
-          </div>
-          <div style="background:var(--sapphire); color:#fff; border-radius:12px; padding:3mm 3.5mm;">
-            <div class="tabular" style="font-size:13pt; font-weight:600; color:var(--champagne);">3 года</div>
-            <div style="font-size:7.5pt; color:rgba(255,255,255,0.75);">жизни в Турции</div>
-          </div>
-          <div style="background:var(--sapphire); color:#fff; border-radius:12px; padding:3mm 3.5mm;">
-            <div class="tabular" style="font-size:13pt; font-weight:600; color:var(--champagne);">3–5</div>
-            <div style="font-size:7.5pt; color:rgba(255,255,255,0.75);">отелей в подборке</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>От первой заявки до возвращения домой. Мы рядом.</span>
-    <span>02 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 03: TONE OF VOICE & EDITORIAL RULES ==================== -->
-<section class="spread spread--surface">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>03 · Голос бренда и редакционные запреты</span>
-  </div>
-  <div class="spread-body">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:6mm;">
-      <div>
-        <span class="eyebrow">Tone of Voice</span>
-        <h2 class="spread-title" style="font-size:20pt;">Спокойно, конкретно и честно о нюансах</h2>
-      </div>
-      <div style="font-size:8pt; color:var(--ink-soft); text-align:right; max-width:95mm;">
-        От лица агентства говорим <strong style="color:var(--ink);">«мы»</strong>. От первого лица <strong style="color:var(--ink);">«я»</strong> — только в прямых цитатах и личной истории Наталии. Имя пишется строго <strong style="color:var(--ink);">Наталия</strong>.
-      </div>
-    </div>
-
-    <div class="grid-12" style="margin-top:4mm; flex:1; align-items:stretch;">
-      <!-- Left 4 cols: 4 traits + hard stop-list -->
-      <div class="col-4" style="display:flex; flex-direction:column; gap:3.5mm;">
-        <div class="card" style="padding:3.8mm 4.2mm;">
-          <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--aegean); margin-bottom:2mm;">4 характеристики голоса</div>
-          <ul style="list-style:none; display:grid; gap:2mm; font-size:8pt; color:var(--ink-soft);">
-            <li><strong style="color:var(--ink);">Спокойный:</strong> без давления срочностью и лишних «!!!».</li>
-            <li><strong style="color:var(--ink);">Конкретный:</strong> время трансфера, заход в море, год реновации.</li>
-            <li><strong style="color:var(--ink);">Личный на «вы»:</strong> тепло, без канцелярита и панибратства.</li>
-            <li><strong style="color:var(--ink);">Честный:</strong> называем минусы и доплаты до оплаты.</li>
-          </ul>
-        </div>
-
-        <div class="card" style="padding:3.8mm 4.2mm; border-color:rgba(192,72,62,0.28); background:#fff9f8; flex:1;">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:2mm;">
-            <span style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--brick);">Жёсткий стоп-лист</span>
-            <span class="pill pill--brick">CLAUDE.md</span>
-          </div>
-          <ul style="list-style:none; display:grid; gap:1.5mm; font-size:7.7pt; color:#6b2620;">
-            <li>✕ «На связи 24/7» и «ответим за час»</li>
-            <li>✕ «Все отели проверены лично»</li>
-            <li>✕ «Лучшая цена» / «апгрейд каждому»</li>
-            <li>✕ «Гарантируем» (погоду, рейсы, заселение)</li>
-            <li>✕ «Работаем только от N ₽»</li>
-            <li>✕ Выдуманные отзывы, награды, рейтинги</li>
-            <li>✕ Любая связь с отелем Fashion TV в Кемере</li>
-            <li>✕ Устаревшие цифры «4 года» и «120 дней»</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Right 8 cols: Do / Don't table -->
-      <div class="col-8">
-        <div class="card" style="height:100%; padding:4mm 4.5mm;">
-          <table class="clean">
-            <thead>
-              <tr>
-                <th style="width:20%;">Ситуация</th>
-                <th style="width:43%; color:var(--aegean);">✓ Как говорим (Fashion Tours)</th>
-                <th style="width:37%; color:var(--brick);">✕ Как НЕ пишем</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Ответ после заявки</strong></td>
-                <td>«Здравствуйте, Елена! Получили вашу заявку на Турцию. Уточните возраст детей и город вылета — соберём 3–5 вариантов и покажем отличия».</td>
-                <td style="color:var(--ink-soft);">«Уважаемый клиент! Команда профессионалов уже подбирает тур вашей мечты!»</td>
-              </tr>
-              <tr>
-                <td><strong>Описание отеля</strong></td>
-                <td>«Реновация 2023 года, до песка 3 минуты без лестниц. Вечернее шоу у бассейна — для тишины лучше корпус с видом на сад».</td>
-                <td style="color:var(--ink-soft);">«Уникальный роскошный отель 5* с незабываемым сервисом! Вам точно понравится!»</td>
-              </tr>
-              <tr>
-                <td><strong>Цена и налоги</strong></td>
-                <td>«Итоговая стоимость с перелётом, трансфером и страховкой — 315 000 ₽. На месте оплачивается только турналог ~40 дирхамов/ночь».</td>
-                <td style="color:var(--ink-soft);">«Лучшие цены на рынке! Спешите забронировать сегодня, пока не подорожало!»</td>
-              </tr>
-              <tr>
-                <td><strong>Форс-мажор</strong></td>
-                <td>«Видим перенос рейса на 4 часа. Уже уточняем новое время трансфера у принимающей стороны — напишем сюда, как подтвердят».</td>
-                <td style="color:var(--ink-soft);">«Не волнуйтесь, мы на связи 24/7 и гарантируем решение за 15 минут!»</td>
-              </tr>
-              <tr>
-                <td><strong>Запрос «подешевле»</strong></td>
-                <td>«В бюджете до 250 000 ₽ здесь будет старый корпус. Покажу два варианта чуть дальше от центра, но со свежими номерами».</td>
-                <td style="color:var(--ink-soft);">«Мы работаем только от 300 000 ₽» / «Дешевле только плохие отели».</td>
-              </tr>
-              <tr>
-                <td><strong>Каналы связи</strong></td>
-                <td>«Напишите нам в Telegram или MAX — обсудим поездку лично». (Только Telegram, MAX и телефон; без email.)</td>
-                <td style="color:var(--ink-soft);">«Пришлите техзадание на почту info@… и ожидайте ответа менеджера».</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Редакционная политика Fashion Tours</span>
-    <span>03 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 04: LOGO ANATOMY & CLEAR SPACE ==================== -->
-<section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>04 · Логотип: анатомия, охранное поле и размеры</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Фирменный знак</span>
-    <h2 class="spread-title">Логотип и схема охранного поля</h2>
-    <p class="spread-sub">
-      Официальный знак <code style="font-size:8.5pt; background:var(--surface); padding:1px 5px; border-radius:4px;">fashion-tours-logo-alpha.webp</code> неразделим и объединяет силуэт путешественницы с чемоданом, дугу взлёта самолёта и наклонное начертание <em>Fashion Tours</em> с росчерком.
-    </p>
-
-    <div class="grid-12" style="margin-top:5mm; flex:1; align-items:stretch;">
-      <!-- Clear space diagram -->
-      <div class="col-7 card--soft" style="display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative;">
-        <div style="position:relative; padding:12mm 16mm; border:1.5px dashed rgba(29,111,150,0.45); border-radius:14px; background:rgba(169,205,235,0.12);">
-          <!-- Clear space labels -->
-          <span style="position:absolute; top:2.5mm; left:50%; transform:translateX(-50%); font-size:7pt; font-weight:600; color:var(--aegean); letter-spacing:0.08em;">min 1× F (24% H)</span>
-          <span style="position:absolute; bottom:2.5mm; left:50%; transform:translateX(-50%); font-size:7pt; font-weight:600; color:var(--aegean); letter-spacing:0.08em;">min 1× F</span>
-          <span style="position:absolute; left:2.5mm; top:50%; transform:translateY(-50%) rotate(-90deg); font-size:7pt; font-weight:600; color:var(--aegean);">1× F</span>
-          <span style="position:absolute; right:2.5mm; top:50%; transform:translateY(-50%) rotate(90deg); font-size:7pt; font-weight:600; color:var(--aegean);">1× F</span>
-
-          <div style="background:#ffffff; padding:4mm 7mm; border:1px solid rgba(15,30,54,0.12); border-radius:8px; box-shadow:0 12px 26px -16px rgba(15,30,54,0.22);">
-            <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Fashion Tours логотип" style="height:36mm; width:auto; display:block;" />
-          </div>
-        </div>
-
-        <div style="display:flex; gap:6mm; margin-top:5mm; font-size:7.8pt; color:var(--ink-soft);">
-          <span><strong style="color:var(--ink);">1.</strong> Силуэт путешественницы</span>
-          <span><strong style="color:var(--ink);">2.</strong> Дуга полёта и самолёт</span>
-          <span><strong style="color:var(--ink);">3.</strong> Начертание Fashion Tours</span>
-        </div>
-      </div>
-
-      <!-- Minimum sizes & favicon -->
-      <div class="col-5" style="display:flex; flex-direction:column; gap:4mm;">
-        <div class="card" style="flex:1;">
-          <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--aegean); margin-bottom:2.5mm;">Минимальные размеры</div>
-          <table class="clean">
-            <thead>
-              <tr>
-                <th>Среда</th>
-                <th>Мин. размер</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Веб / PDF / UI</strong></td>
-                <td class="tabular">ширина <strong>84 px</strong> (в шапке h 40–44 px)</td>
-              </tr>
-              <tr>
-                <td><strong>Офсет / цифра</strong></td>
-                <td class="tabular">ширина <strong>22 мм</strong> (высота ~14,7 мм)</td>
-              </tr>
-              <tr>
-                <td><strong>Тиснение фольгой</strong></td>
-                <td class="tabular">ширина <strong>28 мм</strong> (без залипания линий)</td>
-              </tr>
-              <tr>
-                <td><strong>Фавикон и иконки</strong></td>
-                <td class="tabular"><strong>32×32</strong>, <strong>180×180</strong>, <strong>192×192 px</strong></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="card--soft" style="display:flex; align-items:center; gap:5mm;">
-          <div style="display:flex; align-items:flex-end; gap:3mm;">
-            <div style="width:16mm; height:16mm; border-radius:4mm; background:#ffffff; border:1px solid rgba(15,30,54,0.12); display:grid; place-items:center; padding:2mm; box-shadow:0 8px 18px -10px rgba(15,30,54,0.22);">
-              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Icon 192" style="max-width:100%; max-height:100%; object-fit:contain;" />
-            </div>
-            <div style="width:10mm; height:10mm; border-radius:2.5mm; background:#ffffff; border:1px solid rgba(15,30,54,0.12); display:grid; place-items:center; padding:1.2mm;">
-              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Favicon 32" style="max-width:100%; max-height:100%; object-fit:contain;" />
-            </div>
-          </div>
-          <div style="font-size:7.8pt; color:var(--ink-soft); line-height:1.45;">
-            <strong style="color:var(--ink); display:block;">Фавикон и App Icon</strong>
-            Строго на чистой белой скруглённой подложке <code class="tabular">#FFFFFF</code> с внутренним полем <strong class="tabular">12%</strong>.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Охранное поле и масштабирование логотипа</span>
-    <span>04 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 05: LOGO BACKGROUNDS & 6 DON'TS ==================== -->
+<!-- =========================================================================
+     01 · COVER — FULL-BLEED EDITORIAL SPLIT (55% SAPPHIRE / 45% WING PHOTO)
+     ========================================================================= -->
 <section class="spread spread--dark">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>05 · Подложки логотипа и 6 жёстких «Нельзя»</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Правила размещения</span>
-    <h2 class="spread-title" style="font-size:20pt;">Допустимые подложки и запрещённые искажения</h2>
-
-    <!-- Top row: 3 approved lockups -->
-    <div class="grid-3" style="margin-top:4.5mm;">
-      <div style="background:#ffffff; border-radius:14px; padding:5mm; display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:42mm;">
-        <span class="pill pill--ok" style="align-self:flex-start;">01 · Светлая база</span>
-        <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="На белом" style="height:17mm; width:auto;" />
-        <span style="font-size:7.5pt; color:var(--ink-soft);">#0F1E36 на #FFFFFF / #F5F7FA (16.68:1 AAA)</span>
+  <div class="split-spread" style="grid-template-columns: 56% 44%;">
+    <!-- Left: Deep Sapphire Editorial Cover -->
+    <div style="padding: 15mm 14mm 13mm 16mm; display: flex; flex-direction: column; justify-content: space-between; position: relative;">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div class="capsule-white" style="padding: 2.2mm 5mm;">
+          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Fashion Tours" style="height: 11mm; width: auto; display: block;" />
+        </div>
+        <span class="micro" style="color: rgba(230,193,138,0.85); letter-spacing: 0.2em;">EDITION 2026 · V2.26</span>
       </div>
 
-      <div style="position:relative; border-radius:14px; overflow:hidden; height:42mm; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:5mm;">
-        <img src="../../site/public/media/dest-turkey.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; filter:brightness(0.84);" />
-        <span class="pill" style="position:relative; z-index:2; align-self:flex-start; background:rgba(8,22,41,0.72); color:#fff;">02 · Капсула на фото</span>
-        <div class="logo-capsule" style="position:relative; z-index:2; padding:2.5mm 6mm;">
-          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="В капсуле" style="height:11.5mm;" />
-        </div>
-        <span style="position:relative; z-index:2; font-size:7.5pt; color:#fff; text-shadow:0 1px 6px rgba(0,0,0,0.6);">bg-white/92 поверх фото и Liquid Glass</span>
-      </div>
-
-      <div style="background:#0c1f38; border:1px solid rgba(230,193,138,0.3); border-radius:14px; padding:5mm; display:flex; flex-direction:column; align-items:center; justify-content:space-between; height:42mm;">
-        <span class="pill pill--gold" style="align-self:flex-start;">03 · Инверсия / тиснение</span>
-        <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Инверсия" style="height:17mm; width:auto; filter:brightness(0) invert(1);" />
-        <span style="font-size:7.5pt; color:rgba(230,193,138,0.88);">#FFFFFF или фольга #E6C18A на #081629</span>
-      </div>
-    </div>
-
-    <!-- Bottom row: 6 Don'ts -->
-    <div style="margin-top:5mm; font-size:7.5pt; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:#e8776e;">
-      Шесть жёстких запретов (Нельзя)
-    </div>
-    <div class="grid-3" style="margin-top:2.5mm; gap:3.5mm; flex:1;">
-      <div class="card--dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4mm;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:8.5pt;">01. Деформировать</strong>
-          <span class="pill pill--no">✕ Нельзя</span>
-        </div>
-        <div style="background:#fff; border-radius:8px; padding:2.5mm; display:grid; place-items:center; margin:2mm 0;">
-          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height:9mm; transform:scaleX(1.65);" />
-        </div>
-        <p style="font-size:7.3pt; color:rgba(226,236,248,0.72);">Запрещено растягивать, сжимать или наклонять знак.</p>
-      </div>
-
-      <div class="card--dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4mm;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:8.5pt;">02. Случайный цвет</strong>
-          <span class="pill pill--no">✕ Нельзя</span>
-        </div>
-        <div style="background:#fff; border-radius:8px; padding:2.5mm; display:grid; place-items:center; margin:2mm 0;">
-          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height:9mm; filter:sepia(1) saturate(6) hue-rotate(315deg);" />
-        </div>
-        <p style="font-size:7.3pt; color:rgba(226,236,248,0.72);">Только #0F1E36, #FFFFFF и #E6C18A (тиснение).</p>
-      </div>
-
-      <div class="card--dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4mm;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:8.5pt;">03. Тени и свечение</strong>
-          <span class="pill pill--no">✕ Нельзя</span>
-        </div>
-        <div style="background:#fff; border-radius:8px; padding:2.5mm; display:grid; place-items:center; margin:2mm 0;">
-          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height:9mm; filter:drop-shadow(0 0 6px #1d6f96) drop-shadow(3px 4px 3px rgba(0,0,0,0.6));" />
-        </div>
-        <p style="font-size:7.3pt; color:rgba(226,236,248,0.72);">Никаких glow, обводок и 3D-выдавливания.</p>
-      </div>
-
-      <div class="card--dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4mm;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:8.5pt;">04. На фото без капсулы</strong>
-          <span class="pill pill--no">✕ Нельзя</span>
-        </div>
-        <div style="position:relative; border-radius:8px; overflow:hidden; height:14mm; display:grid; place-items:center; margin:2mm 0;">
-          <img src="../../site/public/media/dest-maldives.webp" alt="" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;" />
-          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="position:relative; height:9mm;" />
-        </div>
-        <p style="font-size:7.3pt; color:rgba(226,236,248,0.72);">На пёстром фоне знак теряет контур и читаемость.</p>
-      </div>
-
-      <div class="card--dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4mm;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:8.5pt;">05. Обрезать элементы</strong>
-          <span class="pill pill--no">✕ Нельзя</span>
-        </div>
-        <div style="background:#fff; border-radius:8px; overflow:hidden; height:14mm; display:flex; align-items:center; justify-content:flex-start; margin:2mm 0;">
-          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height:12mm; margin-left:-8mm;" />
-        </div>
-        <p style="font-size:7.3pt; color:rgba(226,236,248,0.72);">Нельзя отрезать чемодан, дугу полёта или росчерк.</p>
-      </div>
-
-      <div class="card--dark" style="display:flex; flex-direction:column; justify-content:space-between; padding:3.5mm 4mm;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:8.5pt;">06. Связь с Fashion TV</strong>
-          <span class="pill pill--no">✕ Нельзя</span>
-        </div>
-        <div style="background:rgba(192,72,62,0.14); border:1px dashed rgba(192,72,62,0.5); border-radius:8px; height:14mm; display:grid; place-items:center; margin:2mm 0; font-size:8pt; font-weight:600; color:#f2a69f;">
-          Fashion Tours ≠ Fashion TV
-        </div>
-        <p style="font-size:7.3pt; color:rgba(226,236,248,0.72);">Партнёрства нет; любые отсылки к отелю/каналу запрещены.</p>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Использование логотипа и ограничения</span>
-    <span>05 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 06: COLOR SYSTEM & PROPORTIONS ==================== -->
-<section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>06 · Цветовая система и пропорции 65 / 25 / 8 / 2</span>
-  </div>
-  <div class="spread-body">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:6mm;">
       <div>
-        <span class="eyebrow">Палитра v2.26</span>
-        <h2 class="spread-title" style="font-size:20pt;">Чистая светлая база, глубокий сапфир и эгейская вода</h2>
-      </div>
-      <div style="font-size:7.8pt; color:var(--brick); background:#fff4f3; border:1px solid rgba(192,72,62,0.22); border-radius:10px; padding:2.5mm 3.5mm; max-width:92mm;">
-        <strong>Важно:</strong> кирпичный <code>#C0483E</code> используется строго точечно (флагман «Турция», ошибки) — <strong>не для кнопок CTA</strong>.
-      </div>
-    </div>
-
-    <!-- Proportion Bar 65 / 25 / 8 / 2 -->
-    <div style="margin-top:4mm;">
-      <div style="display:flex; height:9mm; border-radius:999px; overflow:hidden; border:1px solid rgba(15,30,54,0.12);">
-        <div style="width:65%; background:linear-gradient(90deg,#ffffff 0%,#f5f7fa 82%,#e8edf3 100%); display:flex; align-items:center; padding-left:4mm; font-size:7.5pt; font-weight:600; color:var(--ink);">65% Светлая база</div>
-        <div style="width:25%; background:linear-gradient(90deg,#081629 0%,#0f1e36 75%,#52627a 100%); display:flex; align-items:center; justify-content:center; font-size:7.5pt; font-weight:600; color:#fff;">25% Глубина и текст</div>
-        <div style="width:8%; background:linear-gradient(90deg,#1d6f96 0%,#a9cdeb 55%,#e6c18a 100%); display:flex; align-items:center; justify-content:center; font-size:7pt; font-weight:700; color:#081629;">8%</div>
-        <div style="width:2%; background:#c0483e;" title="2% Маркер"></div>
-      </div>
-    </div>
-
-    <!-- 10 Swatches (2 rows x 5) -->
-    <div class="grid-5" style="margin-top:4.5mm; flex:1;">
-      <div class="swatch">
-        <div class="swatch-top" style="background:#FFFFFF; color:var(--ink-soft); border-bottom:1px solid #e8edf3;"><span>База</span><span>--paper</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Чистый белый</div>
-          <div class="swatch-code">#FFFFFF<br/>RGB 255 · 255 · 255<br/>CMYK 0/0/0/0</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#F5F7FA; color:var(--ink-soft); border-bottom:1px solid #e8edf3;"><span>База</span><span>--surface</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Холодная бумага</div>
-          <div class="swatch-code">#F5F7FA<br/>RGB 245 · 247 · 250<br/>CMYK 2/1/0/2</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#E8EDF3; color:var(--ink-soft);"><span>Линии</span><span>--tuff</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Мягкий туф</div>
-          <div class="swatch-code">#E8EDF3<br/>RGB 232 · 237 · 243<br/>CMYK 5/2/0/5</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#081629; color:var(--champagne);"><span>Глубина</span><span>sapphire</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Глубокий сапфир</div>
-          <div class="swatch-code">#081629<br/>RGB 8 · 22 · 41<br/>CMYK 80/46/0/84</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#0C1F38; color:var(--champagne);"><span>Носители</span><span>passport</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Сапфир паспорта</div>
-          <div class="swatch-code">#0C1F38<br/>RGB 12 · 31 · 56<br/>CMYK 79/45/0/78</div>
-        </div>
+        <span class="kicker" style="margin-bottom: 5mm;">Визуальная идентичность и голос бренда</span>
+        <h1 style="font-size: 46pt; font-weight: 300; line-height: 0.96; letter-spacing: -0.04em; color: #FFFFFF;">
+          Брендбук<br />
+          <span style="color: var(--champagne); font-weight: 400;">Fashion Tours</span>
+        </h1>
+        <p class="lead-copy" style="margin-top: 7mm; max-width: 118mm;">
+          Единый стандарт визуального стиля, типографики, фотографии, тональности общения и печатных носителей онлайн-турагентства Наталии.
+        </p>
       </div>
 
-      <div class="swatch">
-        <div class="swatch-top" style="background:#0F1E36; color:#ffffff;"><span>Текст / CTA</span><span>--ink</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Чернила</div>
-          <div class="swatch-code">#0F1E36<br/>RGB 15 · 30 · 54<br/>CMYK 72/44/0/79</div>
+      <div style="border-top: 0.5pt solid var(--hairline-dark); padding-top: 5mm; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm;">
+        <div class="tabular">
+          <div style="font-size: 13pt; font-weight: 500; color: #FFFFFF;">15 лет</div>
+          <div style="font-size: 7.2pt; color: rgba(226,236,248,0.58); margin-top: 0.8mm;">в туризме</div>
         </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#52627A; color:#ffffff;"><span>Вторичный</span><span>--ink-soft</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Графит</div>
-          <div class="swatch-code">#52627A<br/>RGB 82 · 98 · 122<br/>CMYK 33/20/0/52</div>
+        <div class="tabular">
+          <div style="font-size: 13pt; font-weight: 500; color: #FFFFFF;">2 года</div>
+          <div style="font-size: 7.2pt; color: rgba(226,236,248,0.58); margin-top: 0.8mm;">в авиации</div>
         </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#1D6F96; color:#ffffff;"><span>Акцент</span><span>--aegean</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Эгейский синий</div>
-          <div class="swatch-code">#1D6F96<br/>RGB 29 · 111 · 150<br/>CMYK 81/26/0/41</div>
+        <div class="tabular">
+          <div style="font-size: 13pt; font-weight: 500; color: #FFFFFF;">3 года</div>
+          <div style="font-size: 7.2pt; color: rgba(226,236,248,0.58); margin-top: 0.8mm;">жизни в Турции</div>
         </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:#A9CDEB; color:var(--ink);"><span>Воздух</span><span>--sky</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Небесный</div>
-          <div class="swatch-code">#A9CDEB<br/>RGB 169 · 205 · 235<br/>CMYK 28/13/0/8</div>
-        </div>
-      </div>
-      <div class="swatch">
-        <div class="swatch-top" style="background:linear-gradient(135deg,#E6C18A 0%,#E6C18A 62%,#C0483E 62%,#C0483E 100%); color:#081629;"><span>Фольга</span><span style="color:#fff;">Маркер</span></div>
-        <div class="swatch-meta">
-          <div class="swatch-name">Шампань / Кирпич</div>
-          <div class="swatch-code">#E6C18A · CMYK 0/16/40/10<br/>#C0483E · CMYK 0/62/68/25<br/>Фольга / Флагман (2%)</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Для офсетной печати TIL ≤ 290% (FOGRA39) · Тиснение: Champagne Gold</span>
-    <span>06 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 07: WCAG 2.2 ACCESSIBILITY ==================== -->
-<section class="spread spread--surface">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>07 · Доступность и контрастные пары WCAG 2.2</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Контраст и читаемость</span>
-    <h2 class="spread-title" style="font-size:20pt;">Проверенная матрица WCAG 2.2 AA / AAA</h2>
-    <p class="spread-sub">Минимальный порог для мелкого текста — <strong>4.5:1 (AA)</strong>, целевой стандарт ключевых заголовков и кнопок — <strong>≥ 7.0:1 (AAA)</strong>.</p>
-
-    <div class="grid-12" style="margin-top:4.5mm; flex:1; align-items:stretch;">
-      <div class="col-6 card" style="display:flex; flex-direction:column; gap:2.5mm;">
-        <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--aegean);">На светлых поверхностях</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #e8edf3; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#0F1E36; font-weight:600; font-size:9.5pt;">Чернила #0F1E36 на #FFFFFF</span>
-          <span class="pill pill--aaa tabular">16.68:1 · AAA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#F5F7FA; border:1px solid #e8edf3; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#0F1E36; font-weight:600; font-size:9.5pt;">Чернила #0F1E36 на #F5F7FA</span>
-          <span class="pill pill--aaa tabular">15.54:1 · AAA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #e8edf3; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#52627A; font-weight:500; font-size:9.5pt;">Графит #52627A на #FFFFFF</span>
-          <span class="pill pill--ok tabular">6.20:1 · AA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #e8edf3; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#1D6F96; font-weight:600; font-size:9.5pt;">Эгейский #1D6F96 на #FFFFFF</span>
-          <span class="pill pill--ok tabular">5.58:1 · AA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#FFFFFF; border:1px solid #e8edf3; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#C0483E; font-weight:600; font-size:9.5pt;">Кирпич #C0483E (только ошибки)</span>
-          <span class="pill pill--brick tabular">4.96:1 · AA</span>
-        </div>
-      </div>
-
-      <div class="col-6 card" style="display:flex; flex-direction:column; gap:2.5mm;">
-        <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--aegean);">На тёмных и акцентных поверхностях</div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#081629; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#FFFFFF; font-weight:600; font-size:9.5pt;">Белый #FFFFFF на #081629</span>
-          <span class="pill pill--gold tabular">18.15:1 · AAA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#081629; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#A9CDEB; font-weight:600; font-size:9.5pt;">Небесный #A9CDEB на #081629</span>
-          <span class="pill pill--gold tabular">10.91:1 · AAA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#081629; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#E6C18A; font-weight:600; font-size:9.5pt;">Шампань #E6C18A на #081629</span>
-          <span class="pill pill--gold tabular">10.68:1 · AAA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#1D6F96; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#FFFFFF; font-weight:600; font-size:9.5pt;">Белый #FFFFFF на #1D6F96 (Hover)</span>
-          <span class="pill" style="background:rgba(255,255,255,0.2); color:#fff;">5.58:1 · AA</span>
-        </div>
-        <div style="display:flex; justify-content:space-between; align-items:center; background:#A9CDEB; border-radius:10px; padding:3mm 4mm;">
-          <span style="color:#0F1E36; font-weight:600; font-size:9.5pt;">Чернила #0F1E36 на #A9CDEB (Выделение)</span>
-          <span class="pill pill--aaa tabular">10.02:1 · AAA</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="grid-2" style="margin-top:4mm;">
-      <div class="card" style="padding:3.5mm 4.5mm; border-color:rgba(192,72,62,0.26); background:#fff9f8;">
-        <strong style="font-size:8.2pt; color:var(--brick);">✕ Запрещённые пары:</strong>
-        <span style="font-size:8pt; color:#6b2620;"> никогда не ставим <code>#A9CDEB</code> или <code>#E6C18A</code> как текст на белом <code>#FFFFFF</code> (контраст &lt; 1.8:1 — нечитаемо).</span>
-      </div>
-      <div class="card" style="padding:3.5mm 4.5mm;">
-        <strong style="font-size:8.2pt; color:var(--ink);">Фокус и тач-цели:</strong>
-        <span style="font-size:8pt; color:var(--ink-soft);"> <code>:focus-visible</code> — 2 px <code>#1D6F96</code> (на тёмном <code>#A9CDEB</code>), кнопки на мобильных ≥ 44×44 px, поля ввода ≥ 16 px.</span>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Стандарт доступности WCAG 2.2 AA</span>
-    <span>07 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 08: TYPOGRAPHY ==================== -->
-<section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>08 · Типографика: Onest и шкала размеров</span>
-  </div>
-  <div class="spread-body">
-    <div class="grid-12" style="flex:1; align-items:stretch;">
-      <div class="col-5" style="display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid rgba(15,30,54,0.09); padding-right:6mm;">
         <div>
-          <span class="eyebrow">Гарнитура</span>
-          <div style="font-size:66pt; font-weight:500; letter-spacing:-0.04em; line-height:0.95; color:var(--ink); margin-top:2mm;">Аа</div>
-          <div style="font-size:15pt; font-weight:600; color:var(--aegean); margin-top:1.5mm;">Onest (Cyrillic + Latin)</div>
-          <p style="font-size:8.5pt; color:var(--ink-soft); margin-top:2mm; line-height:1.5;">
-            Чистый геометрический гротеск без засечек. Открытые формы, спокойная пластика кириллицы и отличная читаемость на экранах смартфонов и в печати.
+          <div style="font-size: 13pt; font-weight: 500; color: #FFFFFF;">Весь мир</div>
+          <div style="font-size: 7.2pt; color: rgba(226,236,248,0.58); margin-top: 0.8mm;">Telegram · MAX</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Full-Bleed Aviation Horizon -->
+    <div class="bleed-photo">
+      <img src="../../site/public/media/story-wing.webp" alt="Крыло самолёта над облаками" style="object-position: 16% 52%;" />
+      <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(8,22,41,0.42) 0%, rgba(8,22,41,0) 28%), linear-gradient(180deg, rgba(8,22,41,0.22) 0%, rgba(8,22,41,0) 30%, rgba(8,22,41,0.55) 100%);"></div>
+      <div style="position: absolute; right: 10mm; bottom: 10mm; text-align: right;">
+        <div style="font-size: 7pt; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255,255,255,0.75);">ОТДЫХ ПО ВСЕМУ МИРУ</div>
+        <div style="font-size: 7.5pt; color: var(--champagne); margin-top: 1mm;">Турция · ОАЭ · Мальдивы · Азия · Круизы</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     02 · MANIFESTO & MONOCLE-STYLE CONTENTS INDEX
+     ========================================================================= -->
+<section class="spread">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>01 · Манифест и структура стандарта</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 58% 36%; justify-content: space-between; gap: 10mm; flex: 1; padding: 8mm 0 4mm;">
+      <!-- Left: Manifesto & 4 Pillars on Hairlines -->
+      <div style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="kicker">Позиционирование</span>
+          <h2 class="h-large" style="margin-top: 3mm; color: var(--ink);">
+            «Подбираем туры так,<br />как выбрали бы для себя<br />и своих близких»
+          </h2>
+          <p class="lead-copy" style="margin-top: 5mm; max-width: 142mm;">
+            <strong>Fashion Tours</strong> — онлайн-турагентство Наталии и её команды. Мы организуем отдых по всему миру: Турция, ОАЭ, Египет, Мальдивы, Таиланд, Вьетнам, Тунис, Китай, круизы и сложные маршруты. Особая флагманская экспертиза — <strong>Турция</strong>, где Наталия прожила три года.
           </p>
         </div>
 
-        <div class="card--soft" style="padding:3.8mm 4.2mm; display:grid; gap:1.8mm; font-size:9pt;">
-          <div style="font-weight:300;">300 Light — <span class="tabular">15 лет · 01 02 03</span></div>
-          <div style="font-weight:400;">400 Regular — Основной наборный текст</div>
-          <div style="font-weight:500;">500 Medium — Заголовки Display и кнопки</div>
-          <div style="font-weight:600;">600 SemiBold — Подзаголовки и цены 180 000 ₽</div>
-          <div style="font-weight:700;">700 Bold — Точечные акценты в таблицах КП</div>
-        </div>
-
-        <div style="font-size:7.8pt; color:var(--ink-soft); line-height:1.45;">
-          <strong style="color:var(--ink);">Правила набора:</strong> кавычки «ёлочки», длинное тире — с пробелами, диапазоны 3–5 и 7–12 через короткое тире, цены и шаги строго в <code class="tabular">tabular-nums</code>.
+        <!-- 4 Pillars strictly on thin top hairlines -->
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 9mm; margin-top: 6mm;">
+          <div class="rule-item">
+            <div class="micro" style="color: var(--aegean);">01 · Личная экспертиза</div>
+            <p class="body-copy" style="margin-top: 1.5mm;">Опираемся на 15 лет в туризме, реальное знание корпусов, захода в море и сезонности, а не на рекламные описания.</p>
+          </div>
+          <div class="rule-item">
+            <div class="micro" style="color: var(--aegean);">02 · Честность до оплаты</div>
+            <p class="body-copy" style="margin-top: 1.5mm;">Сразу показываем итоговую цену с перелётом, трансфером и страховкой, предупреждая о налогах на месте.</p>
+          </div>
+          <div class="rule-item">
+            <div class="micro" style="color: var(--aegean);">03 · Внимание к деталям</div>
+            <p class="body-copy" style="margin-top: 1.5mm;">Привычка из 2 лет работы в авиации: проверяем стыковки, время дороги из аэропорта и реальную реновацию.</p>
+          </div>
+          <div class="rule-item">
+            <div class="micro" style="color: var(--aegean);">04 · Сопровождение</div>
+            <p class="body-copy" style="margin-top: 1.5mm;">От первой заявки до возвращения домой: документы, ваучеры, памятка и живая связь в Telegram или MAX.</p>
+          </div>
         </div>
       </div>
 
-      <div class="col-7" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div style="border-bottom:1px solid rgba(15,30,54,0.08); padding-bottom:2.8mm;">
-          <div style="display:flex; justify-content:space-between; font-size:7pt; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.1em;">
-            <span>Masthead / Футер</span><span class="tabular">13.2vw · 600 · ls -0.045em</span>
-          </div>
-          <div style="font-size:28pt; font-weight:600; letter-spacing:-0.045em; line-height:0.95; text-transform:uppercase; margin-top:1mm;">FASHION TOURS</div>
-        </div>
-
-        <div style="border-bottom:1px solid rgba(15,30,54,0.08); padding-bottom:2.8mm;">
-          <div style="display:flex; justify-content:space-between; font-size:7pt; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.1em;">
-            <span>H1 Display</span><span class="tabular">34–62 px / 32 pt · 500 · lh 1.06</span>
-          </div>
-          <div style="font-size:21pt; font-weight:500; letter-spacing:-0.03em; line-height:1.08; margin-top:1mm;">Отпуск, о котором вы мечтали</div>
-        </div>
-
-        <div style="border-bottom:1px solid rgba(15,30,54,0.08); padding-bottom:2.8mm;">
-          <div style="display:flex; justify-content:space-between; font-size:7pt; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.1em;">
-            <span>H2 Секция</span><span class="tabular">28–44 px / 22 pt · 500 · lh 1.10</span>
-          </div>
-          <div style="font-size:15.5pt; font-weight:500; letter-spacing:-0.025em; margin-top:1mm;">От первой заявки до возвращения домой. <span style="color:var(--aegean);">Мы рядом.</span></div>
-        </div>
-
-        <div style="border-bottom:1px solid rgba(15,30,54,0.08); padding-bottom:2.8mm;">
-          <div style="display:flex; justify-content:space-between; font-size:7pt; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.1em;">
-            <span>H3 Карточка + Цена</span><span class="tabular">19–22 px / 14 pt · 600 · tabular-nums</span>
-          </div>
-          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top:1mm;">
-            <span style="font-size:12.5pt; font-weight:600;">Наша любимая Турция</span>
-            <span class="tabular" style="font-size:11pt; font-weight:600; color:var(--aegean);">от 180 000 ₽ на двоих</span>
-          </div>
-        </div>
-
-        <div style="border-bottom:1px solid rgba(15,30,54,0.08); padding-bottom:2.8mm;">
-          <div style="display:flex; justify-content:space-between; font-size:7pt; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.1em;">
-            <span>Body / Наборный</span><span class="tabular">15–16 px / 10 pt · 400 · lh 1.60</span>
-          </div>
-          <p style="font-size:9.2pt; color:var(--ink-soft); margin-top:1mm; line-height:1.55;">
-            Пологий песок для детей или пирс для взрослых, свежие корпуса после реновации и реальное время дороги из Антальи или Бодрума.
-          </p>
-        </div>
-
+      <!-- Right: Swiss Editorial Index -->
+      <div style="border-left: 0.5pt solid var(--hairline); padding-left: 8mm; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <div style="display:flex; justify-content:space-between; font-size:7pt; color:var(--ink-soft); text-transform:uppercase; letter-spacing:0.1em;">
-            <span>Label Uppercase</span><span class="tabular">11–12 px / 7.5 pt · 600 · ls 0.15em</span>
+          <div class="micro" style="margin-bottom: 4mm; color: var(--ink);">Содержание · 14 разделов</div>
+          <div class="tabular" style="display: flex; flex-direction: column;">
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Обложка издания</span><span style="color:var(--ink-muted);">01</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Манифест и четыре опоры</span><span style="color:var(--ink-muted);">02</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Голос бренда и стоп-лист</span><span style="color:var(--ink-muted);">03</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Логотип: чертёж и охранное поле</span><span style="color:var(--ink-muted);">04</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Подложки и шесть запретов</span><span style="color:var(--ink-muted);">05</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Цветовая система 65 / 25 / 8 / 2</span><span style="color:var(--ink-muted);">06</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Контрастность WCAG 2.2 AA/AAA</span><span style="color:var(--ink-muted);">07</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Типографика Onest и набор</span><span style="color:var(--ink-muted);">08</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Фотостиль курортов</span><span style="color:var(--ink-muted);">09</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Портреты Наталии и кадрирование</span><span style="color:var(--ink-muted);">10</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Цифровой язык: Liquid Glass</span><span style="color:var(--ink-muted);">11</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Полиграфия и кожаные носители</span><span style="color:var(--ink-muted);">12</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; border-bottom:0.5pt solid var(--hairline); font-size:8pt;"><span>Тревел-бук и подборка 3–5 отелей</span><span style="color:var(--ink-muted);">13</span></div>
+            <div style="display:flex; justify-content:space-between; padding:1.9mm 0; font-size:8pt;"><span>Соцсети, каналы и бренд-контроль</span><span style="color:var(--ink-muted);">14</span></div>
           </div>
-          <div style="font-size:8pt; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--aegean); margin-top:1.2mm;">
-            ПОЧЕМУ FASHION TOURS? · 15 ЛЕТ В ТУРИЗМЕ · ИНДИВИДУАЛЬНЫЙ ПОДБОР
-          </div>
+        </div>
+
+        <div style="border-top: 1pt solid var(--ink); padding-top: 3mm;">
+          <p style="font-size: 7.8pt; line-height: 1.45; color: var(--ink);">
+            <strong>Принцип бренда:</strong> эстетика никогда не мешает ясности. Клиент приходит за спокойным выбором отпуска, а не за визуальным шумом.
+          </p>
         </div>
       </div>
     </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Типографическая система Onest</span>
-    <span>08 / 14</span>
+
+    <div class="rail-bottom">
+      <span>От первой заявки до возвращения домой. Мы рядом.</span>
+      <span class="tabular">02 / 14</span>
+    </div>
   </div>
 </section>
 
-<!-- ==================== PAGE 09: RESORT PHOTOGRAPHY STYLE ==================== -->
+<!-- =========================================================================
+     03 · TONE OF VOICE — FULL-BLEED VERTICAL PORTRAIT LEFT + SWISS TABLE RIGHT
+     ========================================================================= -->
 <section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>09 · Фотостиль курортов и цветокоррекция</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Визуальный язык</span>
-    <h2 class="spread-title" style="font-size:20pt;">Воздушный дневной свет, чистый горизонт и честная атмосфера</h2>
-
-    <div class="grid-4" style="margin-top:4.5mm; height:64mm;">
-      <div class="photo-tile">
-        <img src="../../site/public/media/dest-turkey.webp" alt="Турция" />
-        <div style="position:absolute; inset-x:0; bottom:0; padding:3mm; background:linear-gradient(180deg,transparent,rgba(8,22,41,0.78)); color:#fff; font-size:7.5pt; font-weight:500;">01 · Бирюзовая бухта · Турция</div>
+  <div class="split-spread" style="grid-template-columns: 31% 69%;">
+    <!-- Left Full-Bleed Portrait Column -->
+    <div class="bleed-photo">
+      <img src="../../site/public/media/w/founder-sea-horizon-960.webp" alt="Наталия у моря" style="object-position: 50% 22%;" />
+      <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,22,41,0.3) 0%, transparent 32%, rgba(8,22,41,0.88) 100%);"></div>
+      <div style="position: absolute; left: 9mm; right: 9mm; top: 10mm; color: rgba(255,255,255,0.8); font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase;">
+        03 · Голос бренда
       </div>
-      <div class="photo-tile">
-        <img src="../../site/public/media/dest-maldives.webp" alt="Мальдивы" />
-        <div style="position:absolute; inset-x:0; bottom:0; padding:3mm; background:linear-gradient(180deg,transparent,rgba(8,22,41,0.78)); color:#fff; font-size:7.5pt; font-weight:500;">02 · Спокойная вода · Мальдивы</div>
-      </div>
-      <div class="photo-tile">
-        <img src="../../site/public/media/dest-uae.webp" alt="ОАЭ" />
-        <div style="position:absolute; inset-x:0; bottom:0; padding:3mm; background:linear-gradient(180deg,transparent,rgba(8,22,41,0.78)); color:#fff; font-size:7.5pt; font-weight:500;">03 · Чистая архитектура · Дубай</div>
-      </div>
-      <div class="photo-tile">
-        <img src="../../site/public/media/story-wing.webp" alt="Полёт" />
-        <div style="position:absolute; inset-x:0; bottom:0; padding:3mm; background:linear-gradient(180deg,transparent,rgba(8,22,41,0.78)); color:#fff; font-size:7.5pt; font-weight:500;">04 · Предвкушение полёта</div>
-      </div>
-    </div>
-
-    <div class="grid-3" style="margin-top:5mm; flex:1;">
-      <div class="card--soft">
-        <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--aegean);">✓ Критерии отбора</div>
-        <ul style="list-style:none; margin-top:2mm; display:grid; gap:1.6mm; font-size:8pt; color:var(--ink-soft);">
-          <li>• Естественный утренний или дневной свет, много воздуха и открытой воды.</li>
-          <li>• Цветовой коридор воды: спокойный эгейский синий и чистый песок.</li>
-          <li>• Чёткий горизонт, реальная география (отель, бухта, пляж).</li>
-        </ul>
-      </div>
-      <div class="card--soft">
-        <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--brick);">✕ Чего избегаем</div>
-        <ul style="list-style:none; margin-top:2mm; display:grid; gap:1.6mm; font-size:8pt; color:var(--ink-soft);">
-          <li>• Кислотного HDR, перенасыщенного бирюзового и «пластиковых» улыбок стоков.</li>
-          <li>• Текста поверх пёстрой фотографии без тёмного градиента или белой зоны.</li>
-          <li>• Выдачи стоков и AI-генераций за «личные фото туристов».</li>
-        </ul>
-      </div>
-      <div class="card--soft">
-        <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--ink);">Честное разделение</div>
-        <p style="font-size:8pt; color:var(--ink-soft); margin-top:2mm; line-height:1.48;">
-          Атмосферные кадры показывают настроение направления. Реальные доказательства — это живые портреты Наталии и оригинальные скриншоты переписок клиентов из Telegram и WhatsApp.
+      <div style="position: absolute; left: 9mm; right: 9mm; bottom: 11mm; color: #FFFFFF;">
+        <div style="font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne); margin-bottom: 2mm;">Субъект речи</div>
+        <p style="font-size: 8.6pt; line-height: 1.46; color: rgba(255,255,255,0.92);">
+          Агентство говорит <strong>«мы»</strong>. От первого лица <strong>«я»</strong> — только в прямых цитатах и личной истории Наталии. Имя всегда пишется <strong>Наталия</strong>.
         </p>
       </div>
     </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Стандарты курортной фотографии и цветокоррекции</span>
-    <span>09 / 14</span>
-  </div>
-</section>
 
-<!-- ==================== PAGE 10: FOUNDER NATALIA PORTRAITS ==================== -->
-<section class="spread spread--dark">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>10 · Работа с реальными портретами Наталии</span>
-  </div>
-  <div class="spread-body">
-    <div style="display:flex; justify-content:space-between; align-items:flex-end;">
-      <div>
-        <span class="eyebrow">Лицо бренда</span>
-        <h2 class="spread-title" style="font-size:20pt;">Три живых кадра Наталии и точное кадрирование</h2>
-      </div>
-      <span class="pill pill--gold">100% подлинная внешность · 0 AI-подмены лица</span>
-    </div>
-
-    <div class="grid-12" style="margin-top:4.5mm; flex:1; align-items:stretch;">
-      <!-- Wide 16:9 -->
-      <div class="col-6" style="display:flex; flex-direction:column; gap:3.5mm;">
-        <div class="photo-tile" style="height:68mm; border:1px solid rgba(255,255,255,0.16);">
-          <img src="../../site/public/media/w/founder-wide-cinema.webp" alt="Наталия 16:9" style="object-position:14% 18%;" />
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(8,22,41,0) 32%, rgba(8,22,41,0.92) 100%), linear-gradient(90deg, transparent 32%, rgba(8,22,41,0.76) 100%);"></div>
-          <div style="position:absolute; right:4.5mm; bottom:4mm; text-align:right; max-width:74mm;">
-            <span class="pill pill--gold">01 · 16:9 Панорама</span>
-            <p style="font-size:7.6pt; color:rgba(255,255,255,0.94); margin-top:1.5mm; text-shadow:0 1px 4px rgba(8,22,41,0.65);">
-              <code>founder-wide-cinema.webp</code> · <code>object-[14%_18%]</code><br/>Старт блока «Знакомство» + обложки КП
-            </p>
-          </div>
-        </div>
-
-        <div class="card--dark" style="display:flex; align-items:center; justify-content:space-between; gap:4mm; flex:1;">
-          <div style="display:flex; gap:3.5mm;">
-            <img src="../../site/public/media/w/founder-avatar-240.webp" alt="Аватар 1" style="width:16mm; height:16mm; border-radius:999px; object-fit:cover; border:2px solid var(--champagne);" />
-            <img src="../../site/public/media/w/founder-avatar-turkey-240.webp" alt="Аватар 2" style="width:16mm; height:16mm; border-radius:999px; object-fit:cover; border:2px solid var(--sky);" />
-            <img src="../../site/public/media/w/founder-avatar-smile-240.webp" alt="Аватар 3" style="width:16mm; height:16mm; border-radius:999px; object-fit:cover; border:2px solid rgba(255,255,255,0.35);" />
-          </div>
-          <div style="font-size:7.6pt; color:rgba(226,236,248,0.8); line-height:1.42;">
-            <strong style="color:#fff; display:block;">3 ретина-аватара (240×240 px)</strong>
-            Прямой взгляд — для шапок и модалок · Утро в Турции — для цитаты в блоке «Турция» · Улыбка у моря — для светлых карточек и мессенджеров.
-          </div>
-        </div>
+    <!-- Right: Editorial Copy & Stop-list -->
+    <div style="padding: 12mm 15mm 11mm 13mm; display: flex; flex-direction: column; justify-content: space-between;">
+      <div class="rail-top">
+        <span>Редакционная политика · CLAUDE.md</span>
+        <span>Спокойно · Конкретно · Честно</span>
       </div>
 
-      <!-- Two 3:4 portraits -->
-      <div class="col-3 photo-tile" style="grid-column:span 3; border:1px solid rgba(255,255,255,0.16); height:100%;">
-        <img src="../../site/public/media/w/founder-turkey-morning-960.webp" alt="Утро в Турции" style="object-position:58% 28%;" />
-        <div style="position:absolute; inset-x:0; bottom:0; padding:3.5mm; background:linear-gradient(180deg,transparent,rgba(8,22,41,0.88));">
-          <span class="pill pill--gold">02 · 3:4</span>
-          <div style="font-size:8.5pt; font-weight:600; margin-top:1.5mm;">Утро в Турции</div>
-          <div style="font-size:7.2pt; color:rgba(226,236,248,0.78);"><code>object-[58%_28%]</code> · Экспертиза по Турции</div>
-        </div>
-      </div>
-
-      <div class="col-3 photo-tile" style="grid-column:span 3; border:1px solid rgba(255,255,255,0.16); height:100%;">
-        <img src="../../site/public/media/w/founder-sea-horizon-960.webp" alt="У моря" style="object-position:50% 22%;" />
-        <div style="position:absolute; inset-x:0; bottom:0; padding:3.5mm; background:linear-gradient(180deg,transparent,rgba(8,22,41,0.88));">
-          <span class="pill pill--gold">03 · 3:4</span>
-          <div style="font-size:8.5pt; font-weight:600; margin-top:1.5mm;">У Эгейского моря</div>
-          <div style="font-size:7.2pt; color:rgba(226,236,248,0.78);"><code>object-[50%_22%]</code> · 3D-триптих и соцсети</div>
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Ретушь допускает только очистку фона — черты лица, волосы и одежда не изменяются</span>
-    <span>10 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 11: UI & GRAPHIC PATTERNS ==================== -->
-<section class="spread spread--surface">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>11 · Фирменные UI- и графические паттерны</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Дизайн-система сайта</span>
-    <h2 class="spread-title" style="font-size:20pt;">Liquid Glass, Double-Bezel, радиусы и мотив паспорта</h2>
-
-    <div class="grid-12" style="margin-top:4.5mm; flex:1; align-items:stretch;">
-      <div class="col-7" style="display:flex; flex-direction:column; gap:4mm;">
-        <!-- Liquid Glass Header specimen -->
-        <div class="card" style="padding:4.5mm 5mm;">
-          <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--aegean); margin-bottom:3mm;">01 · Apple iOS Liquid Glass (Шапка сайта)</div>
-          <div style="background:linear-gradient(120deg,#70a7cc 0%,#b7d8ee 48%,#eaf4fb 100%); border-radius:14px; padding:4.5mm 4mm;">
-            <div style="background:rgba(255,255,255,0.72); border:1px solid rgba(255,255,255,0.85); border-radius:999px; padding:1.8mm 2.2mm 1.8mm 2.8mm; display:flex; align-items:center; justify-content:space-between; gap:2mm; box-shadow:0 12px 28px -12px rgba(15,30,54,0.22); white-space:nowrap;">
-              <div style="background:rgba(255,255,255,0.94); border-radius:999px; padding:1mm 2.6mm; flex-shrink:0;">
-                <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Logo" style="height:6mm; display:block;" />
-              </div>
-              <div style="display:flex; gap:2.8mm; font-size:6.8pt; font-weight:500; color:var(--ink);">
-                <span>О нас</span><span>Направления</span><span>Форматы</span><span>Кейсы</span><span>Отзывы</span>
-              </div>
-              <div style="display:flex; align-items:center; gap:1.2mm; flex-shrink:0;">
-                <span style="background:rgba(255,255,255,0.88); border-radius:999px; padding:1.1mm 2.2mm; font-size:6.4pt; font-weight:500;">Telegram</span>
-                <span style="background:rgba(255,255,255,0.88); border-radius:999px; padding:1.1mm 2.2mm; font-size:6.4pt; font-weight:500;">MAX</span>
-                <span style="background:var(--ink); color:#fff; border-radius:999px; padding:1.2mm 2.8mm; font-size:6.6pt; font-weight:500;">Обсудить поездку →</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Buttons & Radii -->
-        <div class="card" style="padding:4.5mm 5mm; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
-          <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--aegean);">02 · Кнопки CTA и шкала скруглений</div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; gap:3mm; margin:2.5mm 0;">
-            <span style="background:var(--ink); color:#fff; border-radius:999px; padding:2.4mm 5.5mm; font-size:8.2pt; font-weight:500;">Подобрать поездку →</span>
-            <span style="background:var(--aegean); color:#fff; border-radius:999px; padding:2.4mm 5.5mm; font-size:8.2pt; font-weight:500;">Hover · Эгейский →</span>
-            <span style="background:#fff; color:var(--ink); border:1px solid rgba(15,30,54,0.18); border-radius:999px; padding:2.4mm 5mm; font-size:8.2pt; font-weight:500;">Смотреть направления ↓</span>
-          </div>
-          <div style="display:grid; grid-template-columns:repeat(5,1fr); gap:2.5mm; text-align:center; font-size:7pt; color:var(--ink-soft);">
-            <div style="border:1px solid rgba(15,30,54,0.18); border-radius:999px; padding:2mm 1mm;"><strong>full</strong><br/>Кнопки</div>
-            <div style="border:1px solid rgba(15,30,54,0.18); border-radius:16px; padding:2mm 1mm;"><strong>32 px</strong><br/>Рамы</div>
-            <div style="border:1px solid rgba(15,30,54,0.18); border-radius:12px; padding:2mm 1mm;"><strong>24 px</strong><br/>Фото</div>
-            <div style="border:1px solid rgba(15,30,54,0.18); border-radius:9px; padding:2mm 1mm;"><strong>18 px</strong><br/>Карточки</div>
-            <div style="border:1px solid rgba(15,30,54,0.18); border-radius:6px; padding:2mm 1mm;"><strong>14 px</strong><br/>Поля</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right: Double-Bezel + Passport Motif -->
-      <div class="col-5 card" style="display:flex; flex-direction:column; justify-content:space-between; padding:4.5mm 5mm;">
-        <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--aegean);">03 · Double-Bezel и мотив Паспорта</div>
-
-        <div style="display:flex; align-items:center; justify-content:center; gap:7mm; padding:4mm 0;">
-          <div style="position:relative;">
-            <div style="position:absolute; top:-4mm; left:18mm; width:40mm; height:17mm; background:#fff; border:1px solid rgba(15,30,54,0.12); border-radius:3.5mm; transform:rotate(8deg); padding:2mm 3mm; box-shadow:0 8px 18px -10px rgba(15,30,54,0.22);">
-              <div style="display:flex; justify-content:space-between; font-size:5.5pt; font-weight:600; letter-spacing:0.12em; color:var(--ink-soft);"><span>BOARDING PASS</span><span style="color:var(--aegean);">✈</span></div>
-              <div style="margin-top:2.5mm; border-top:1px dashed rgba(15,30,54,0.18); padding-top:1.5mm; display:flex; justify-content:space-between; font-size:6.5pt; font-weight:700; color:var(--ink);"><span>MOW</span><span>AYT / DXB</span></div>
-            </div>
-
-            <div class="passport-mockup" style="transform:rotate(-7deg);">
-              <span style="font-size:6.5pt; font-weight:600; letter-spacing:0.2em; color:var(--champagne); text-transform:uppercase;">Fashion Tours</span>
-              <svg viewBox="0 0 64 64" width="44" height="44" fill="none" style="color:var(--champagne);">
-                <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.3" opacity="0.85" />
-                <ellipse cx="32" cy="32" rx="12" ry="24" stroke="currentColor" stroke-width="1.1" opacity="0.6" />
-                <path d="M8 32h48M11 21h42M11 43h42" stroke="currentColor" stroke-width="1.1" opacity="0.55" />
-                <path d="M32 13l2.6 14.4L49 32l-14.4 2.6L32 49l-2.6-14.4L15 32l14.4-2.6L32 13z" fill="currentColor" />
-              </svg>
-              <span style="font-size:6pt; font-weight:600; letter-spacing:0.25em; color:rgba(230,193,138,0.9); text-transform:uppercase;">Passport</span>
-            </div>
-          </div>
-        </div>
-
-        <p style="font-size:7.8pt; color:var(--ink-soft); line-height:1.45;">
-          Фирменный приём Double-Bezel (внешняя стеклянная рама 32 px + внутренняя 24 px) и сапфировая обложка паспорта с тиснением <code>#E6C18A</code> объединяют цифровой сайт с печатными носителями.
-        </p>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Кривые движения: --ease-expo cubic-bezier(0.16, 1, 0.3, 1) · prefers-reduced-motion обязателен</span>
-    <span>11 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 12: PRINT & TACTILE COLLATERAL ==================== -->
-<section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>12 · Печатные и тактильные носители</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Полиграфия и мерч</span>
-    <h2 class="spread-title" style="font-size:20pt;">Визитка, обложка на загранпаспорт и багажная бирка</h2>
-    <p class="spread-sub">Тактильные носители для выдачи клиентам перед вылетом и личных встреч: глубокий сапфировый картон / экокожа софт-тач + горячее тиснение матовой золотой фольгой Champagne Gold (<code>#E6C18A</code>).</p>
-
-    <div class="grid-12" style="margin-top:5mm; flex:1; align-items:stretch;">
-      <!-- Business card 90x50 mm -->
-      <div class="col-6 card--soft" style="display:flex; flex-direction:column; justify-content:space-between; align-items:center;">
-        <div style="width:100%; display:flex; justify-content:space-between; font-size:7.5pt; font-weight:600; color:var(--aegean); text-transform:uppercase; letter-spacing:0.1em;">
-          <span>Визитка Наталии</span><span class="tabular">90 × 50 мм · 350 г/м²</span>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:4mm; align-items:center;">
-          <!-- Front -->
-          <div class="bcard bcard--front">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
-              <span style="font-size:6.2pt; letter-spacing:0.18em; text-transform:uppercase; color:var(--champagne);">Online Travel Agency</span>
-              <span style="font-size:7pt; color:var(--champagne);">✈</span>
-            </div>
-            <div style="display:grid; place-items:center;">
-              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Logo" style="height:14mm; filter:brightness(0) invert(1);" />
-            </div>
-            <div style="text-align:center; font-size:6.5pt; letter-spacing:0.14em; color:rgba(169,205,235,0.8); text-transform:uppercase;">Отдых по всему миру</div>
-          </div>
-
-          <!-- Back -->
-          <div class="bcard bcard--back">
-            <div>
-              <div style="font-size:11.5pt; font-weight:600; color:var(--ink);">Наталия</div>
-              <div style="font-size:7.5pt; color:var(--aegean); font-weight:500;">Основательница Fashion Tours</div>
-            </div>
-            <div style="border-top:1px solid rgba(15,30,54,0.1); padding-top:2.5mm; display:flex; justify-content:space-between; align-items:flex-end; font-size:7.2pt; color:var(--ink-soft);">
-              <div>
-                <div><strong style="color:var(--ink);">Telegram / MAX:</strong> @fashiontours</div>
-                <div><strong style="color:var(--ink);">Телефон:</strong> +7 (___) ___-__-__</div>
-              </div>
-              <div style="text-align:right; font-size:6.5pt; color:var(--aegean); font-weight:600;">15 лет в туризме</div>
-            </div>
-          </div>
-        </div>
-        <div style="font-size:7.2pt; color:var(--ink-soft);">Лицо: софт-тач сапфир + тиснение фольгой · Оборот: белый дизайнерский картон</div>
-      </div>
-
-      <!-- Passport cover & Luggage tag -->
-      <div class="col-6 card--soft" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div style="display:flex; justify-content:space-between; font-size:7.5pt; font-weight:600; color:var(--aegean); text-transform:uppercase; letter-spacing:0.1em;">
-          <span>Обложка паспорта и багажная бирка</span><span class="tabular">95×135 / 65×110 мм</span>
-        </div>
-
-        <div style="display:flex; align-items:center; justify-content:space-around; padding:4mm 0;">
-          <div style="display:flex; flex-direction:column; align-items:center; gap:2.5mm;">
-            <div class="passport-mockup" style="width:48mm; height:68mm;">
-              <span style="font-size:7pt; font-weight:600; letter-spacing:0.2em; color:var(--champagne); text-transform:uppercase;">Fashion Tours</span>
-              <svg viewBox="0 0 64 64" width="48" height="48" fill="none" style="color:var(--champagne);">
-                <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.3" opacity="0.85" />
-                <ellipse cx="32" cy="32" rx="12" ry="24" stroke="currentColor" stroke-width="1.1" opacity="0.6" />
-                <path d="M8 32h48M11 21h42M11 43h42" stroke="currentColor" stroke-width="1.1" opacity="0.55" />
-                <path d="M32 13l2.6 14.4L49 32l-14.4 2.6L32 49l-2.6-14.4L15 32l14.4-2.6L32 13z" fill="currentColor" />
-              </svg>
-              <span style="font-size:6.5pt; font-weight:600; letter-spacing:0.26em; color:rgba(230,193,138,0.92); text-transform:uppercase;">Passport</span>
-            </div>
-            <span style="font-size:7.3pt; color:var(--ink-soft);">Обложка 95×135 мм · Экокожа #0C1F38</span>
-          </div>
-
-          <div style="display:flex; flex-direction:column; align-items:center; gap:2.5mm;">
-            <div class="luggage-tag">
-              <div class="luggage-hole"></div>
-              <div>
-                <div style="font-size:6pt; letter-spacing:0.18em; text-transform:uppercase; color:var(--champagne);">Fashion Tours</div>
-                <div style="font-size:5.8pt; color:rgba(169,205,235,0.78); margin-top:1mm;">Мы рядом</div>
-              </div>
-              <svg viewBox="0 0 40 40" width="26" height="26" fill="none" style="color:var(--champagne);">
-                <circle cx="20" cy="20" r="16" stroke="currentColor" stroke-width="1.1" opacity="0.8" />
-                <path d="M20 8l1.8 10.2L32 20l-10.2 1.8L20 32l-1.8-10.2L8 20l10.2-1.8L20 8z" fill="currentColor" />
-              </svg>
-              <div style="font-size:5.5pt; letter-spacing:0.14em; text-transform:uppercase; color:rgba(230,193,138,0.85);">Luggage Tag</div>
-            </div>
-            <span style="font-size:7.3pt; color:var(--ink-soft);">Бирка 65×110 мм · Тиснение</span>
-          </div>
-        </div>
-
-        <div style="font-size:7.2pt; color:var(--ink-soft); text-align:center;">
-          Рекомендованный подарок клиенту при бронировании тура: комплект «обложка на паспорт + бирка + памятка».
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="folio-bottom">
-    <span>Печатные и тактильные носители Fashion Tours</span>
-    <span>12 / 14</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 13: HOTEL PROPOSAL (KP) TEMPLATE ==================== -->
-<section class="spread spread--surface">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>13 · Бланк индивидуальной подборки отелей (КП)</span>
-  </div>
-  <div class="spread-body">
-    <div class="grid-12" style="flex:1; align-items:stretch;">
-      <!-- Left 5 cols: Rules for KP -->
-      <div class="col-5" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div style="padding: 5mm 0 3mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
-          <span class="eyebrow">Документация клиенту</span>
-          <h2 class="spread-title" style="font-size:19.5pt;">Стандарт подборки 3–5 вариантов</h2>
-          <p style="font-size:8.6pt; color:var(--ink-soft); margin-top:2.5mm; line-height:1.55;">
-            Вместо десятков сырых ссылок клиент получает аккуратный бланк (PDF A4 книжный или карточка в Telegram / MAX) из 3–5 вариантов с единой структурой сравнения.
+          <h2 class="h-editorial">Тон опытного тревел-эксперта без давления и штампов</h2>
+          <p class="body-copy" style="margin-top: 2mm; max-width: 155mm;">
+            Спокойный деловой диалог на «вы», реальные факты вместо восклицательных знаков и честное предупреждение о нюансах отеля до оплаты.
           </p>
         </div>
 
-        <div class="card" style="display:grid; gap:2.5mm; font-size:8pt;">
-          <div><strong style="color:var(--ink);">1. Шапка запроса:</strong> параметры поездки (даты, состав, город вылета, приоритеты).</div>
-          <div><strong style="color:var(--ink);">2. Что проверили:</strong> пляж и вход в море, год реновации корпуса, время трансфера, питание.</div>
-          <div><strong style="color:var(--ink);">3. Честный нюанс:</strong> обязательный блок о минусе или особенности отеля до оплаты.</div>
-          <div><strong style="color:var(--ink);">4. Итоговая цена:</strong> в <code>tabular-nums</code> с полной расшифровкой состава и налогов на месте.</div>
-        </div>
+        <table class="swiss-table" style="margin-top: 4mm;">
+          <thead>
+            <tr>
+              <th style="width: 18%;">Ситуация</th>
+              <th style="width: 44%; color: var(--aegean);">Как говорим (Fashion Tours)</th>
+              <th style="width: 38%; color: var(--brick);">Как не пишем</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Ответ после заявки</strong></td>
+              <td>«Здравствуйте, Елена! Получили вашу заявку на Турцию. Уточните возраст детей и город вылета — соберём 3–5 вариантов и покажем отличия».</td>
+              <td>«Уважаемый клиент! Команда профессионалов уже подбирает тур вашей мечты!»</td>
+            </tr>
+            <tr>
+              <td><strong>Описание отеля</strong></td>
+              <td>«Реновация 2023 года, до песка 3 минуты без лестниц. Вечернее шоу у бассейна — для тишины лучше корпус с видом на сад».</td>
+              <td>«Уникальный роскошный отель 5* с незабываемым сервисом! Вам точно понравится!»</td>
+            </tr>
+            <tr>
+              <td><strong>Цена и налоги</strong></td>
+              <td>«Итоговая стоимость с перелётом, трансфером и страховкой — 355 000 ₽. На месте оплачивается только турналог ~40 дирхамов/ночь».</td>
+              <td>«Лучшие цены на рынке! Спешите забронировать сегодня, пока не подорожало!»</td>
+            </tr>
+            <tr>
+              <td><strong>Форс-мажор</strong></td>
+              <td>«Видим перенос рейса на 4 часа. Уже уточняем новое время трансфера у принимающей стороны — напишем сюда, как подтвердят».</td>
+              <td>«Не волнуйтесь, мы на связи 24/7 и гарантируем решение за 15 минут».</td>
+            </tr>
+            <tr>
+              <td><strong>Каналы связи</strong></td>
+              <td>«Напишите нам в Telegram или MAX — обсудим поездку лично». (Без email).</td>
+              <td>«Пришлите техзадание на почту info@... и ожидайте ответа менеджера».</td>
+            </tr>
+          </tbody>
+        </table>
 
-        <div class="card" style="background:var(--sapphire); color:#fff; padding:3.8mm 4.5mm;">
-          <div style="font-size:7pt; letter-spacing:0.14em; text-transform:uppercase; color:var(--champagne);">Формат отправки</div>
-          <p style="font-size:8pt; color:rgba(226,236,248,0.85); margin-top:1.5mm;">
-            PDF A4 книжный (`210×297 мм`) + короткая текстовая выжимка в Telegram или MAX для быстрого чтения со смартфона.
+        <!-- Hard Stop-list on crisp red top hairline -->
+        <div style="border-top: 1pt solid var(--brick); padding-top: 3mm; margin-top: 3mm;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1.5mm;">
+            <span class="micro" style="color: var(--brick);">Жёсткий стоп-лист (запрещено везде)</span>
+            <span style="font-size: 7pt; color: var(--ink-muted);">Никаких выдуманных цифр, отзывов и наград</span>
+          </div>
+          <p style="font-size: 7.7pt; line-height: 1.48; color: var(--ink);">
+            «На связи 24/7» · «Ответим за час» · «Все отели проверены лично» · «Лучшая цена» · «Апгрейд каждому» · «Гарантируем погоду / рейсы / заселение» · «Работаем только от N ₽» · любые связи с отелем или каналом Fashion TV · устаревшие цифры «4 года» и «120 дней».
           </p>
         </div>
       </div>
 
-      <!-- Right 7 cols: Live KP Sheet Mockup -->
-      <div class="col-7" style="display:flex; align-items:center; justify-content:center;">
-        <div style="width:100%; height:100%; background:#ffffff; border:1px solid rgba(15,30,54,0.12); border-radius:16px; padding:5.5mm 6.5mm; box-shadow:0 20px 44px -22px rgba(8,22,41,0.22); display:flex; flex-direction:column; justify-content:space-between;">
-          <!-- Sheet Header -->
-          <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(15,30,54,0.1); padding-bottom:3mm;">
-            <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Logo" style="height:8.5mm;" />
-            <div style="text-align:right; font-size:7.2pt; color:var(--ink-soft);">
-              <strong style="color:var(--ink); display:block; font-size:8.5pt;">Индивидуальная подборка · Турция</strong>
-              Июнь · 9 ночей · 2 взрослых, ребёнок 6 лет · Вылет из Москвы
-            </div>
-          </div>
-
-          <!-- Sample Hotel Card inside KP -->
-          <div style="display:grid; grid-template-columns:52mm 1fr; gap:4.5mm; background:var(--surface); border-radius:12px; padding:3.5mm; margin:3mm 0;">
-            <div class="photo-tile" style="height:56mm;">
-              <img src="../../site/public/media/dest-turkey.webp" alt="Отель Белек" />
-              <span style="position:absolute; top:2.5mm; left:2.5mm; background:rgba(8,22,41,0.78); color:#fff; border-radius:999px; padding:1mm 2.5mm; font-size:6.5pt; font-weight:600;">Вариант 1 из 3</span>
-            </div>
-            <div style="display:flex; flex-direction:column; justify-content:space-between; font-size:7.6pt;">
-              <div>
-                <div style="font-size:6.8pt; font-weight:600; color:var(--aegean); text-transform:uppercase; letter-spacing:0.08em;">Белек · Первая линия · Ultra All Inclusive</div>
-                <div style="font-size:11pt; font-weight:600; color:var(--ink); margin-top:0.8mm;">Спокойный семейный отель 5* (пример карточки)</div>
-                <ul style="list-style:none; margin-top:2mm; display:grid; gap:1.2mm; color:var(--ink-soft);">
-                  <li>• <strong>Пляж:</strong> мелкий песок, пологий заход, 3 мин без лестниц.</li>
-                  <li>• <strong>Номера:</strong> свежая реновация; корпус с видом на сад — тише вечером.</li>
-                  <li>• <strong>Трансфер:</strong> ~35 минут от аэропорта Анталии.</li>
-                </ul>
-              </div>
-              <div style="background:#ffffff; border-left:2.5px solid var(--aegean); border-radius:6px; padding:2mm 2.5mm; font-size:7.2pt; color:var(--ink-soft); margin-top:2mm;">
-                <strong style="color:var(--ink);">Честный нюанс:</strong> за пределами отеля нет променада — вся инфраструктура на территории.
-              </div>
-            </div>
-          </div>
-
-          <!-- Price & Natalia footer inside KP -->
-          <div style="display:flex; align-items:center; justify-content:space-between; background:var(--sapphire); color:#fff; border-radius:12px; padding:3.5mm 4.5mm;">
-            <div>
-              <div style="font-size:6.8pt; text-transform:uppercase; letter-spacing:0.1em; color:var(--sky);">Итоговая стоимость (перелёт + багаж + трансфер + страховка)</div>
-              <div class="tabular" style="font-size:14pt; font-weight:600; color:var(--champagne); margin-top:0.5mm;">315 000 ₽ <span style="font-size:8pt; font-weight:400; color:rgba(255,255,255,0.75);">на всю семью · без скрытых доплат</span></div>
-            </div>
-            <div style="display:flex; align-items:center; gap:2.5mm;">
-              <img src="../../site/public/media/w/founder-avatar-turkey-240.webp" alt="Наталия" style="width:9mm; height:9mm; border-radius:999px; object-fit:cover; border:1.5px solid var(--champagne);" />
-              <div style="font-size:6.8pt; line-height:1.3;">
-                <strong>Наталия · Fashion Tours</strong><br/>
-                <span style="color:var(--sky);">Telegram · MAX</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="rail-bottom">
+        <span>Редакционный стандарт коммуникаций</span>
+        <span class="tabular">03 / 14</span>
       </div>
     </div>
   </div>
-  <div class="folio-bottom">
-    <span>Шаблон коммерческого предложения и подборки туров</span>
-    <span>13 / 14</span>
-  </div>
 </section>
 
-<!-- ==================== PAGE 14: SOCIAL TEMPLATES & QA CHECKLIST ==================== -->
+<!-- =========================================================================
+     04 · LOGO ARCHITECTURE & CLEAR SPACE (ARCHITECTURAL DRAFTING SHEET)
+     ========================================================================= -->
 <section class="spread">
-  <div class="folio-top">
-    <span>Fashion Tours · Brandbook v2.26</span>
-    <span>14 · Соцсети, безопасные зоны и чек-лист контроля</span>
-  </div>
-  <div class="spread-body">
-    <span class="eyebrow">Цифровые каналы</span>
-    <h2 class="spread-title" style="font-size:20pt;">Шаблоны Telegram, MAX, Instagram и финальный чек-лист</h2>
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>04 · Фирменный знак · Чертёж и охранное поле</span>
+    </div>
 
-    <div class="grid-12" style="margin-top:4mm; flex:1; align-items:stretch;">
-      <!-- Instagram 4:5 mockup -->
-      <div class="col-4 card--soft" style="display:flex; flex-direction:column; justify-content:space-between; align-items:center;">
-        <div style="width:100%; display:flex; justify-content:space-between; font-size:7.2pt; font-weight:600; color:var(--aegean); text-transform:uppercase; letter-spacing:0.08em;">
-          <span>Instagram 4:5</span><span class="tabular">1080 × 1350</span>
-        </div>
-        <div class="photo-tile" style="width:52mm; height:65mm; margin:2mm 0;">
-          <img src="../../site/public/media/w/founder-turkey-morning-960.webp" alt="IG 4:5" style="object-position:58% 28%;" />
-          <div style="position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,22,41,0.18) 0%,transparent 40%,rgba(8,22,41,0.88) 100%);"></div>
-          <div style="position:absolute; top:3mm; left:3mm; background:rgba(255,255,255,0.92); border-radius:999px; padding:1mm 2.5mm;">
-            <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height:4.2mm; display:block;" />
-          </div>
-          <div style="position:absolute; inset-x:3.5mm; bottom:3.5mm; color:#fff;">
-            <div style="font-size:6pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--champagne);">Разбор отеля</div>
-            <div style="font-size:9.2pt; font-weight:600; line-height:1.18; margin-top:1mm;">3 детали, которые мы проверяем в Турции до оплаты</div>
-          </div>
-        </div>
-        <div style="font-size:7.2pt; color:var(--ink-soft); text-align:center;">Логотип в белой капсуле сверху, тёмный градиент под заголовок.</div>
-      </div>
-
-      <!-- Reels 9:16 safe area mockup -->
-      <div class="col-3 card--soft" style="grid-column:span 3; display:flex; flex-direction:column; justify-content:space-between; align-items:center;">
-        <div style="width:100%; display:flex; justify-content:space-between; font-size:7.2pt; font-weight:600; color:var(--aegean); text-transform:uppercase; letter-spacing:0.08em;">
-          <span>Reels 9:16</span><span class="tabular">1080×1920</span>
-        </div>
-        <div class="photo-tile" style="width:37mm; height:66mm; margin:2mm 0; background:#081629;">
-          <img src="../../site/public/media/w/founder-preview-960.webp" alt="Reels" style="object-position:50% 18%; opacity:0.78;" />
-          <!-- Safe area 900x1400 -->
-          <div style="position:absolute; top:4mm; bottom:11mm; left:2.5mm; right:4.5mm; border:1px dashed var(--champagne); border-radius:4px; display:flex; flex-direction:column; justify-content:space-between; padding:2mm;">
-            <span style="font-size:5.4pt; color:var(--champagne); font-weight:600;">SAFE 900×1400</span>
-            <span style="font-size:6.2pt; color:#fff; font-weight:600; background:rgba(8,22,41,0.72); padding:1.5mm; border-radius:4px;">Текст и титры строго внутри рамки</span>
-          </div>
-        </div>
-        <div style="font-size:7.2pt; color:var(--ink-soft); text-align:center;">Обложка 4:5 по центру <code>y: 285..1635</code>.</div>
-      </div>
-
-      <!-- Brand QA Checklist -->
-      <div class="col-5 card" style="display:flex; flex-direction:column; justify-content:space-between;">
-        <div>
-          <div style="font-size:7.5pt; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:var(--aegean);">Чек-лист бренд-контроля перед публикацией</div>
-          <ul style="list-style:none; margin-top:3mm; display:grid; gap:2mm; font-size:7.9pt; color:var(--ink-soft);">
-            <li><strong style="color:var(--ink);">☑ Логотип:</strong> чистый альфа-файл, охранное поле ≥ 1× F, на фото только в капсуле.</li>
-            <li><strong style="color:var(--ink);">☑ Цвета:</strong> база 65% белая, кнопки CTA в <code>#0F1E36</code>, кирпичный <code>#C0483E</code> не на кнопках.</li>
-            <li><strong style="color:var(--ink);">☑ Шрифт:</strong> единый <code>Onest</code>, цены в <code>tabular-nums</code>, русские кавычки «ёлочки».</li>
-            <li><strong style="color:var(--ink);">☑ Факты:</strong> 15 лет в туризме, 2 года в авиации, 3 года в Турции — без старых цифр.</li>
-            <li><strong style="color:var(--ink);">☑ Голос:</strong> Наталия (через «ия»), агентство говорит «мы», 0 запрещённых обещаний <code>CLAUDE.md</code>.</li>
-            <li><strong style="color:var(--ink);">☑ Каналы:</strong> указаны только Telegram, MAX и телефон (без email).</li>
-            <li><strong style="color:var(--ink);">☑ Фото:</strong> реальная Наталия не перерисована, стоки не выданы за туристов.</li>
-          </ul>
-        </div>
-
-        <div style="background:var(--sapphire); color:#fff; border-radius:12px; padding:3.2mm 4mm; display:flex; align-items:center; justify-content:space-between;">
+    <div style="display: grid; grid-template-columns: 62% 33%; justify-content: space-between; gap: 10mm; flex: 1; padding: 6mm 0 4mm;">
+      <!-- Left: Architectural Blueprint Drafting Sheet -->
+      <div style="display: flex; flex-direction: column;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4mm;">
           <div>
-            <div style="font-size:8.2pt; font-weight:600; color:var(--champagne);">Fashion Tours · Brandbook v2.26</div>
-            <div style="font-size:7pt; color:rgba(169,205,235,0.8);">Актуальная версия хранится в docs/brandbook/</div>
+            <span class="kicker">Архитектура знака</span>
+            <h2 class="h-editorial" style="margin-top: 1.5mm;">Охранное поле и пропорции</h2>
           </div>
-          <span style="font-size:7.5pt; color:#fff; font-weight:600;">2026</span>
+          <span class="chap-num">04</span>
+        </div>
+
+        <div class="draft-sheet" style="flex: 1; padding: 10mm;">
+          <!-- Outer Clear Space Frame -->
+          <div style="position: relative; border: 0.75pt dashed var(--aegean); padding: 13mm 18mm;">
+            <span style="position: absolute; top: 3mm; left: 50%; transform: translateX(-50%); font-size: 7pt; font-weight: 600; color: var(--aegean); letter-spacing: 0.08em;">MIN 1 × F (24% H)</span>
+            <span style="position: absolute; bottom: 3mm; left: 50%; transform: translateX(-50%); font-size: 7pt; font-weight: 600; color: var(--aegean); letter-spacing: 0.08em;">MIN 1 × F</span>
+            <span style="position: absolute; left: 4mm; top: 50%; transform: translateY(-50%) rotate(-90deg); font-size: 7pt; font-weight: 600; color: var(--aegean);">1 × F</span>
+            <span style="position: absolute; right: 4mm; top: 50%; transform: translateY(-50%) rotate(90deg); font-size: 7pt; font-weight: 600; color: var(--aegean);">1 × F</span>
+
+            <!-- Inner Logo Bounding Box -->
+            <div style="border: 0.5pt solid rgba(15,30,54,0.35); padding: 4mm 7mm; background: #FFFFFF; position: relative;">
+              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Fashion Tours Logo" style="height: 35mm; width: auto; display: block;" />
+              <!-- Precision corner ticks -->
+              <span style="position:absolute; top:-2mm; left:-2mm; width:4mm; height:4mm; border-top:1pt solid var(--ink); border-left:1pt solid var(--ink);"></span>
+              <span style="position:absolute; top:-2mm; right:-2mm; width:4mm; height:4mm; border-top:1pt solid var(--ink); border-right:1pt solid var(--ink);"></span>
+              <span style="position:absolute; bottom:-2mm; left:-2mm; width:4mm; height:4mm; border-bottom:1pt solid var(--ink); border-left:1pt solid var(--ink);"></span>
+              <span style="position:absolute; bottom:-2mm; right:-2mm; width:4mm; height:4mm; border-bottom:1pt solid var(--ink); border-right:1pt solid var(--ink);"></span>
+            </div>
+          </div>
+
+          <div style="position: absolute; left: 5mm; bottom: 4mm; font-size: 6.8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-muted);">
+            MASTER ASSET: <code>fashion-tours-logo-alpha.webp</code> · ЧИСТЫЙ АЛЬФА-КАНАЛ БЕЗ ФОНА
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Specification Column on Hairlines -->
+      <div style="display: flex; flex-direction: column; justify-content: space-between; padding-top: 2mm;">
+        <div>
+          <div class="micro" style="color: var(--ink); margin-bottom: 2.5mm;">Неделимая композиция</div>
+          <p class="body-copy">
+            Официальный знак объединяет три элемента: силуэт путешественницы с чемоданом, дугу взлёта самолёта и наклонное начертание <em>Fashion Tours</em> с росчерком. Разбирать, перекомпоновывать или обрезать части запрещено.
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="micro" style="color: var(--ink); margin-bottom: 3mm;">Минимальные размеры</div>
+          <table class="swiss-table tabular">
+            <tbody>
+              <tr><td><strong>Веб / UI</strong></td><td style="text-align:right;">ширина ≥ 84 px (шапка 40–44 px)</td></tr>
+              <tr><td><strong>Офсет / цифра</strong></td><td style="text-align:right;">ширина ≥ 22 мм (h ≈ 14,7 мм)</td></tr>
+              <tr><td><strong>Тиснение фольгой</strong></td><td style="text-align:right;">ширина ≥ 28 мм (без залипания)</td></tr>
+              <tr><td><strong>Фавикон / App</strong></td><td style="text-align:right;">32×32 · 180×180 · 192×192 px</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rule-item" style="display: flex; align-items: center; gap: 5mm;">
+          <div style="width: 15mm; height: 15mm; background: #FFFFFF; border: 0.5pt solid var(--hairline-strong); border-radius: 3.5mm; display: grid; place-items: center; flex-shrink: 0;">
+            <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Favicon" style="height: 9mm; width: auto;" />
+          </div>
+          <div>
+            <div class="micro" style="color: var(--ink);">Фавикон и иконка</div>
+            <p style="font-size: 7.6pt; color: var(--ink-soft); margin-top: 1mm; line-height: 1.42;">
+              Строго на чистой белой подложке <code>#FFFFFF</code> с внутренним полем ≥ 12%.
+            </p>
+          </div>
         </div>
       </div>
     </div>
+
+    <div class="rail-bottom">
+      <span>Единица масштаба F равна высоте заглавной буквы «F» в начертании знака</span>
+      <span class="tabular">04 / 14</span>
+    </div>
   </div>
-  <div class="folio-bottom">
-    <span>Fashion Tours — визуальный и редакционный стандарт</span>
-    <span>14 / 14</span>
+</section>
+
+<!-- =========================================================================
+     05 · LOGO BACKGROUNDS & 6 HARD DON'TS (PORSCHE / RIMOWA STYLE)
+     ========================================================================= -->
+<section class="spread spread--dark">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>05 · Подложки и шесть жёстких ограничений</span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5mm 0 4mm;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <span class="kicker">Контраст и чистота знака</span>
+          <h2 class="h-editorial" style="margin-top: 1.5mm;">Три допустимых носителя и шесть запретов</h2>
+        </div>
+        <span class="chap-num">05</span>
+      </div>
+
+      <!-- Top Row: 3 Sharp Architectural Plates -->
+      <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; height: 48mm; margin-top: 4mm;">
+        <div style="background: #FFFFFF; padding: 5mm; display: flex; flex-direction: column; justify-content: space-between;">
+          <span class="micro" style="color: var(--ink);">01 · Светлая база</span>
+          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="На белом" style="height: 19mm; width: auto; align-self: center;" />
+          <span style="font-size: 7.2pt; color: var(--ink-soft);">#0F1E36 на #FFFFFF / #F5F7FA · 16.68:1 AAA</span>
+        </div>
+
+        <div style="position: relative; overflow: hidden; padding: 5mm; display: flex; flex-direction: column; justify-content: space-between;">
+          <img src="../../site/public/media/dest-turkey.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.82);" />
+          <span class="micro" style="position: relative; z-index: 2; color: #FFFFFF;">02 · Капсула на фото</span>
+          <div class="capsule-white" style="position: relative; z-index: 2; align-self: center; padding: 2.5mm 6mm;">
+            <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="В капсуле" style="height: 12mm;" />
+          </div>
+          <span style="position: relative; z-index: 2; font-size: 7.2pt; color: #FFFFFF;">Белая капсула 94% поверх фото и Liquid Glass</span>
+        </div>
+
+        <div style="background: #0C1F38; border: 0.5pt solid rgba(230,193,138,0.35); padding: 5mm; display: flex; flex-direction: column; justify-content: space-between;">
+          <span class="micro" style="color: var(--champagne);">03 · Инверсия и тиснение</span>
+          <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Инверсия" style="height: 19mm; width: auto; align-self: center; filter: brightness(0) invert(1);" />
+          <span style="font-size: 7.2pt; color: rgba(230,193,138,0.85);">#FFFFFF или фольга Champagne Gold на #081629</span>
+        </div>
+      </div>
+
+      <!-- Bottom Row: 6 Strict Don'ts on Hairlines with Diagonal Red Strike -->
+      <div style="margin-top: 5mm;">
+        <div class="micro" style="color: #E8776E; margin-bottom: 3mm;">Запрещённые искажения и ассоциации</div>
+        <div style="display: grid; grid-template-columns: repeat(6, 1fr); gap: 4mm;">
+          <div class="rule-item">
+            <div class="dont-strike" style="background: #FFFFFF; height: 22mm; display: grid; place-items: center; margin-bottom: 2.5mm;">
+              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height: 8.5mm; transform: scaleX(1.6);" />
+            </div>
+            <div style="font-size: 7.8pt; font-weight: 500; color: #FFFFFF;">01. Деформировать</div>
+            <p style="font-size: 7pt; color: rgba(226,236,248,0.65); margin-top: 1mm; line-height: 1.38;">Нельзя растягивать, сжимать или наклонять.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="dont-strike" style="background: #FFFFFF; height: 22mm; display: grid; place-items: center; margin-bottom: 2.5mm;">
+              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height: 8.5mm; filter: sepia(1) saturate(6) hue-rotate(315deg);" />
+            </div>
+            <div style="font-size: 7.8pt; font-weight: 500; color: #FFFFFF;">02. Случайный цвет</div>
+            <p style="font-size: 7pt; color: rgba(226,236,248,0.65); margin-top: 1mm; line-height: 1.38;">Только #0F1E36, #FFFFFF и фольга #E6C18A.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="dont-strike" style="background: #FFFFFF; height: 22mm; display: grid; place-items: center; margin-bottom: 2.5mm;">
+              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height: 8.5mm; filter: drop-shadow(0 0 5px #1d6f96) drop-shadow(3px 3px 2px rgba(0,0,0,0.6));" />
+            </div>
+            <div style="font-size: 7.8pt; font-weight: 500; color: #FFFFFF;">03. Тени и glow</div>
+            <p style="font-size: 7pt; color: rgba(226,236,248,0.65); margin-top: 1mm; line-height: 1.38;">Никаких обводок, теней и 3D-эффектов.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="dont-strike" style="position: relative; height: 22mm; display: grid; place-items: center; margin-bottom: 2.5mm; overflow: hidden;">
+              <img src="../../site/public/media/dest-maldives.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;" />
+              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="position: relative; height: 8.5mm;" />
+            </div>
+            <div style="font-size: 7.8pt; font-weight: 500; color: #FFFFFF;">04. Без капсулы</div>
+            <p style="font-size: 7pt; color: rgba(226,236,248,0.65); margin-top: 1mm; line-height: 1.38;">На пёстром фото знак теряет контур.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="dont-strike" style="background: #FFFFFF; height: 22mm; display: flex; align-items: center; overflow: hidden; margin-bottom: 2.5mm;">
+              <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height: 12mm; margin-left: -7mm;" />
+            </div>
+            <div style="font-size: 7.8pt; font-weight: 500; color: #FFFFFF;">05. Обрезать знак</div>
+            <p style="font-size: 7pt; color: rgba(226,236,248,0.65); margin-top: 1mm; line-height: 1.38;">Нельзя отрезать чемодан или дугу.</p>
+          </div>
+
+          <div class="rule-item">
+            <div class="dont-strike" style="background: rgba(192,72,62,0.16); border: 0.5pt solid rgba(192,72,62,0.45); height: 22mm; display: grid; place-items: center; margin-bottom: 2.5mm; font-size: 7.5pt; font-weight: 600; color: #F2A69F; text-align: center; padding: 2mm;">
+              Fashion Tours<br />≠ Fashion TV
+            </div>
+            <div style="font-size: 7.8pt; font-weight: 500; color: #FFFFFF;">06. Fashion TV</div>
+            <p style="font-size: 7pt; color: rgba(226,236,248,0.65); margin-top: 1mm; line-height: 1.38;">Партнёрства нет; любые отсылки запрещены.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Контроль целостности фирменного знака</span>
+      <span class="tabular">05 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     06 · COLOR SYSTEM — FULL-HEIGHT PANTONE EDITORIAL PLATES (65/25/8/2)
+     ========================================================================= -->
+<section class="spread">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>06 · Цветовая система и пропорции 65 / 25 / 8 / 2</span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5mm 0 4mm;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm;">
+        <div>
+          <span class="kicker">Хроматическая архитектура</span>
+          <h2 class="h-editorial" style="margin-top: 1.5mm;">Чистая светлая база, глубокий сапфир и эгейская вода</h2>
+        </div>
+        <div style="border-left: 1.5pt solid var(--brick); padding-left: 3.5mm; max-width: 82mm; font-size: 7.5pt; line-height: 1.42; color: var(--ink-soft);">
+          Кирпичный <strong>#C0483E</strong> — строго точечный маркер (флагман «Турция», ошибки). <strong>Никогда не используется для кнопок CTA.</strong>
+        </div>
+      </div>
+
+      <!-- Proportion Ruler 65 / 25 / 8 / 2 -->
+      <div style="display: flex; height: 6mm; margin-top: 4mm; border: 0.5pt solid var(--hairline-strong);">
+        <div style="width: 65%; background: linear-gradient(90deg, #FFFFFF 0%, #F5F7FA 78%, #E8EDF3 100%); display: flex; align-items: center; padding-left: 3mm; font-size: 6.8pt; font-weight: 600; color: var(--ink); letter-spacing: 0.08em;">65% СВЕТЛАЯ БАЗА</div>
+        <div style="width: 25%; background: linear-gradient(90deg, #081629 0%, #0F1E36 72%, #52627A 100%); display: flex; align-items: center; justify-content: center; font-size: 6.8pt; font-weight: 600; color: #FFFFFF; letter-spacing: 0.08em;">25% ГЛУБИНА</div>
+        <div style="width: 8%; background: linear-gradient(90deg, #1D6F96 0%, #A9CDEB 55%, #E6C18A 100%); display: flex; align-items: center; justify-content: center; font-size: 6.5pt; font-weight: 700; color: #081629;">8%</div>
+        <div style="width: 2%; background: #C0483E;"></div>
+      </div>
+
+      <!-- 2 Rows x 5 Full-Bleed Architectural Color Plates (Pantone Fan) -->
+      <div style="display: grid; grid-template-columns: repeat(5, 1fr); grid-template-rows: 1fr 1fr; gap: 3mm; flex: 1; margin-top: 4mm;" class="tabular">
+        <!-- Row 1 -->
+        <div class="pantone-plate" style="background: #FFFFFF; border: 0.5pt solid var(--hairline-strong); color: var(--ink);">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-muted);"><span>База</span><span>--paper</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Чистый белый</div>
+            <div style="font-size: 7pt; color: var(--ink-soft); margin-top: 1.5mm; line-height: 1.45;">#FFFFFF<br/>RGB 255 · 255 · 255<br/>CMYK 0 / 0 / 0 / 0</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #F5F7FA; border: 0.5pt solid var(--hairline); color: var(--ink);">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-muted);"><span>База</span><span>--surface</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Холодная бумага</div>
+            <div style="font-size: 7pt; color: var(--ink-soft); margin-top: 1.5mm; line-height: 1.45;">#F5F7FA<br/>RGB 245 · 247 · 250<br/>CMYK 2 / 1 / 0 / 2</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #E8EDF3; color: var(--ink);">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft);"><span>Линии</span><span>--tuff</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Мягкий туф</div>
+            <div style="font-size: 7pt; color: var(--ink-soft); margin-top: 1.5mm; line-height: 1.45;">#E8EDF3<br/>RGB 232 · 237 · 243<br/>CMYK 5 / 2 / 0 / 5</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #081629; color: #FFFFFF;">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--champagne);"><span>Глубина</span><span>sapphire</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Глубокий сапфир</div>
+            <div style="font-size: 7pt; color: rgba(226,236,248,0.75); margin-top: 1.5mm; line-height: 1.45;">#081629<br/>RGB 8 · 22 · 41<br/>CMYK 80 / 46 / 0 / 84</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #0C1F38; color: #FFFFFF;">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--champagne);"><span>Носители</span><span>passport</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Сапфир паспорта</div>
+            <div style="font-size: 7pt; color: rgba(226,236,248,0.75); margin-top: 1.5mm; line-height: 1.45;">#0C1F38<br/>RGB 12 · 31 · 56<br/>CMYK 79 / 45 / 0 / 78</div>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="pantone-plate" style="background: #0F1E36; color: #FFFFFF;">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:var(--sky);"><span>Текст / CTA</span><span>--ink</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Чернила</div>
+            <div style="font-size: 7pt; color: rgba(226,236,248,0.75); margin-top: 1.5mm; line-height: 1.45;">#0F1E36<br/>RGB 15 · 30 · 54<br/>CMYK 72 / 44 / 0 / 79</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #52627A; color: #FFFFFF;">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.72);"><span>Вторичный</span><span>--ink-soft</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Графит</div>
+            <div style="font-size: 7pt; color: rgba(255,255,255,0.8); margin-top: 1.5mm; line-height: 1.45;">#52627A<br/>RGB 82 · 98 · 122<br/>CMYK 33 / 20 / 0 / 52</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #1D6F96; color: #FFFFFF;">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:rgba(255,255,255,0.78);"><span>Акцент</span><span>--aegean</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Эгейский синий</div>
+            <div style="font-size: 7pt; color: rgba(255,255,255,0.84); margin-top: 1.5mm; line-height: 1.45;">#1D6F96<br/>RGB 29 · 111 · 150<br/>CMYK 81 / 26 / 0 / 41</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: #A9CDEB; color: var(--ink);">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase; color:rgba(15,30,54,0.65);"><span>Воздух</span><span>--sky</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Небесный</div>
+            <div style="font-size: 7pt; color: rgba(15,30,54,0.78); margin-top: 1.5mm; line-height: 1.45;">#A9CDEB<br/>RGB 169 · 205 · 235<br/>CMYK 28 / 13 / 0 / 8</div>
+          </div>
+        </div>
+
+        <div class="pantone-plate" style="background: linear-gradient(135deg, #E6C18A 0%, #E6C18A 72%, #C0483E 72%, #C0483E 100%); color: #081629;">
+          <div style="display:flex; justify-content:space-between; font-size:6.8pt; letter-spacing:0.12em; text-transform:uppercase;"><span>Фольга</span><span style="color:#FFFFFF;">2%</span></div>
+          <div>
+            <div style="font-size: 10pt; font-weight: 600;">Шампань / Кирпич</div>
+            <div style="font-size: 7pt; color: #081629; margin-top: 1.5mm; line-height: 1.45;">#E6C18A · CMYK 0/16/40/10<br/>#C0483E · CMYK 0/62/68/25<br/>Тиснение / Маркер</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Для офсетной печати TIL ≤ 290% (FOGRA39) · Горячее тиснение: Champagne Gold Foil</span>
+      <span class="tabular">06 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     07 · ACCESSIBILITY & CONTRAST MATRIX (SWISS TYPE TABLE, ZERO PILLS)
+     ========================================================================= -->
+<section class="spread spread--surface">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>07 · Доступность и контрастные пары WCAG 2.2</span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6mm 0 4mm;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <span class="kicker">Читаемость и инклюзивность</span>
+          <h2 class="h-editorial" style="margin-top: 1.5mm;">Проверенная матрица WCAG 2.2 AA / AAA</h2>
+          <p class="body-copy" style="margin-top: 2mm;">Минимальный порог для наборного текста — 4.5:1 (AA), целевой стандарт заголовков и кнопок — ≥ 7.0:1 (AAA).</p>
+        </div>
+        <span class="chap-num">07</span>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; margin-top: 6mm; flex: 1;">
+        <!-- Light Surfaces -->
+        <div class="tabular">
+          <div class="micro" style="color: var(--ink); padding-bottom: 2.5mm; border-bottom: 1pt solid var(--ink);">Светлые поверхности</div>
+          <div style="display: flex; flex-direction: column;">
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#FFFFFF; border:0.5pt solid var(--hairline); color:#0F1E36; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Чернила</strong> #0F1E36 на #FFFFFF</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">16.68 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:700; color:var(--aegean);">AAA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#F5F7FA; border:0.5pt solid var(--hairline); color:#0F1E36; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Чернила</strong> #0F1E36 на #F5F7FA</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">15.54 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:700; color:var(--aegean);">AAA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#FFFFFF; border:0.5pt solid var(--hairline); color:#52627A; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Графит</strong> #52627A на #FFFFFF</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">6.20 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:600; color:var(--ink-soft);">AA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#FFFFFF; border:0.5pt solid var(--hairline); color:#1D6F96; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Эгейский</strong> #1D6F96 на #FFFFFF</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">5.58 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:600; color:var(--ink-soft);">AA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0;">
+              <span style="background:#FFFFFF; border:0.5pt solid var(--hairline); color:#C0483E; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Кирпич</strong> #C0483E (только ошибки)</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">4.96 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:600; color:var(--brick);">AA</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dark & Accent Surfaces -->
+        <div class="tabular">
+          <div class="micro" style="color: var(--ink); padding-bottom: 2.5mm; border-bottom: 1pt solid var(--ink);">Тёмные и акцентные поверхности</div>
+          <div style="display: flex; flex-direction: column;">
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#081629; color:#FFFFFF; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Белый</strong> #FFFFFF на #081629</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">18.15 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:700; color:var(--aegean);">AAA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#081629; color:#A9CDEB; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Небесный</strong> #A9CDEB на #081629</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">10.91 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:700; color:var(--aegean);">AAA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#081629; color:#E6C18A; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Шампань</strong> #E6C18A на #081629</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">10.68 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:700; color:var(--aegean);">AAA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0; border-bottom:0.5pt solid var(--hairline);">
+              <span style="background:#1D6F96; color:#FFFFFF; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Белый</strong> #FFFFFF на #1D6F96 (Hover)</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">5.58 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:600; color:var(--ink-soft);">AA</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18mm 1fr 22mm 12mm; align-items:center; padding:3.4mm 0;">
+              <span style="background:#A9CDEB; color:#0F1E36; font-size:13pt; font-weight:600; text-align:center; padding:1.5mm 0;">Aa</span>
+              <span style="padding-left:4mm; font-size:8.4pt;"><strong>Чернила</strong> #0F1E36 на #A9CDEB</span>
+              <span style="text-align:right; font-weight:600; font-size:8.5pt;">10.02 : 1</span>
+              <span style="text-align:right; font-size:7.2pt; font-weight:700; color:var(--aegean);">AAA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Guardrails on Hairlines -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12mm; padding-top: 4mm; border-top: 0.5pt solid var(--hairline-strong);">
+        <p style="font-size: 7.8pt; color: var(--brick); line-height: 1.45;">
+          <strong>Запрещённые пары:</strong> никогда не ставим #A9CDEB или #E6C18A как текст на белом #FFFFFF (контраст &lt; 1.8:1 — нечитаемо).
+        </p>
+        <p style="font-size: 7.8pt; color: var(--ink-soft); line-height: 1.45;">
+          <strong>Фокус и мобильные цели:</strong> <code>:focus-visible</code> — 2 px #1D6F96 (на тёмном #A9CDEB), кнопки ≥ 44×44 px, поля ввода ≥ 16 px.
+        </p>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Стандарт цифровой доступности WCAG 2.2 AA</span>
+      <span class="tabular">07 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     08 · TYPOGRAPHY POSTER — ONEST TYPE SPECIMEN
+     ========================================================================= -->
+<section class="spread">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>08 · Типографика: единая гарнитура Onest</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 38% 58%; justify-content: space-between; gap: 10mm; flex: 1; padding: 6mm 0 4mm;">
+      <!-- Left: Monumental Type Specimen Poster -->
+      <div style="display: flex; flex-direction: column; justify-content: space-between; border-right: 0.5pt solid var(--hairline); padding-right: 9mm;">
+        <div>
+          <span class="kicker">Основная гарнитура</span>
+          <div style="font-size: 132pt; font-weight: 300; line-height: 0.86; letter-spacing: -0.055em; color: var(--ink); margin-top: 4mm;">Aa</div>
+          <div style="font-size: 15pt; font-weight: 500; color: var(--aegean); margin-top: 4mm;">Onest (Cyrillic + Latin)</div>
+          <p class="body-copy" style="margin-top: 2.5mm;">
+            Чистый геометрический гротеск без засечек. Открытые формы, спокойная кириллица и безупречная читаемость на экранах и в печати.
+          </p>
+        </div>
+
+        <div style="border-top: 0.5pt solid var(--hairline); padding-top: 3.5mm; font-size: 8.5pt; letter-spacing: 0.06em; color: var(--ink-soft); line-height: 1.6;">
+          АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ<br />
+          абвгдеёжзийклмнопрстуфхцчшщъыьэюя<br />
+          <span class="tabular" style="color: var(--ink); font-weight: 500;">0123456789 · ₽ € $ % — « »</span>
+        </div>
+
+        <div style="border-top: 0.5pt solid var(--hairline); padding-top: 3mm; font-size: 7.5pt; color: var(--ink-soft); line-height: 1.48;">
+          <strong>Набор:</strong> русские кавычки «ёлочки», длинное тире — с пробелами, диапазоны 3–5 и 7–12 через короткое тире, цены строго в <code>tabular-nums</code>.
+        </div>
+      </div>
+
+      <!-- Right: Clean Typographic Hierarchy Ladder -->
+      <div style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div style="padding-bottom: 3.5mm; border-bottom: 0.5pt solid var(--hairline);">
+          <div style="display:flex; justify-content:space-between;" class="micro"><span>Masthead / Футер</span><span class="tabular">13.2vw · 600 · -0.045em</span></div>
+          <div style="font-size: 28pt; font-weight: 600; letter-spacing: -0.045em; line-height: 0.96; color: var(--ink); margin-top: 2mm;">FASHION TOURS</div>
+        </div>
+
+        <div style="padding: 3.5mm 0; border-bottom: 0.5pt solid var(--hairline);">
+          <div style="display:flex; justify-content:space-between;" class="micro"><span>H1 Display</span><span class="tabular">34–62 px · 500 · lh 1.06</span></div>
+          <div style="font-size: 22pt; font-weight: 500; letter-spacing: -0.03em; line-height: 1.06; margin-top: 1.5mm;">Отпуск, о котором вы мечтали</div>
+        </div>
+
+        <div style="padding: 3.5mm 0; border-bottom: 0.5pt solid var(--hairline);">
+          <div style="display:flex; justify-content:space-between;" class="micro"><span>H2 Секция</span><span class="tabular">28–44 px · 500 · lh 1.10</span></div>
+          <div style="font-size: 16pt; font-weight: 500; letter-spacing: -0.024em; line-height: 1.15; margin-top: 1.5mm;">От первой заявки до возвращения домой. <span style="color: var(--aegean);">Мы рядом.</span></div>
+        </div>
+
+        <div style="padding: 3.5mm 0; border-bottom: 0.5pt solid var(--hairline);">
+          <div style="display:flex; justify-content:space-between;" class="micro"><span>H3 Карточка + Цена (tabular-nums)</span><span class="tabular">19–22 px · 600</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-top: 1.5mm;">
+            <span style="font-size: 13pt; font-weight: 600;">Наша любимая Турция</span>
+            <span class="tabular" style="font-size: 12.5pt; font-weight: 600; color: var(--aegean);">от 180 000 ₽ на двоих</span>
+          </div>
+        </div>
+
+        <div style="padding: 3.5mm 0; border-bottom: 0.5pt solid var(--hairline);">
+          <div style="display:flex; justify-content:space-between;" class="micro"><span>Body / Наборный</span><span class="tabular">15–16 px · 400 · lh 1.60</span></div>
+          <p class="body-copy" style="margin-top: 1.5mm;">Пологий песок для детей или пирс для взрослых, свежие корпуса после реновации и реальное время дороги из Антальи или Бодрума.</p>
+        </div>
+
+        <div style="padding-top: 3mm; display: flex; justify-content: space-between; align-items: baseline;">
+          <span class="kicker">ПОЧЕМУ FASHION TOURS? · 15 ЛЕТ В ТУРИЗМЕ · ИНДИВИДУАЛЬНЫЙ ПОДБОР</span>
+          <span class="micro tabular">11–12 px · 600 · +0.16em</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Типографическая система Onest · Один шрифт для веба, КП и полиграфии</span>
+      <span class="tabular">08 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     09 · RESORT PHOTOGRAPHY — ASYMMETRIC EDITORIAL CONTACT SHEET
+     ========================================================================= -->
+<section class="spread">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>09 · Фотостиль курортов и арт-дирекция</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 58% 38%; justify-content: space-between; gap: 10mm; flex: 1; padding: 6mm 0 4mm;">
+      <!-- Left: Asymmetric Magazine Photo Grid (Clean captions BELOW, never boxes on top) -->
+      <div style="display: flex; flex-direction: column; gap: 4mm;">
+        <div style="flex: 1.35; display: flex; flex-direction: column;">
+          <div style="flex: 1; overflow: hidden;">
+            <img src="../../site/public/media/dest-turkey.webp" alt="Турция" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+          </div>
+          <div style="display:flex; justify-content:space-between; padding-top:1.5mm; font-size:7.2pt; color:var(--ink-soft);">
+            <span><strong>01 · Флагман</strong> — Бирюзовая бухта, Турция</span>
+            <span style="color:var(--ink-muted);">Естественный дневной свет</span>
+          </div>
+        </div>
+
+        <div style="flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3.5mm;">
+          <div style="display: flex; flex-direction: column;">
+            <div style="flex: 1; overflow: hidden;">
+              <img src="../../site/public/media/dest-maldives.webp" alt="Мальдивы" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            </div>
+            <div style="padding-top: 1.4mm; font-size: 7pt; color: var(--ink-soft);">02 · Мальдивы</div>
+          </div>
+          <div style="display: flex; flex-direction: column;">
+            <div style="flex: 1; overflow: hidden;">
+              <img src="../../site/public/media/dest-uae.webp" alt="Дубай" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            </div>
+            <div style="padding-top: 1.4mm; font-size: 7pt; color: var(--ink-soft);">03 · Дубай, ОАЭ</div>
+          </div>
+          <div style="display: flex; flex-direction: column;">
+            <div style="flex: 1; overflow: hidden;">
+              <img src="../../site/public/media/story-wing.webp" alt="Полёт" style="width: 100%; height: 100%; object-fit: cover; display: block;" />
+            </div>
+            <div style="padding-top: 1.4mm; font-size: 7pt; color: var(--ink-soft);">04 · Перелёт</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Editorial Art Direction Column -->
+      <div style="display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="kicker">Визуальный язык</span>
+          <h2 class="h-editorial" style="margin-top: 2mm;">Воздушный дневной свет и чистый горизонт</h2>
+          <p class="body-copy" style="margin-top: 3mm;">
+            Фотография Fashion Tours дышит: открытая вода, спокойный эгейский синий, чистый песок и естественные оттенки без «курортной кислоты».
+          </p>
+        </div>
+
+        <div class="rule-item">
+          <div class="micro" style="color: var(--aegean);">Критерии отбора</div>
+          <ul style="list-style: none; margin-top: 2mm; display: grid; gap: 1.6mm; font-size: 8pt; color: var(--ink-soft);">
+            <li>— Утренний или мягкий дневной свет, много неба и воды.</li>
+            <li>— Спокойный эгейский синий, чистый горизонт, реальная география.</li>
+            <li>— Композиция с воздухом под типографику или логотип.</li>
+          </ul>
+        </div>
+
+        <div class="rule-item">
+          <div class="micro" style="color: var(--brick);">Чего избегаем</div>
+          <ul style="list-style: none; margin-top: 2mm; display: grid; gap: 1.6mm; font-size: 8pt; color: var(--ink-soft);">
+            <li>— Кислотного HDR, «пластиковых» улыбок и шаблонных стоков.</li>
+            <li>— Текста поверх пёстрой фотографии без тёмного градиента.</li>
+            <li>— Выдачи стоков и AI-генераций за «фото наших туристов».</li>
+          </ul>
+        </div>
+
+        <div class="rule-item">
+          <div class="micro" style="color: var(--ink);">Честное разделение</div>
+          <p class="body-copy" style="margin-top: 1.5mm;">
+            Атмосферные кадры показывают настроение маршрута. Доказательства — только живые портреты Наталии и оригинальные скриншоты отзывов из Telegram и WhatsApp.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Стандарты курортной фотографии и цветокоррекции</span>
+      <span class="tabular">09 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     10 · FOUNDER NATALIA PORTRAITS — FULL-BLEED SAPPHIRE PHOTO STORY
+     ========================================================================= -->
+<section class="spread spread--dark">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>10 · Лицо бренда — реальные портреты Наталии</span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 5mm 0 4mm;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <span class="kicker">100% подлинная внешность · 0 AI-подмены лица</span>
+          <h2 class="h-editorial" style="margin-top: 1.5mm;">Три живых кадра Наталии и точное кадрирование</h2>
+        </div>
+        <span class="chap-num">10</span>
+      </div>
+
+      <!-- Clean Photo Grid with Captions BELOW photos (zero foam clash) -->
+      <div style="display: grid; grid-template-columns: 48% 24% 24%; justify-content: space-between; gap: 5mm; flex: 1; margin-top: 4.5mm;">
+        <!-- Left column: 16:9 Cinema + 3 Avatars -->
+        <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 4mm;">
+          <div style="display: flex; flex-direction: column;">
+            <div style="height: 76mm; overflow: hidden;">
+              <img src="../../site/public/media/w/founder-wide-cinema.webp" alt="Наталия 16:9" style="width: 100%; height: 100%; object-fit: cover; object-position: 14% 18%; display: block;" />
+            </div>
+            <div style="display:flex; justify-content:space-between; padding-top:2mm; font-size:7.4pt; color:rgba(226,236,248,0.82);">
+              <span><strong style="color:var(--champagne);">01 · 16:9 Панорама</strong> — старт блока «Знакомство» и обложки КП</span>
+              <code>14% 18%</code>
+            </div>
+          </div>
+
+          <div class="rule-item" style="display: flex; align-items: center; gap: 5mm; padding-top: 4mm;">
+            <div style="display: flex; gap: 3mm; flex-shrink: 0;">
+              <img src="../../site/public/media/w/founder-avatar-240.webp" alt="Аватар 1" style="width: 15mm; height: 15mm; border-radius: 999px; object-fit: cover; border: 1pt solid var(--champagne);" />
+              <img src="../../site/public/media/w/founder-avatar-turkey-240.webp" alt="Аватар 2" style="width: 15mm; height: 15mm; border-radius: 999px; object-fit: cover; border: 1pt solid var(--sky);" />
+              <img src="../../site/public/media/w/founder-avatar-smile-240.webp" alt="Аватар 3" style="width: 15mm; height: 15mm; border-radius: 999px; object-fit: cover; border: 1pt solid rgba(255,255,255,0.4);" />
+            </div>
+            <div style="font-size: 7.5pt; color: rgba(226,236,248,0.78); line-height: 1.44;">
+              <strong style="color: #FFFFFF; display: block;">3 ретина-аватара (240×240 px)</strong>
+              Прямой взгляд (шапка, модалка) · Утро в Турции (блок «Турция») · Улыбка у моря (светлые карточки и мессенджеры).
+            </div>
+          </div>
+        </div>
+
+        <!-- Portrait 02 -->
+        <div style="display: flex; flex-direction: column;">
+          <div style="flex: 1; overflow: hidden;">
+            <img src="../../site/public/media/w/founder-turkey-morning-960.webp" alt="Утро в Турции" style="width: 100%; height: 100%; object-fit: cover; object-position: 58% 28%; display: block;" />
+          </div>
+          <div style="padding-top: 2mm; font-size: 7.4pt; color: rgba(226,236,248,0.82); line-height: 1.4;">
+            <strong style="color: var(--champagne);">02 · 3:4 Утро в Турции</strong><br />
+            <code>object-[58%_28%]</code> · Экспертиза
+          </div>
+        </div>
+
+        <!-- Portrait 03 -->
+        <div style="display: flex; flex-direction: column;">
+          <div style="flex: 1; overflow: hidden;">
+            <img src="../../site/public/media/w/founder-sea-horizon-960.webp" alt="У Эгейского моря" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; display: block;" />
+          </div>
+          <div style="padding-top: 2mm; font-size: 7.4pt; color: rgba(226,236,248,0.82); line-height: 1.4;">
+            <strong style="color: var(--champagne);">03 · 3:4 У Эгейского моря</strong><br />
+            <code>object-[50%_22%]</code> · 3D-триптих
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Ретушь допускает только очистку фона — черты лица, волосы и одежда не изменяются</span>
+      <span class="tabular">10 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     11 · DIGITAL DESIGN LANGUAGE — LIQUID GLASS, CTA & RADIUS SYSTEM
+     ========================================================================= -->
+<section class="spread">
+  <div class="pad">
+    <div class="rail-top">
+      <span>Fashion Tours · Identity System v2.26</span>
+      <span>11 · Цифровой язык сайта: Liquid Glass и Double-Bezel</span>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 6mm 0 4mm;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-end;">
+        <div>
+          <span class="kicker">Интерфейсная система</span>
+          <h2 class="h-editorial" style="margin-top: 1.5mm;">Лёгкое стекло, капсульные кнопки и тактильная глубина</h2>
+        </div>
+        <span class="chap-num">11</span>
+      </div>
+
+      <!-- Full-width Atmospheric Liquid Glass Specimen on Real Sky Photo -->
+      <div style="position: relative; height: 42mm; overflow: hidden; margin-top: 5mm; display: flex; align-items: center; justify-content: center; padding: 0 12mm;">
+        <img src="../../site/public/media/story-wing.webp" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%;" />
+        <div style="position: relative; z-index: 2; width: 100%; background: rgba(255,255,255,0.78); border: 0.75pt solid rgba(255,255,255,0.92); border-radius: 999px; padding: 2.2mm 2.8mm 2.2mm 3.5mm; display: flex; align-items: center; justify-content: space-between; gap: 4mm; box-shadow: 0 16px 40px -12px rgba(8,22,41,0.32); white-space: nowrap;">
+          <div class="capsule-white" style="padding: 1.2mm 3.5mm;">
+            <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="Logo" style="height: 7mm; display: block;" />
+          </div>
+          <div style="display: flex; gap: 7mm; font-size: 8.2pt; font-weight: 500; color: var(--ink);">
+            <span>О нас</span><span>Направления</span><span>Форматы</span><span>Кейсы</span><span>Отзывы</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 2mm;">
+            <span style="background: rgba(255,255,255,0.9); border-radius: 999px; padding: 1.6mm 3.5mm; font-size: 7.5pt; font-weight: 500;">Telegram</span>
+            <span style="background: rgba(255,255,255,0.9); border-radius: 999px; padding: 1.6mm 3.5mm; font-size: 7.5pt; font-weight: 500;">MAX</span>
+            <span style="background: var(--ink); color: #FFFFFF; border-radius: 999px; padding: 1.8mm 4.5mm; font-size: 7.6pt; font-weight: 500;">Обсудить поездку →</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Clean Architectural Columns Below on Hairlines -->
+      <div style="display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 10mm; margin-top: 6mm; flex: 1;">
+        <div class="rule-item">
+          <div class="micro" style="color: var(--aegean);">Кнопки CTA (Button-in-Button)</div>
+          <div style="display: flex; flex-wrap: wrap; gap: 3mm; margin-top: 4mm;">
+            <span style="background: var(--ink); color: #FFFFFF; border-radius: 999px; padding: 2.6mm 5.5mm; font-size: 8pt; font-weight: 500;">Подобрать поездку →</span>
+            <span style="background: var(--aegean); color: #FFFFFF; border-radius: 999px; padding: 2.6mm 5.5mm; font-size: 8pt; font-weight: 500;">Hover · Эгейский →</span>
+            <span style="background: #FFFFFF; color: var(--ink); border: 0.5pt solid var(--hairline-strong); border-radius: 999px; padding: 2.6mm 5mm; font-size: 8pt; font-weight: 500;">Смотреть направления ↓</span>
+          </div>
+          <p class="body-copy" style="margin-top: 4mm;">
+            Основное действие — сапфировая капсула <code>#0F1E36</code>. На тёмных секциях инвертируется в чистый белый <code>#FFFFFF</code>.
+          </p>
+        </div>
+
+        <div class="rule-item tabular">
+          <div class="micro" style="color: var(--aegean);">Шкала скруглений</div>
+          <table class="swiss-table" style="margin-top: 2mm;">
+            <tbody>
+              <tr><td><strong>999px (full)</strong></td><td style="text-align:right;">Кнопки, шапка, чипы</td></tr>
+              <tr><td><strong>32 px</strong></td><td style="text-align:right;">Внешняя рама Double-Bezel</td></tr>
+              <tr><td><strong>24 px</strong></td><td style="text-align:right;">Внутренний фото-кадр</td></tr>
+              <tr><td><strong>14 px</strong></td><td style="text-align:right;">Поля ввода форм</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rule-item">
+          <div class="micro" style="color: var(--aegean);">Принципы движения</div>
+          <p class="body-copy" style="margin-top: 2.5mm;">
+            Кривая <code>cubic-bezier(0.16, 1, 0.3, 1)</code> — плавный взлёт и мягкая посадка без резких рывков. Без скролл-джекинга и блокировки колеса; <code>prefers-reduced-motion</code> отключает параллакс с сохранением всего контента.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="rail-bottom">
+      <span>Единая дизайн-система веба · Контейнер 1520 px · Адаптив 1440 / 390 px</span>
+      <span class="tabular">11 / 14</span>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     12 · PRINT & LEATHER STATIONERY — FULL-BLEED STUDIO PHOTO (HIGGSFIELD)
+     ========================================================================= -->
+<section class="spread">
+  <div class="split-spread" style="grid-template-columns: 65% 35%;">
+    <!-- Left 65%: Full-Bleed Studio Photograph on Travertine -->
+    <div class="bleed-photo">
+      <img src="assets/stationery-kit.jpg" alt="Фирменная полиграфия и кожаные носители Fashion Tours" style="object-position: 46% 50%;" />
+      <div style="position: absolute; left: 9mm; bottom: 8mm; background: rgba(8,22,41,0.72); color: #FFFFFF; padding: 2mm 4mm; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase;">
+        ПОЛИГРАФИЯ И ТАКТИЛЬНЫЙ МЕРЧ · CHAMPAGNE GOLD FOIL
+      </div>
+    </div>
+
+    <!-- Right 38%: Clean Editorial Print Specification -->
+    <div style="padding: 12mm 14mm 11mm 12mm; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF;">
+      <div class="rail-top">
+        <span>12 · Печатные носители</span>
+        <span>Офсет и тиснение</span>
+      </div>
+
+      <div style="padding: 5mm 0 3mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="kicker">Тактильный стандарт</span>
+          <h2 class="h-editorial" style="font-size: 22pt; margin-top: 2mm;">Визитка, обложка паспорта и багажная бирка</h2>
+          <p class="body-copy" style="margin-top: 3mm;">
+            Подарочный комплект, который клиент получает перед вылетом: глубокий матовый сапфир, плотная бумага и деликатное тиснение фольгой без глянца.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 4mm;" class="tabular">
+          <div class="rule-item">
+            <div style="display:flex; justify-content:space-between;"><strong style="font-size:8.6pt;">Обложка на загранпаспорт</strong><span style="font-size:7.6pt; color:var(--aegean);">95 × 135 мм</span></div>
+            <p class="body-copy" style="margin-top: 1mm;">Мелкозернистая экокожа сапфир <code>#0C1F38</code>, слепое тиснение контура + горячая фольга <code>#E6C18A</code>.</p>
+          </div>
+
+          <div class="rule-item">
+            <div style="display:flex; justify-content:space-between;"><strong style="font-size:8.6pt;">Багажная бирка</strong><span style="font-size:7.6pt; color:var(--aegean);">65 × 110 мм</span></div>
+            <p class="body-copy" style="margin-top: 1mm;">Экокожа в цвет обложки, матовая латунная пряжка, закрытый карман для контактов туриста.</p>
+          </div>
+
+          <div class="rule-item">
+            <div style="display:flex; justify-content:space-between;"><strong style="font-size:8.6pt;">Визитка Наталии</strong><span style="font-size:7.6pt; color:var(--aegean);">90 × 50 мм</span></div>
+            <p class="body-copy" style="margin-top: 1mm;">Кашированный картон 350–450 г/м²: лицо софт-тач сапфир с фольгой, оборот — чистый белый хлопок с Telegram, MAX и телефоном.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-bottom" style="gap: 4mm;">
+        <span>Подарочный комплект при бронировании</span>
+        <span class="tabular" style="white-space: nowrap;">12 / 14</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     13 · TRAVEL PROPOSAL DOSSIER — EDITORIAL TEXT LEFT + FULL-BLEED PHOTO RIGHT
+     ========================================================================= -->
+<section class="spread">
+  <div class="split-spread" style="grid-template-columns: 35% 65%;">
+    <!-- Left 35%: Clean Editorial Specification -->
+    <div style="padding: 12mm 12mm 11mm 14mm; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF;">
+      <div class="rail-top">
+        <span>13 · Документация клиенту</span>
+        <span>Подборка 3–5 отелей</span>
+      </div>
+
+      <div style="padding: 5mm 0 3mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="kicker">Коммерческое предложение</span>
+          <h2 class="h-editorial" style="font-size: 22pt; margin-top: 2mm;">Тревел-бук и стандарт подборки</h2>
+          <p class="body-copy" style="margin-top: 3mm;">
+            Вместо десятков сырых ссылок клиент получает структурированный бланк (PDF A4 или карточку в Telegram / MAX) из 3–5 отобранных вариантов.
+          </p>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 3.5mm;">
+          <div class="rule-item">
+            <div class="micro" style="color: var(--aegean);">01 · Шапка запроса</div>
+            <p class="body-copy" style="margin-top: 1mm;">Направление, даты, состав семьи с возрастом детей, город вылета и приоритеты.</p>
+          </div>
+          <div class="rule-item">
+            <div class="micro" style="color: var(--aegean);">02 · Что проверили лично</div>
+            <p class="body-copy" style="margin-top: 1mm;">Заход в море, год реновации корпусов, реальное время трансфера и уровень питания.</p>
+          </div>
+          <div class="rule-item">
+            <div class="micro" style="color: var(--brick);">03 · Честный нюанс до оплаты</div>
+            <p class="body-copy" style="margin-top: 1mm;">Обязательная строка о минусе или особенности отеля (шум у бассейна, отсутствие променада).</p>
+          </div>
+          <div class="rule-item">
+            <div class="micro" style="color: var(--ink);">04 · Прозрачная итоговая цена</div>
+            <p class="body-copy" style="margin-top: 1mm;">Полная сумма в <code>tabular-nums</code> (перелёт + багаж + трансфер + страховка) и отдельная строка о турналоге на месте.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-bottom" style="gap: 4mm;">
+        <span>PDF A4 + выжимка в Telegram / MAX</span>
+        <span class="tabular" style="white-space: nowrap;">13 / 14</span>
+      </div>
+    </div>
+
+    <!-- Right 65%: Full-Bleed Sunlit Travel Proposal Mockup -->
+    <div class="bleed-photo">
+      <img src="assets/travel-dossier.jpg" alt="Печатное предложение Fashion Tours на льняном столе" style="object-position: 44% 50%;" />
+      <div style="position: absolute; right: 9mm; bottom: 8mm; background: rgba(8,22,41,0.72); color: #FFFFFF; padding: 2mm 4mm; font-size: 7pt; letter-spacing: 0.14em; text-transform: uppercase;">
+        ТРЕВЕЛ-БУК И ФИРМЕННЫЙ КОНВЕРТ · A4 UNCOATED 170 Г/М²
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================================
+     14 · SOCIAL CHANNELS, SAFE ZONES & FINAL SAPPHIRE COLOPHON
+     ========================================================================= -->
+<section class="spread">
+  <div class="split-spread" style="grid-template-columns: 54% 46%;">
+    <!-- Left 54%: Clean White Social Formats & Safe Zone Diagram -->
+    <div style="padding: 12mm 12mm 11mm 16mm; display: flex; flex-direction: column; justify-content: space-between; background: #FFFFFF;">
+      <div class="rail-top">
+        <span>14 · Цифровые каналы</span>
+        <span>Instagram · Reels · Telegram · MAX</span>
+      </div>
+
+      <div style="padding: 5mm 0 3mm; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="kicker">Соцсети и безопасные зоны</span>
+          <h2 class="h-editorial" style="font-size: 22pt; margin-top: 1.5mm;">Посты 4:5 и вертикальные Reels 9:16</h2>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 7mm; align-items: end; margin-top: 4mm; flex: 1;">
+          <!-- Instagram 4:5 -->
+          <div style="display: flex; flex-direction: column; height: 100%;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2mm;" class="micro tabular"><span>Instagram 4:5</span><span>1080 × 1350</span></div>
+            <div style="position: relative; flex: 1; overflow: hidden;">
+              <img src="../../site/public/media/w/founder-turkey-morning-960.webp" alt="IG 4:5" style="width: 100%; height: 100%; object-fit: cover; object-position: 55% 24%; display: block;" />
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8,22,41,0) 48%, rgba(8,22,41,0.88) 100%);"></div>
+              <div class="capsule-white" style="position: absolute; top: 3.5mm; left: 3.5mm; padding: 1.2mm 3mm;">
+                <img src="../../site/public/media/fashion-tours-logo-alpha.webp" alt="" style="height: 5.5mm; display: block;" />
+              </div>
+              <div style="position: absolute; left: 4mm; right: 4mm; bottom: 4mm; color: #FFFFFF;">
+                <div style="font-size: 6.2pt; letter-spacing: 0.16em; text-transform: uppercase; color: var(--champagne);">Разбор отеля</div>
+                <div style="font-size: 10pt; font-weight: 500; line-height: 1.18; margin-top: 1mm;">3 детали, которые мы проверяем в Турции до оплаты</div>
+              </div>
+            </div>
+            <p style="font-size: 7.2pt; color: var(--ink-muted); margin-top: 2mm;">Логотип в белой капсуле сверху · градиент под заголовок.</p>
+          </div>
+
+          <!-- Reels 9:16 -->
+          <div style="display: flex; flex-direction: column; height: 100%;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:2mm;" class="micro tabular"><span>Reels 9:16</span><span>1080 × 1920</span></div>
+            <div style="position: relative; flex: 1; overflow: hidden;">
+              <img src="../../site/public/media/w/founder-sea-horizon-960.webp" alt="Reels 9:16" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; display: block;" />
+              <div style="position: absolute; inset: 0; background: rgba(8,22,41,0.34);"></div>
+              <!-- Safe Zone 900x1400 -->
+              <div style="position: absolute; top: 10%; bottom: 18%; left: 8%; right: 12%; border: 0.75pt dashed var(--champagne); display: flex; flex-direction: column; justify-content: center; padding: 3mm; color: #FFFFFF;">
+                <span style="font-size: 6pt; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne);">SAFE ZONE 900×1400</span>
+                <span style="font-size: 8.5pt; font-weight: 500; line-height: 1.25; margin-top: 1.5mm;">Субтитры и обложка 4:5 строго внутри рамки</span>
+              </div>
+            </div>
+            <p style="font-size: 7.2pt; color: var(--ink-muted); margin-top: 2mm;">Сетка профиля 4:5 по центру: y = 285..1635 px.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail-bottom">
+        <span>Единый стандарт соцсетей и мессенджеров</span>
+        <span>Telegram · MAX</span>
+      </div>
+    </div>
+
+    <!-- Right 46%: Deep Sapphire Brand Control Checklist & Colophon -->
+    <div style="background: var(--sapphire); color: #FFFFFF; padding: 12mm 16mm 11mm 13mm; display: flex; flex-direction: column; justify-content: space-between;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 3mm; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 7pt; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.48);">
+        <span>Бренд-контроль</span>
+        <span>Перед публикацией</span>
+      </div>
+
+      <div style="padding: 5mm 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <span class="kicker" style="color: var(--champagne);">Финальная сверка</span>
+          <h3 style="font-size: 20pt; font-weight: 300; line-height: 1.1; letter-spacing: -0.025em; margin-top: 2mm;">Восемь правил перед выходом любого макета</h3>
+        </div>
+
+        <div style="display: flex; flex-direction: column;" class="tabular">
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">01</strong>Логотип с чистым альфа-каналом, поле 1×F, на фото — в капсуле.</div>
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">02</strong>Светлая база 65%, кнопки в #0F1E36, кирпичный не на CTA.</div>
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">03</strong>Единый шрифт Onest, цены в tabular-nums, кавычки «ёлочки».</div>
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">04</strong>Факты: 15 лет в туризме, 2 года в авиации, 3 года в Турции.</div>
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">05</strong>Имя основательницы строго «Наталия», агентство говорит «мы».</div>
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">06</strong>0 запрещённых обещаний CLAUDE.md и 0 связей с Fashion TV.</div>
+          <div style="padding: 2.3mm 0; border-bottom: 0.5pt solid var(--hairline-dark); font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">07</strong>Каналы связи: только Telegram, MAX и телефон (без email).</div>
+          <div style="padding: 2.3mm 0; font-size: 8pt; color: rgba(226,236,248,0.88);"><strong style="color: var(--champagne); margin-right: 2.5mm;">08</strong>Реальная Наталия не перерисована; стоки не выданы за туристов.</div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; padding-top: 4mm; border-top: 0.5pt solid rgba(230,193,138,0.35);">
+          <div>
+            <div style="font-size: 9pt; font-weight: 500; color: #FFFFFF;">Fashion Tours · Brandbook v2.26</div>
+            <div style="font-size: 7pt; color: rgba(226,236,248,0.55); margin-top: 0.8mm;">Актуальная редакция: docs/brandbook/</div>
+          </div>
+          <div style="font-size: 15pt; font-weight: 300; color: var(--champagne); letter-spacing: 0.08em;" class="tabular">2026</div>
+        </div>
+      </div>
+
+      <div style="padding-top: 3mm; border-top: 0.5pt solid var(--hairline-dark); display: flex; justify-content: space-between; font-size: 7pt; color: rgba(255,255,255,0.45);">
+        <span>Конец стандарта</span>
+        <span class="tabular">14 / 14</span>
+      </div>
+    </div>
   </div>
 </section>
 
