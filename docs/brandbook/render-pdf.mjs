@@ -6,6 +6,7 @@
 import http from "http";
 import fs from "fs";
 import path from "path";
+import { execFileSync } from "child_process";
 import { createRequire } from "module";
 
 const require = createRequire(import.meta.url);
@@ -14,6 +15,8 @@ const { chromium } = require("/home/agywork/projects/-tourism/.venv/lib/python3.
 const REPO_ROOT = "/home/agywork/projects/-tourism";
 const PDF_PATH = path.join(REPO_ROOT, "docs/brandbook/Fashion-Tours-Brandbook.pdf");
 const QA_DIR = "/home/agywork/.gemini/antigravity/brain/625d0e8b-f910-460a-b86d-f577df903e7c/scratch/qa-brandbook";
+const IMG_CACHE_DIR = "/tmp/ft-brandbook-pdf-img-cache";
+const PYTHON_BIN = path.join(REPO_ROOT, ".venv/bin/python");
 
 const MIME = {
   ".html": "text/html; charset=utf-8",
@@ -26,6 +29,36 @@ const MIME = {
   ".woff2": "font/woff2",
 };
 
+/**
+ * Chromium встраивает .webp в PDF как несжатый FlateDecode-растр (18+ МБ),
+ * тогда как .jpg встраивается нативно (DCTDecode) — итоговый PDF весит ~2-3 МБ
+ * при 100% векторном тексте и высокой чёткости фото.
+ */
+function convertWebpForPdf(absPath) {
+  fs.mkdirSync(IMG_CACHE_DIR, { recursive: true });
+  const isAlpha = path.basename(absPath).includes("alpha");
+  const safeName = absPath.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const outExt = isAlpha ? ".png" : ".jpg";
+  const outPath = path.join(IMG_CACHE_DIR, safeName + outExt);
+  if (!fs.existsSync(outPath)) {
+    const pyCode = isAlpha
+      ? `
+from PIL import Image
+im = Image.open(r"${absPath}").convert("RGBA")
+im.thumbnail((1000, 1000), Image.Resampling.LANCZOS)
+im.save(r"${outPath}", "PNG", optimize=True)
+`
+      : `
+from PIL import Image
+im = Image.open(r"${absPath}").convert("RGB")
+im.thumbnail((1400, 1400), Image.Resampling.LANCZOS)
+im.save(r"${outPath}", "JPEG", quality=86, optimize=True, progressive=False)
+`;
+    execFileSync(PYTHON_BIN, ["-c", pyCode]);
+  }
+  return { filePath: outPath, contentType: isAlpha ? "image/png" : "image/jpeg" };
+}
+
 function startServer() {
   return new Promise((resolve) => {
     const server = http.createServer((req, res) => {
@@ -36,7 +69,14 @@ function startServer() {
         res.end("Not found");
         return;
       }
-      res.writeHead(200, { "Content-Type": MIME[path.extname(fp).toLowerCase()] || "application/octet-stream" });
+      const ext = path.extname(fp).toLowerCase();
+      if (ext === ".webp") {
+        const converted = convertWebpForPdf(fp);
+        res.writeHead(200, { "Content-Type": converted.contentType });
+        fs.createReadStream(converted.filePath).pipe(res);
+        return;
+      }
+      res.writeHead(200, { "Content-Type": MIME[ext] || "application/octet-stream" });
       fs.createReadStream(fp).pipe(res);
     });
     server.listen(0, "127.0.0.1", () => resolve({ server, port: server.address().port }));
